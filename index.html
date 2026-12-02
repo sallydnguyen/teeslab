@@ -6526,6 +6526,13 @@
           <button class="picker-match-apply" id="btnApplyBodyMatch" type="button" title="Apply recommended Lens &amp; Film for this body">✦ Apply</button>
         </div>
         <div class="picker-grid-3" id="pickerBodyTrack"></div>
+        <div id="pickerInlineLensBox" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div class="picker-spec-bar" style="margin-bottom:6px;">
+            <span class="picker-spec-note" id="pickerInlineLensTitle" style="font-weight:700;color:var(--text-primary);">Lenses for SLR</span>
+            <span class="picker-spec-stat" id="pickerInlineLensStat">50mm f/1.2</span>
+          </div>
+          <div class="picker-grid-3" id="pickerInlineLensTrack" style="max-height:148px !important;"></div>
+        </div>
       </div>
 
       <div class="picker-section" id="pickerSecLens">
@@ -11278,6 +11285,34 @@
       btn.classList.toggle('active', btn.dataset.id === body.id);
     });
 
+    const inlineLensTitle = document.getElementById('pickerInlineLensTitle');
+    const inlineLensStat = document.getElementById('pickerInlineLensStat');
+    const inlineLensTrack = document.getElementById('pickerInlineLensTrack');
+    if (inlineLensTitle) inlineLensTitle.textContent = `Lenses for ${body.name}`;
+    if (inlineLensStat) inlineLensStat.textContent = `${lens.label}`;
+    if (inlineLensTrack) {
+      if (inlineLensTrack.dataset.mode !== body.id) {
+        inlineLensTrack.dataset.mode = body.id;
+        inlineLensTrack.innerHTML = '';
+        focals.forEach(f => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.id = f.id;
+          btn.className = 'picker-tile';
+          btn.innerHTML = `
+            <div class="combo-card-art">${svgFocalBadge(f)}</div>
+            <span class="picker-tile-name">${escapeHtml(f.label)}</span>
+            <span class="picker-tile-sub">${escapeHtml(f.tileSub || f.meta)}</span>
+          `;
+          btn.addEventListener('click', () => selectFocalOption(f.id));
+          inlineLensTrack.appendChild(btn);
+        });
+      }
+      Array.from(inlineLensTrack.children).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === lens.id);
+      });
+    }
+
     // 2. Mode-Specific Lens / Format Options Track (filterable by scene on multi-lens bodies)
     const lensPillsEl = document.getElementById('lensScenePills');
     const validLensScenes = new Set(['all', 'landscape', 'everyday', 'portrait', 'night']);
@@ -11524,6 +11559,13 @@
             <span class="lab-gear-substat" id="labGearBodyStat"></span>
           </div>
           <div class="lab-gear-body-list" id="labGearBodyList"></div>
+          <div id="labInlineLensBox" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
+            <div class="lab-gear-subhead" style="margin-bottom:6px;">
+              <span class="lab-gear-subnote" id="labInlineLensTitle" style="font-weight:700;color:var(--text-primary);"></span>
+              <span class="lab-gear-substat" id="labInlineLensStat"></span>
+            </div>
+            <div class="lab-gear-grid-3" id="labInlineLensGrid"></div>
+          </div>
         `;
         const listEl = dd.querySelector('#labGearBodyList');
         VIEWFINDER_MODES.forEach(m => {
@@ -11553,6 +11595,35 @@
       dd.querySelectorAll('#labGearBodyList .lab-gear-row').forEach(row => {
         row.classList.toggle('active', row.dataset.id === body.id);
       });
+      const labInTitle = dd.querySelector('#labInlineLensTitle');
+      const labInStat = dd.querySelector('#labInlineLensStat');
+      const labInGrid = dd.querySelector('#labInlineLensGrid');
+      if (labInTitle) labInTitle.textContent = `Lenses for ${body.name}`;
+      if (labInStat) labInStat.textContent = `${lens.label}`;
+      if (labInGrid) {
+        if (labInGrid.dataset.mode !== body.id) {
+          labInGrid.dataset.mode = body.id;
+          labInGrid.innerHTML = '';
+          focals.forEach(f => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.id = f.id;
+            btn.className = 'picker-tile';
+            btn.innerHTML = `
+              <div class="combo-card-art">${svgFocalBadge(f)}</div>
+              <div class="lab-lens-txt">
+                <span class="picker-tile-name">${escapeHtml(f.label)}</span>
+                <span class="picker-tile-sub">${escapeHtml(f.tileSub || f.meta)}</span>
+              </div>
+            `;
+            btn.addEventListener('click', () => selectFocalOption(f.id));
+            labInGrid.appendChild(btn);
+          });
+        }
+        labInGrid.querySelectorAll('.picker-tile').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.id === lens.id);
+        });
+      }
     } else if (state.labGearSubTab === 'lens') {
       const validLensScenes = new Set(['all', 'landscape', 'everyday', 'portrait', 'night']);
       if (!validLensScenes.has(state.lensSceneFilter)) state.lensSceneFilter = 'all';
