@@ -6342,6 +6342,91 @@
       border: 1px solid rgba(212, 168, 83, 0.6);
       pointer-events: none;
     }
+    .cam-settings-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(17, 21, 30, 0.85);
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cam-settings-btn:hover { color: #f8fafc; border-color: rgba(212, 168, 83, 0.5); }
+    .settings-section {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 10px;
+    }
+    .settings-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .settings-lang-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .settings-lang-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 21, 30, 0.8);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .settings-lang-btn.active {
+      background: rgba(212, 168, 83, 0.22);
+      border-color: rgba(243, 210, 138, 0.72);
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .settings-link-list {
+      display: grid;
+      gap: 6px;
+    }
+    .settings-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(17, 21, 30, 0.75);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+    .settings-link-row:hover { border-color: rgba(212, 168, 83, 0.45); }
+    .settings-meta-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -6361,6 +6446,7 @@
         <input type="file" id="fileInput" accept="image/*" hidden />
         <button class="btn-topbar-plus" id="btnOpenSamples" type="button" title="Add or switch photo" aria-label="Add photo">＋</button>
         <button class="btn-topbar-save" id="btnExport" type="button" title="Save edited photo" aria-label="Save edited photo">💾</button>
+        <button class="btn-icon-top" id="btnTopSettings" type="button" title="Settings" aria-label="Settings">⚙</button>
         <div class="topbar-menu-wrap" id="topbarMenuWrap">
           <button class="btn-icon-top" id="btnLabMenu" type="button" title="More Lab options" aria-label="More options" aria-expanded="false" aria-haspopup="menu">⋯</button>
           <div class="topbar-menu-popover" id="labMenuPopover" role="menu">
@@ -6375,6 +6461,9 @@
             </button>
             <button class="topbar-menu-item" id="btnMenuResetTweaks" type="button" role="menuitem">
               <span>↺</span><span>Reset Lab Tweaks</span>
+            </button>
+            <button class="topbar-menu-item" id="btnMenuSettings" type="button" role="menuitem">
+              <span>⚙</span><span>Settings &amp; Pro</span>
             </button>
             <button class="topbar-menu-item" id="btnMenuInstallPwa" type="button" role="menuitem">
               <span>📲</span><span>Install App (PWA)</span>
@@ -6590,6 +6679,7 @@
           <div class="cam-plate-left">
             <div class="cam-mini-logo" title="T-Lab Film"><img src="./logo.jpg" alt="T-Lab Film" /></div>
             <button class="cam-pro-pill" id="btnCamProBadge" type="button" title="T-Lab Pro &amp; License">✦ PRO</button>
+            <button class="cam-settings-btn" id="btnCamSettings" type="button" title="Settings" aria-label="Settings">⚙</button>
           </div>
           <div class="cam-top-right">
             <button class="cam-wind-lever is-cocked is-auto" id="btnWindFilm" type="button" title="Film advance lever — tap/swipe to wind, hold for Auto-Wind" aria-label="Wind film (hold for Auto-Wind)">
@@ -7409,6 +7499,60 @@
           <a class="btn-pill btn-ghost" href="./vietqr.html" style="height:36px;justify-content:center;font-size:12px;text-decoration:none;">🛒 Mua mã Pro (VietQR)</a>
           <button class="btn-pill btn-ghost" id="btnResetProKey" type="button" style="height:36px;justify-content:center;font-size:12px;display:none;">Hủy kích hoạt</button>
           <button class="btn-pill btn-ghost" id="btnProLater" type="button" style="height:36px;justify-content:center;font-size:12px;">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: SETTINGS & COMMERCIAL HUB -->
+    <div class="sheet-backdrop" id="settingsSheetBackdrop">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span id="settingsSheetTitle">⚙ Cài đặt &amp; T-Lab Pro</span>
+          <button class="btn-pill btn-ghost" id="btnCloseSettingsSheet" type="button" style="height:26px;">✕</button>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title" id="settingsLangTitle">Ngôn ngữ / Language</div>
+          <div class="settings-lang-switch">
+            <button class="settings-lang-btn" id="btnLangVi" type="button" data-lang="vi">🇻🇳 Tiếng Việt</button>
+            <button class="settings-lang-btn" id="btnLangEn" type="button" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title" id="settingsCommercialTitle">Gói Pro &amp; Thanh toán</div>
+          <div class="settings-link-list">
+            <button class="settings-link-row" id="btnSettingsPro" type="button">
+              <span id="settingsProLabel">✦ Trạng thái gói &amp; Nhập mã Pro</span>
+              <span class="pro-status-pill" id="settingsProPill" style="font-size:10px;padding:2px 8px;">FREE</span>
+            </button>
+            <a class="settings-link-row" href="./vietqr.html" id="linkSettingsVietQr">
+              <span id="settingsVietQrLabel">🛒 Mua gói Pro trọn đời (VietQR)</span>
+              <span>›</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="settings-section" style="margin-bottom:4px;">
+          <div class="settings-section-title" id="settingsInfoTitle">Ứng dụng &amp; Chính sách</div>
+          <div class="settings-link-list">
+            <button class="settings-link-row" id="btnSettingsInstallPwa" type="button">
+              <span id="settingsPwaLabel">📲 Cài App lên màn hình chính (PWA 0đ)</span>
+              <span>›</span>
+            </button>
+            <a class="settings-link-row" href="./about.html" id="linkSettingsAbout">
+              <span id="settingsAboutLabel">ℹ Giới thiệu T-Lab Film &amp; Hướng dẫn</span>
+              <span>›</span>
+            </a>
+            <a class="settings-link-row" href="./about.html#privacy" id="linkSettingsPrivacy">
+              <span id="settingsPrivacyLabel">🔒 Chính sách quyền riêng tư (Privacy)</span>
+              <span>›</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="settings-meta-note" id="settingsMetaNote">
+          T-Lab Film · 35mm &amp; 120 Analog Camera · Xử lý ảnh 100% offline trên thiết bị
         </div>
       </div>
     </div>
@@ -20823,6 +20967,11 @@
       proStatusPill.textContent = active ? '✦ T-LAB PRO ACTIVE' : 'FREE PLAN';
       proStatusPill.classList.toggle('is-pro', active);
     }
+    const settingsProPill = document.getElementById('settingsProPill');
+    if (settingsProPill) {
+      settingsProPill.textContent = active ? '✦ PRO' : 'FREE';
+      settingsProPill.classList.toggle('is-pro', active);
+    }
     if (proActiveKeyLabel) {
       proActiveKeyLabel.textContent = active && lic?.key ? lic.key : '';
     }
@@ -20856,7 +21005,7 @@
     const rawKey = String(proKeyInput?.value || '').trim().toUpperCase();
     if (!rawKey) {
       if (proKeyMsg) {
-        proKeyMsg.textContent = 'Vui lòng nhập mã kích hoạt.';
+        proKeyMsg.textContent = getAppLang() === 'en' ? 'Please enter a license key.' : 'Vui lòng nhập mã kích hoạt.';
         proKeyMsg.className = 'pro-key-msg is-err';
       }
       return;
@@ -20882,7 +21031,9 @@
 
     if (!verified) {
       if (proKeyMsg) {
-        proKeyMsg.textContent = 'Mã chưa hợp lệ. Kiểm tra lại định dạng TLAB-PRO-XXXX-XXXX.';
+        proKeyMsg.textContent = getAppLang() === 'en'
+          ? 'Invalid key. Please check format TLAB-PRO-XXXX-XXXX.'
+          : 'Mã chưa hợp lệ. Kiểm tra lại định dạng TLAB-PRO-XXXX-XXXX.';
         proKeyMsg.className = 'pro-key-msg is-err';
       }
       return;
@@ -20898,11 +21049,13 @@
     } catch (_) {}
     if (proKeyInput) proKeyInput.value = '';
     if (proKeyMsg) {
-      proKeyMsg.textContent = '✓ Đã kích hoạt T-Lab Film Pro thành công!';
+      proKeyMsg.textContent = getAppLang() === 'en'
+        ? '✓ T-Lab Film Pro activated!'
+        : '✓ Đã kích hoạt T-Lab Film Pro thành công!';
       proKeyMsg.className = 'pro-key-msg is-ok';
     }
     syncProUI();
-    showToast('✦ Đã kích hoạt T-Lab Film Pro');
+    showToast(getAppLang() === 'en' ? '✦ T-Lab Film Pro activated' : '✦ Đã kích hoạt T-Lab Film Pro');
   }
 
   document.getElementById('btnMenuProLicense')?.addEventListener('click', openProLicenseSheet);
@@ -20915,7 +21068,7 @@
   btnResetProKey?.addEventListener('click', () => {
     try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
     if (proKeyMsg) {
-      proKeyMsg.textContent = 'Đã hủy kích hoạt trên thiết bị này.';
+      proKeyMsg.textContent = getAppLang() === 'en' ? 'Deactivated on this device.' : 'Đã hủy kích hoạt trên thiết bị này.';
       proKeyMsg.className = 'pro-key-msg';
     }
     syncProUI();
@@ -20923,15 +21076,135 @@
   proBackdrop?.addEventListener('click', e => {
     if (e.target === proBackdrop) closeProLicenseSheet();
   });
+
+  // 3. SETTINGS SHEET & LANGUAGE SELECTOR (VI / EN)
+  const LANG_STORAGE_KEY = 'tlab_lang_v1';
+  const settingsBackdrop = document.getElementById('settingsSheetBackdrop');
+  const btnLangVi = document.getElementById('btnLangVi');
+  const btnLangEn = document.getElementById('btnLangEn');
+
+  const I18N_UI = {
+    vi: {
+      settingsTitle: '⚙ Cài đặt & T-Lab Pro',
+      langTitle: 'Ngôn ngữ / Language',
+      commercialTitle: 'Gói Pro & Thanh toán',
+      proLabel: '✦ Trạng thái gói & Nhập mã Pro',
+      vietQrLabel: '🛒 Mua gói Pro trọn đời (VietQR)',
+      infoTitle: 'Ứng dụng & Chính sách',
+      pwaLabel: '📲 Cài App lên màn hình chính (PWA 0đ)',
+      aboutLabel: 'ℹ Giới thiệu T-Lab Film & Hướng dẫn',
+      privacyLabel: '🔒 Chính sách quyền riêng tư (Privacy)',
+      metaNote: 'T-Lab Film · 35mm & 120 Analog Camera · Xử lý ảnh 100% offline trên thiết bị',
+      bannerTitle: '📲 Cài T-Lab Film lên màn hình chính',
+      bannerSub: 'Dùng toàn màn hình & offline như app thật (0đ)',
+      bannerBtn: 'Cài App',
+      bnavCam: 'Camera',
+      bnavLab: 'Phòng tối'
+    },
+    en: {
+      settingsTitle: '⚙ Settings & T-Lab Pro',
+      langTitle: 'Language / Ngôn ngữ',
+      commercialTitle: 'Pro Plan & Billing',
+      proLabel: '✦ Plan Status & Activate License Key',
+      vietQrLabel: '🛒 Buy Lifetime Pro (VietQR)',
+      infoTitle: 'App & Legal',
+      pwaLabel: '📲 Install App to Home Screen (PWA)',
+      aboutLabel: 'ℹ About T-Lab Film & User Guide',
+      privacyLabel: '🔒 Privacy Policy',
+      metaNote: 'T-Lab Film · 35mm & 120 Analog Camera · 100% offline on-device processing',
+      bannerTitle: '📲 Install T-Lab Film App',
+      bannerSub: 'Full-screen & offline analog camera experience',
+      bannerBtn: 'Install',
+      bnavCam: 'Camera',
+      bnavLab: 'Darkroom'
+    }
+  };
+
+  function getAppLang() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'en' || saved === 'vi') return saved;
+    } catch (_) {}
+    return 'vi';
+  }
+
+  function applyAppLang(lang) {
+    const code = lang === 'en' ? 'en' : 'vi';
+    const t = I18N_UI[code];
+    document.documentElement.lang = code;
+    btnLangVi?.classList.toggle('active', code === 'vi');
+    btnLangEn?.classList.toggle('active', code === 'en');
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText('settingsSheetTitle', t.settingsTitle);
+    setText('settingsLangTitle', t.langTitle);
+    setText('settingsCommercialTitle', t.commercialTitle);
+    setText('settingsProLabel', t.proLabel);
+    setText('settingsVietQrLabel', t.vietQrLabel);
+    setText('settingsInfoTitle', t.infoTitle);
+    setText('settingsPwaLabel', t.pwaLabel);
+    setText('settingsAboutLabel', t.aboutLabel);
+    setText('settingsPrivacyLabel', t.privacyLabel);
+    setText('settingsMetaNote', t.metaNote);
+    const bannerTitleEl = document.querySelector('.pwa-install-banner-title');
+    const bannerSubEl = document.querySelector('.pwa-install-banner-sub');
+    const bannerBtnEl = document.getElementById('btnBannerInstallPwa');
+    if (bannerTitleEl) bannerTitleEl.textContent = t.bannerTitle;
+    if (bannerSubEl) bannerSubEl.textContent = t.bannerSub;
+    if (bannerBtnEl) bannerBtnEl.textContent = t.bannerBtn;
+    const camLbl = document.querySelector('.bnav-btn[data-tab="camera"] .bnav-lbl');
+    const labLbl = document.querySelector('.bnav-btn[data-tab="darkroom"] .bnav-lbl');
+    if (camLbl) camLbl.textContent = t.bnavCam;
+    if (labLbl) labLbl.textContent = t.bnavLab;
+  }
+
+  function setAppLang(lang) {
+    const code = lang === 'en' ? 'en' : 'vi';
+    try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (_) {}
+    applyAppLang(code);
+    showToast(code === 'en' ? '🌐 Language: English' : '🌐 Ngôn ngữ: Tiếng Việt');
+  }
+
+  function openSettingsSheet() {
+    document.getElementById('labMenuPopover')?.classList.remove('open');
+    document.getElementById('btnLabMenu')?.setAttribute('aria-expanded', 'false');
+    syncProUI();
+    applyAppLang(getAppLang());
+    settingsBackdrop?.classList.add('open');
+  }
+
+  function closeSettingsSheet() {
+    settingsBackdrop?.classList.remove('open');
+  }
+
+  document.getElementById('btnCamSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnTopSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnMenuSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnCloseSettingsSheet')?.addEventListener('click', closeSettingsSheet);
+  settingsBackdrop?.addEventListener('click', e => {
+    if (e.target === settingsBackdrop) closeSettingsSheet();
+  });
+  document.getElementById('btnSettingsPro')?.addEventListener('click', () => {
+    closeSettingsSheet();
+    openProLicenseSheet();
+  });
+  document.getElementById('btnSettingsInstallPwa')?.addEventListener('click', () => {
+    closeSettingsSheet();
+    triggerPwaInstallOrGuide();
+  });
+  btnLangVi?.addEventListener('click', () => setAppLang('vi'));
+  btnLangEn?.addEventListener('click', () => setAppLang('en'));
+
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      if (settingsBackdrop?.classList.contains('open')) closeSettingsSheet();
       if (pwaSheetBackdrop?.classList.contains('open')) closePwaInstallSheet();
       if (proBackdrop?.classList.contains('open')) closeProLicenseSheet();
     }
   });
+  applyAppLang(getAppLang());
   syncProUI();
 
-  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, isProUnlocked, openPwaInstallSheet, openProLicenseSheet, state };
+  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, isProUnlocked, openPwaInstallSheet, openProLicenseSheet, openSettingsSheet, getAppLang, setAppLang, state };
 })();
 </script>
 </body>
