@@ -14556,7 +14556,7 @@
       facingMode: state.camFacing,
       width: { ideal: land ? (hiRes ? 3840 : 960) : (hiRes ? 2160 : 720) },
       height: { ideal: land ? (hiRes ? 2160 : 720) : (hiRes ? 3840 : 960) },
-      frameRate: { ideal: hiRes ? 24 : 12, max: hiRes ? 30 : 15 }
+      frameRate: { ideal: 24, max: 30 }
     };
   }
 
@@ -15292,7 +15292,7 @@
         const ecoLive = !!cfg.ecoPreview;
         const isEcoVideo = ecoLive && isVideo;
         const runLiveDof = isEcoVideo
-          ? (mfDefocus > 0.04 || rawDofStr >= 0.72)
+          ? (mfDefocus > 0.04)
           : (ecoLive ? (rawDofStr > 0.35 || mfDefocus > 0.04) : (rawDofStr > 0.04 || mfDefocus > 0.015));
         const dofStr = runLiveDof ? rawDofStr : 0;
         const effMfDefocus = runLiveDof ? mfDefocus : 0;
@@ -15434,26 +15434,31 @@
       if (hasLiveVideo) {
         const isCapturing = !!document.getElementById('btnShutter')?.disabled;
         const slowThrottle = !!(appShellEl?.classList.contains('picker-open') || state.camNeedsRewind);
-        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? 105 : 220));
+        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? 38 : 180));
         const elapsed = ts - last;
         const token = (state.camLoopToken = (state.camLoopToken || 0) + 1);
         window.clearTimeout(state.camLoopTimer);
-        state.camAnimId = -1;
-        if (elapsed < interval) {
-          const wait = Math.max(16, Math.round(interval - elapsed));
+        if (gpuReady && !slowThrottle && !isCapturing) {
+          state.camAnimId = requestAnimationFrame(loop);
+          if (elapsed < interval) return;
+        } else {
+          state.camAnimId = -1;
+          if (elapsed < interval) {
+            const wait = Math.max(16, Math.round(interval - elapsed));
+            state.camLoopTimer = window.setTimeout(() => {
+              state.camLoopTimer = 0;
+              if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
+              state.camAnimId = requestAnimationFrame(loop);
+            }, wait);
+            return;
+          }
           state.camLoopTimer = window.setTimeout(() => {
             state.camLoopTimer = 0;
             if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
             state.camAnimId = requestAnimationFrame(loop);
-          }, wait);
-          return;
+          }, slowThrottle ? 620 : 170);
+          if (isCapturing || (!gpuReady && cameraJobInFlight)) return;
         }
-        state.camLoopTimer = window.setTimeout(() => {
-          state.camLoopTimer = 0;
-          if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
-          state.camAnimId = requestAnimationFrame(loop);
-        }, slowThrottle ? 620 : (gpuReady ? 95 : 205));
-        if (isCapturing || (!gpuReady && cameraJobInFlight)) return;
       }
 
       const { phone, body, lens, film } = getSelectedGear();
