@@ -6689,7 +6689,7 @@
       <div class="photo-viewer-container" id="photoViewerContainer">
         <div class="photo-viewer-topbar">
           <div class="photo-viewer-info">
-            <span class="photo-viewer-title" id="photoViewerTitle">Roll #01 · Shot #01</span>
+            <span class="photo-viewer-title" id="photoViewerTitle">Roll #01 · #01</span>
             <span class="photo-viewer-counter" id="photoViewerCounter">1 / 1</span>
           </div>
           <button class="photo-viewer-close" id="btnClosePhotoViewer" type="button" title="Close viewer">✕</button>
@@ -11860,7 +11860,7 @@
         sheetRollThumbUrls.add(url);
         img.src = url;
         const shotNumTag = `#${String(s.num).padStart(2, '0')}`;
-        const lblText = `R${grp.rollNum} · ${shotNumTag}`;
+        const lblText = `${rollTitle} · ${shotNumTag}`;
         img.alt = lblText;
         img.decoding = 'async';
         const lbl = document.createElement('span');
@@ -16233,9 +16233,19 @@
           return;
         }
         const firstCanvas = state.doubleExpFirstCanvas;
-        clearPendingDoubleExp();
+        state.doubleExpFirstCanvas = null;
+        const mxGhost = document.getElementById('vfMxGhostImg');
+        if (mxGhost) {
+          mxGhost.removeAttribute('src');
+          mxGhost.classList.remove('visible');
+        }
         syncCameraHudUI();
-        await saveCameraExposure(null, shotNumber, { sourceCanvas: firstCanvas, mixCanvas: capC, mixPct: 50, isDiptych: false });
+        try {
+          await saveCameraExposure(null, shotNumber, { sourceCanvas: firstCanvas, mixCanvas: capC, mixPct: 50, isDiptych: false });
+        } finally {
+          if (firstCanvas && firstCanvas !== camSceneFullCanvas) firstCanvas.width = firstCanvas.height = 0;
+          if (capC && capC !== camSceneFullCanvas) capC.width = capC.height = 0;
+        }
         return;
       }
 
@@ -16451,7 +16461,7 @@
       ? Number(s.num)
       : (Number.isFinite(Number(s.shotNum)) ? Number(s.shotNum) : (state.camRollShots.length - index));
     const rollNum = Number.isFinite(Number(s.rollNumber)) ? Number(s.rollNumber) : (state.camRollNumber || 1);
-    if (titleEl) titleEl.textContent = `Roll #${String(rollNum).padStart(2, '0')} · Shot #${String(shotNum).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
+    if (titleEl) titleEl.textContent = `Roll #${String(rollNum).padStart(2, '0')} · #${String(shotNum).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
     if (counterEl) counterEl.textContent = `${index + 1} / ${state.camRollShots.length}`;
     if (tagEl) tagEl.textContent = '';
     renderPhotoViewerExif(s);
@@ -16596,7 +16606,7 @@
       renderContactSheet();
       renderRollSampleStrip();
       syncAllUI();
-      const label = `R${shot.rollNumber || 1} · #${String(shot.num).padStart(2, '0')}`;
+      const label = `Roll #${String(shot.rollNumber || 1).padStart(2, '0')} · #${String(shot.num).padStart(2, '0')}`;
       showToast(`🗑️ Deleted ${label} (${state.camRollShots.length} left)`);
       return true;
     } catch (error) {
@@ -16685,7 +16695,7 @@
         card.className = 'shot-card';
         const thumbnailUrl = URL.createObjectURL(s.thumbnailBlob);
         cameraThumbUrls.add(thumbnailUrl);
-        const shotLabel = `R${grp.rollNum} · #${String(s.num).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
+        const shotLabel = `${rollTitle} · #${String(s.num).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
         card.innerHTML = `
           <img src="${thumbnailUrl}" alt="Shot ${s.num}" style="cursor:pointer;" />
           <button class="shot-del-btn" type="button" title="Delete ${shotLabel}" aria-label="Delete ${shotLabel}">🗑</button>
@@ -19254,6 +19264,7 @@
     let shutterDownStartY = 0;
     let lastShutterFireAt = 0;
     let shutterHoldingPnsLock = false;
+    let suppressNextShutterClick = false;
 
     const fireShutter = () => {
       const now = Date.now();
@@ -19265,6 +19276,7 @@
     shutterBtnEl.addEventListener('pointerdown', (e) => {
       if (shutterBtnEl.disabled || shutterBusy) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      suppressNextShutterClick = false;
       shutterActivePointerId = e.pointerId;
       shutterDownStartX = e.clientX;
       shutterDownStartY = e.clientY;
@@ -19304,6 +19316,8 @@
       }
 
       shutterHoldingPnsLock = false;
+      suppressNextShutterClick = true;
+      setTimeout(() => { suppressNextShutterClick = false; }, 600);
       fireShutter();
     };
 
@@ -19316,6 +19330,10 @@
     });
 
     shutterBtnEl.addEventListener('click', () => {
+      if (suppressNextShutterClick) {
+        suppressNextShutterClick = false;
+        return;
+      }
       fireShutter();
     });
   }
