@@ -16428,6 +16428,7 @@
     }
   }
 
+  const contactRollExpandState = new Map();
   function renderContactSheet() {
     cameraThumbUrls.forEach(url => URL.revokeObjectURL(url));
     cameraThumbUrls.clear();
@@ -16456,24 +16457,73 @@
     }
     if (clearBtn) clearBtn.style.display = 'inline-flex';
     grid.innerHTML = '';
+
+    const groups = [];
+    const groupMap = new Map();
     state.camRollShots.forEach((s, idx) => {
-      const card = document.createElement('div');
-      card.className = 'shot-card';
-      const thumbnailUrl = URL.createObjectURL(s.thumbnailBlob);
-      cameraThumbUrls.add(thumbnailUrl);
-      const shotLabel = `R${s.rollNumber || 1} · #${String(s.num).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
-      card.innerHTML = `
-        <img src="${thumbnailUrl}" alt="Shot ${s.num}" style="cursor:pointer;" />
-        <button class="shot-del-btn" type="button" title="Delete ${shotLabel}" aria-label="Delete ${shotLabel}">🗑</button>
-        <div class="shot-foot">
-          <span>${shotLabel}</span>
-          <button class="btn-pill btn-save-icon btn-save-shot" type="button" title="Save ${shotLabel}" aria-label="Save ${shotLabel}" style="min-width:38px;min-height:30px;padding:0 8px;font-size:14px;">💾</button>
-        </div>
+      const rollNum = Math.max(1, Number(s.rollNumber) || 1);
+      const key = s.rollId || `n-${rollNum}`;
+      let grp = groupMap.get(key);
+      if (!grp) {
+        grp = { key, rollNum, filmName: s.filmName || '', items: [] };
+        groupMap.set(key, grp);
+        groups.push(grp);
+      }
+      grp.items.push({ s, idx });
+    });
+
+    groups.forEach((grp, gIdx) => {
+      const groupEl = document.createElement('div');
+      groupEl.className = 'roll-sample-group';
+      groupEl.style.gridColumn = '1 / -1';
+      const isOpen = contactRollExpandState.has(grp.key) ? contactRollExpandState.get(grp.key) : (gIdx === 0);
+
+      const headerBtn = document.createElement('button');
+      headerBtn.type = 'button';
+      headerBtn.className = 'roll-group-toggle';
+      headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const rollTitle = `Roll #${String(grp.rollNum).padStart(2, '0')}`;
+      const filmTag = grp.filmName ? ` · ${escapeHtml(grp.filmName)}` : '';
+      const shotCountText = `${grp.items.length} ${grp.items.length === 1 ? 'shot' : 'shots'}`;
+      headerBtn.innerHTML = `
+        <span>🎞️ ${rollTitle}${filmTag}</span>
+        <span class="roll-group-meta">${shotCountText} <span class="roll-group-chevron">▾</span></span>
       `;
-      card.querySelector('img').addEventListener('click', () => openPhotoViewer(idx));
-      card.querySelector('.shot-del-btn').addEventListener('click', e => { e.stopPropagation(); deleteRollShot(s); });
-      card.querySelector('.btn-save-shot').addEventListener('click', () => saveRollPhoto(s));
-      grid.appendChild(card);
+
+      const subGrid = document.createElement('div');
+      subGrid.className = 'contact-grid-2';
+      if (!isOpen) subGrid.style.display = 'none';
+
+      headerBtn.addEventListener('click', () => {
+        const nextOpen = subGrid.style.display === 'none';
+        contactRollExpandState.set(grp.key, nextOpen);
+        headerBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        subGrid.style.display = nextOpen ? '' : 'none';
+      });
+
+      grp.items.forEach(({ s, idx }) => {
+        const card = document.createElement('div');
+        card.className = 'shot-card';
+        const thumbnailUrl = URL.createObjectURL(s.thumbnailBlob);
+        cameraThumbUrls.add(thumbnailUrl);
+        const shotLabel = `R${grp.rollNum} · #${String(s.num).padStart(2, '0')}${s.isDiptych ? ' · 2F' : ''}`;
+        card.innerHTML = `
+          <img src="${thumbnailUrl}" alt="Shot ${s.num}" style="cursor:pointer;" />
+          <button class="shot-del-btn" type="button" title="Delete ${shotLabel}" aria-label="Delete ${shotLabel}">🗑</button>
+          <div class="shot-foot">
+            <span>${shotLabel}</span>
+            <button class="btn-pill btn-save-icon btn-save-shot" type="button" title="Save ${shotLabel}" aria-label="Save ${shotLabel}" style="min-width:38px;min-height:30px;padding:0 8px;font-size:14px;">💾</button>
+          </div>
+        `;
+        card.querySelector('img').addEventListener('click', () => openPhotoViewer(idx));
+        card.querySelector('.shot-del-btn').addEventListener('click', e => { e.stopPropagation(); deleteRollShot(s); });
+        card.querySelector('.btn-save-shot').addEventListener('click', () => saveRollPhoto(s));
+        subGrid.appendChild(card);
+      });
+
+      groupEl.appendChild(headerBtn);
+      groupEl.appendChild(subGrid);
+      grid.appendChild(groupEl);
     });
     updateSaveAllUI();
   }
@@ -19305,7 +19355,7 @@
   await loadSampleScenePhotos();
   loadSourceCanvas(SAMPLES[0].canvas, null, { sampleId: SAMPLES[0].id, forcePreviewRender: state.activeTab === 'darkroom' });
   if (hasUrlPreset) showToast('🔗 Applied shared film recipe');
-  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, openPhotoViewer, closePhotoViewer, state };
+  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, state };
 })();
 </script>
 </body>
