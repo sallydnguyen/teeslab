@@ -70,4 +70,6 @@ These locally bundled real-film sample photographs (2 per film roll across all 3
 | `ilford-delta-100-2.jpg` | Ilford Delta 100 | Studio portrait & smooth tonal gradation | Chris McPhee (Flickr / Filmtypes) |
 | `ilford-delta-3200-1.jpg` | Ilford Delta 3200 | Night street rain & gritty atmospheric grain | boklm (Flickr / Filmtypes) |
 | `ilford-delta-3200-2.jpg` | Ilford Delta 3200 | Low-light indoor jazz & dramatic grain | Colin Poe (Flickr / Filmtypes) |
+| `agfa-vista-200-1.jpg` | AgfaPhoto Vista Plus 200 | Bangkok red roadster & vibrant street signs | 405 Mi16 (Flickr / Filmtypes) |
+| `agfa-vista-200-2.jpg` | AgfaPhoto Vista Plus 200 | Sunlit corner cafe & lush foliage | Sai Mr. (Flickr / Filmtypes) |
 

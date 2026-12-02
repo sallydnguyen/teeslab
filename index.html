@@ -6557,7 +6557,7 @@
 
       <div class="picker-section" id="pickerSecFilm">
         <div class="filter-pills-wrap" id="filmBrandPills">
-          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (33)</button>
+          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (34)</button>
           <button class="filter-chip" data-fbrand="match" id="btnFilmMatchFilter" type="button">★ Best (11)</button>
           <button class="filter-chip" data-fbrand="portrait" type="button">Portrait</button>
           <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
@@ -6908,6 +6908,7 @@
 
     // Other Brands (Agfa, Amber, CineStill, Ilford, Lomography, PoPho)
     { id: 'agfa-apx-400', vibe: null, brand: 'bw', brandLabel: 'AGFA', name: 'Agfa APX 400', subtitle: 'Smooth silver monochrome', iso: 400, edgeCode: 'AGFA APX 400      15', matrix: [1,0,0,0,1,0,0,0,1], shadowTint: [0,1,4], midTint: [1,1,2], highlightTint: [2,2,4], foliageShift: null, skyShift: null, skinProtect: 0, saturation: 0, contrast: 1.06, blackLift: 0.030, grainBase: 23, grainSize: 0.96, halationBase: 6, isBW: true, bwWeights: [0.30,0.56,0.14] },
+    { id: 'agfa-vista-200', vibe: null, brand: 'cinema', brandLabel: 'AGFA', name: 'Agfa Vista 200', subtitle: 'Punchy vivid reds & crisp holiday contrast', iso: 200, edgeCode: 'AGFA VISTA 200    24', matrix: [1.08,0.02,-0.02,0.0,1.02,-0.01,-0.01,0.01,1.00], shadowTint: [-2,1,5], midTint: [5,2,-3], highlightTint: [12,6,-5], foliageShift: {gBoost:6,bShift:-3,rShift:4,satScale:1.06}, skyShift: {cyanBoost:8,bDepth:15}, redHueShift: -8, skinWarmth: 5, vibrance: 0.09, skinProtect: 0.80, saturation: 1.11, contrast: 1.05, blackLift: 0.024, grainBase: 17, grainSize: 0.88, halationBase: 14, isBW: false },
     { id: 'amber-t800', vibe: 'hk', brand: 'cinema', brandLabel: 'RETO', name: 'Amber T800', subtitle: 'HK tungsten night & warm amber halation', iso: 800, edgeCode: 'RETO AMBER T800  27', matrix: [0.97,0.02,0.02,-0.01,1.02,0.03,0.02,0.05,1.07], shadowTint: [-18,10,22], midTint: [-7,3,13], highlightTint: [18,8,-9], foliageShift: {gBoost:3,bShift:16,rShift:-12,satScale:0.96}, skyShift: {cyanBoost:21,bDepth:12}, redHueShift: -9, skinWarmth: 6, vibrance: 0.05, skinProtect: 0.72, saturation: 1.06, contrast: 1.08, blackLift: 0.032, grainBase: 28, grainSize: 1.05, halationBase: 64, isBW: false },
     { id: 'cinestill-50d', vibe: 'hk', brand: 'cinema', brandLabel: 'CINE', name: 'CineStill 50D', subtitle: 'Ultra-fine sunlit gold & cinema halation', iso: 50, edgeCode: 'CINESTILL 50D    05', matrix: [1.06,0.02,-0.02,0.01,1.02,-0.01,-0.01,0.01,0.97], shadowTint: [-3,3,5], midTint: [9,5,-4], highlightTint: [16,9,-6], foliageShift: {gBoost:5,bShift:-3,rShift:6,satScale:1.05}, skyShift: {cyanBoost:9,bDepth:14}, redHueShift: -8, skinWarmth: 7, vibrance: 0.08, skinProtect: 0.87, saturation: 1.06, contrast: 1.03, blackLift: 0.030, grainBase: 9, grainSize: 0.74, halationBase: 48, isBW: false },
     { id: 'cinestill-400d', vibe: 'hk', brand: 'cinema', brandLabel: 'CINE', name: 'CineStill 400D', subtitle: 'Daylight cinema tones & soft red halation', iso: 400, edgeCode: 'CINESTILL 400D   28', matrix: [1.04,0.02,-0.02,0.01,1.02,-0.01,-0.01,0.02,0.97], shadowTint: [-4,3,5], midTint: [7,4,-3], highlightTint: [14,8,-5], foliageShift: {gBoost:4,bShift:-2,rShift:6,satScale:1.02}, skyShift: {cyanBoost:8,bDepth:12}, redHueShift: -7, skinWarmth: 6, vibrance: 0.06, skinProtect: 0.86, saturation: 1.04, contrast: 1.01, blackLift: 0.034, grainBase: 21, grainSize: 0.96, halationBase: 44, isBW: false },
@@ -6964,6 +6965,7 @@
     'lomo-800': 'Punchy warm night & amber',
     'ilford-hp5': 'Documentary black & white · Classic street',
     'agfa-apx-400': 'Smooth silver monochrome',
+    'agfa-vista-200': 'Punchy vivid reds & crisp holiday contrast',
     'fuji-c200': 'Japanese cool greens · Clean daylight',
     'cinestill-400d': 'Daylight cinema tones & soft red halation',
     'kodak-ektachrome-e100': 'Ultra-fine grain & neutral vivid slide',
@@ -7125,6 +7127,10 @@
     'agfa-apx-400': {
       scenes: ['portrait', 'everyday', 'night'],
       tip: 'Smoother silver-slate gradation and finer midtones for cafe shadows & B&W portraits.'
+    },
+    'agfa-vista-200': {
+      scenes: ['everyday', 'landscape'],
+      tip: 'Sắc đỏ rực rỡ đặc trưng, tương phản tươi tắn & tông ấm nhẹ — du lịch nắng gắt, phố xá & đời thường hoài cổ.'
     },
     'fuji-c200': {
       scenes: ['everyday', 'landscape'],
@@ -7289,6 +7295,10 @@
     'ilford-delta-3200': [
       { src: './assets/film-samples/ilford-delta-3200-1.jpg', caption: 'Night street rain & gritty atmospheric grain', credit: 'boklm' },
       { src: './assets/film-samples/ilford-delta-3200-2.jpg', caption: 'Low-light indoor jazz & dramatic grain', credit: 'Colin Poe' }
+    ],
+    'agfa-vista-200': [
+      { src: './assets/film-samples/agfa-vista-200-1.jpg', caption: 'Bangkok red roadster & vibrant street signs', credit: '405 Mi16' },
+      { src: './assets/film-samples/agfa-vista-200-2.jpg', caption: 'Sunlit corner cafe & lush foliage', credit: 'Sai Mr.' }
     ],
     'kodak-vision3-200t': [
       { src: './assets/film-samples/kodak-vision3-200t-1.jpg', caption: 'Golden hour street alley', credit: 'Bastian Kratzke' },
@@ -19236,7 +19246,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261127-2050';
+  const APP_BUILD = '20261201-2330';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });

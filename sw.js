@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tees-lab-shell-v229';
+const CACHE_NAME = 'tees-lab-shell-v230';
 const CORE_FILES = [
   './', './index.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
@@ -42,6 +42,7 @@ const WARM_FILES = [
   './assets/gear/films/ilford-delta-3200.webp',
   './assets/gear/films/ilford-hp5.webp',
   './assets/gear/films/agfa-apx-400.webp',
+  './assets/gear/films/agfa-vista-200.webp',
   './assets/gear/films/lomo-800.webp',
   './assets/gear/films/popho-luminar-100.webp'
 ];
