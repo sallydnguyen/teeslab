@@ -5861,6 +5861,47 @@
       .app-shell[data-active-tab="camera"]:not(.picker-open) .bnav-btn[data-tab="darkroom"] {
         height: 34px;
       }
+      .app-shell[data-active-tab="camera"] {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      .app-shell[data-active-tab="camera"].picker-open {
+        flex-direction: row;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #view-camera {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .cam-wrap {
+        height: 100%;
+        padding: 4px 6px;
+        gap: 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .cam-top-plate {
+        margin-bottom: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .cam-vf-box {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
+        width: clamp(330px, 50vw, 450px);
+        flex: 0 0 clamp(330px, 50vw, 450px);
+        height: 100% !important;
+        max-height: 100% !important;
+        border-top: none;
+        border-left: 1px solid #2b303c;
+        border-radius: 14px 0 0 14px;
+        padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-barrel-ring {
+        height: 22px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-barrel-ring[data-ring="focal"] {
+        height: 20px;
+      }
     }
   </style>
 </head>
