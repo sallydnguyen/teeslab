@@ -6326,6 +6326,22 @@
     }
     .pro-key-msg.is-ok { color: #34d399; }
     .pro-key-msg.is-err { color: #f87171; }
+    .picker-tile.is-pro-locked { position: relative; }
+    .pro-lock-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 3;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(17, 21, 30, 0.9);
+      color: #f3d28a;
+      border: 1px solid rgba(212, 168, 83, 0.6);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -7390,7 +7406,7 @@
           <div class="pro-key-msg" id="proKeyMsg"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <a class="btn-pill btn-ghost" href="./about.html#pricing" style="height:36px;justify-content:center;font-size:12px;text-decoration:none;">🛒 Xem gói Pro</a>
+          <a class="btn-pill btn-ghost" href="./vietqr.html" style="height:36px;justify-content:center;font-size:12px;text-decoration:none;">🛒 Mua mã Pro (VietQR)</a>
           <button class="btn-pill btn-ghost" id="btnResetProKey" type="button" style="height:36px;justify-content:center;font-size:12px;display:none;">Hủy kích hoạt</button>
           <button class="btn-pill btn-ghost" id="btnProLater" type="button" style="height:36px;justify-content:center;font-size:12px;">Đóng</button>
         </div>
@@ -12033,11 +12049,13 @@
     if (bodyTrack.childElementCount !== VIEWFINDER_MODES.length) {
       bodyTrack.innerHTML = '';
       VIEWFINDER_MODES.forEach(m => {
+        const locked = isBodyProLocked(m.id);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.id = m.id;
-        btn.className = 'picker-tile';
+        btn.className = `picker-tile${locked ? ' is-pro-locked' : ''}`;
         btn.innerHTML = `
+          ${locked ? '<span class="pro-lock-badge">🔒 PRO</span>' : ''}
           <div class="combo-card-art">${renderBodyArt(m.id, m.name)}</div>
           <span class="picker-tile-name">${escapeHtml(m.name)}</span>
           <span class="picker-tile-sub">${escapeHtml(m.formatLabel)}</span>
@@ -12160,17 +12178,19 @@
       }
       filteredFilms.forEach(f => {
         const isRec = POPULAR_BEST_FILM_SET.has(f.id);
+        const locked = isFilmProLocked(f.id);
         const vibeMeta = f.vibe ? FILM_VIBE_META[f.vibe] : null;
         const btn = document.createElement('div');
         btn.setAttribute('role', 'button');
         btn.tabIndex = 0;
         btn.dataset.id = f.id;
-        btn.className = `picker-tile${isRec ? ' is-rec' : ''}`;
+        btn.className = `picker-tile${isRec ? ' is-rec' : ''}${locked ? ' is-pro-locked' : ''}`;
         const badgeHtml = isRec
           ? '<span class="picker-rec-badge" title="Popular & Recommended film">★ Best</span>'
           : '';
         btn.innerHTML = `
           <button class="picker-info-btn" type="button" title="${escapeHtml(f.name)} info" aria-label="${escapeHtml(f.name)} info">i</button>
+          ${locked ? '<span class="pro-lock-badge">🔒 PRO</span>' : ''}
           ${vibeMeta ? `<span class="picker-vibe-badge ${vibeMeta.className}" title="${escapeHtml(vibeMeta.label)}">${vibeMeta.badge}</span>` : ''}
           ${badgeHtml}
           <div class="combo-card-art">${renderFilmArt(f.id, f.name)}</div>
@@ -13058,7 +13078,52 @@
     state.recentFilmIds = [filmId, ...cur].slice(0, 5);
   }
 
+  const PRO_STORAGE_KEY = 'tlab_pro_license_v1';
+  const PRO_BODY_IDS = new Set(['hasselblad-500cm', 'half-frame', 'instax']);
+  const PRO_FILM_IDS = new Set([
+    'fuji-natura-1600',
+    'fuji-velvia-50',
+    'adox-color-mission',
+    'amber-t800',
+    'harman-phoenix-200',
+    'harman-red-125',
+    'ilford-delta-3200',
+    'lomochrome-metropolis',
+    'lomochrome-purple',
+    'lomochrome-turquoise',
+    'orwo-nc400',
+    'orwo-nc500'
+  ]);
+
+  function getProLicense() {
+    try {
+      const raw = localStorage.getItem(PRO_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.active ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isProUnlocked() {
+    return Boolean(getProLicense()?.active);
+  }
+
+  function isBodyProLocked(bodyId) {
+    return PRO_BODY_IDS.has(bodyId) && !isProUnlocked();
+  }
+
+  function isFilmProLocked(filmId) {
+    return PRO_FILM_IDS.has(filmId) && !isProUnlocked();
+  }
+
   function selectFilmStock(filmId) {
+    if (isFilmProLocked(filmId)) {
+      openProLicenseSheet();
+      showToast('✦ Cuộn film này thuộc gói T-Lab Pro');
+      return;
+    }
     state.labOriginalMode = false;
     state.filmId = filmId;
     state.camISO = null;
@@ -13142,6 +13207,11 @@
   }
 
   function selectViewfinderMode(modeId) {
+    if (isBodyProLocked(modeId)) {
+      openProLicenseSheet();
+      showToast('✦ Dòng máy này thuộc gói T-Lab Pro');
+      return;
+    }
     const mode = VIEWFINDER_MODES.find(m => m.id === modeId) || VIEWFINDER_MODES[0];
     resetPnsTransientState();
     state.bodyId = mode.id;
@@ -20704,7 +20774,6 @@
   setTimeout(maybeShowPwaBanner, 2200);
 
   // 2. T-LAB PRO LICENSE KEY SYSTEM (OFFLINE CHECKSUM + OPTIONAL GUMROAD/LEMON SQUEEZY API)
-  const PRO_STORAGE_KEY = 'tlab_pro_license_v1';
   const GUMROAD_PRODUCT_ID = ''; // Optional: paste Gumroad product_id to verify online keys
   const proBackdrop = document.getElementById('proLicenseBackdrop');
   const proStatusPill = document.getElementById('proStatusPill');
@@ -20737,21 +20806,6 @@
     return computeProChecksum(m[1]) === m[2];
   }
 
-  function getProLicense() {
-    try {
-      const raw = localStorage.getItem(PRO_STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed && parsed.active ? parsed : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function isProUnlocked() {
-    return Boolean(getProLicense()?.active);
-  }
-
   const camProBadgeBtn = document.getElementById('btnCamProBadge');
 
   function syncProUI() {
@@ -20774,6 +20828,11 @@
     }
     if (btnResetProKey) btnResetProKey.style.display = active ? 'inline-flex' : 'none';
     if (btnProLater) btnProLater.style.display = active ? 'none' : 'inline-flex';
+    const bodyTrackEl = document.getElementById('pickerBodyTrack');
+    const filmTrackEl = document.getElementById('pickerFilmTrack');
+    if (bodyTrackEl) bodyTrackEl.innerHTML = '';
+    if (filmTrackEl) delete filmTrackEl.dataset.filterKey;
+    if (typeof renderComboPickerSheet === 'function') renderComboPickerSheet();
   }
 
   camProBadgeBtn?.addEventListener('click', openProLicenseSheet);
