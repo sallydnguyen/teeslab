@@ -6558,7 +6558,7 @@
       <div class="picker-section" id="pickerSecFilm">
         <div class="filter-pills-wrap" id="filmBrandPills">
           <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (34)</button>
-          <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Hay dùng (5)</button>
+          <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (5)</button>
           <button class="filter-chip" data-fbrand="match" id="btnFilmMatchFilter" type="button">★ Best (11)</button>
           <button class="filter-chip" data-fbrand="portrait" type="button">Portrait</button>
           <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
@@ -11079,7 +11079,7 @@
     const allChip = document.getElementById('btnFilmAllFilter');
     if (allChip) allChip.textContent = `All (${FILM_STOCKS.length})`;
     const recentChip = document.getElementById('btnFilmRecentFilter');
-    if (recentChip) recentChip.textContent = `Hay dùng (${filteredFilms.length && state.filmBrandFilter === 'recent' ? filteredFilms.length : 5})`;
+    if (recentChip) recentChip.textContent = `Recent (${filteredFilms.length && state.filmBrandFilter === 'recent' ? filteredFilms.length : 5})`;
     const hkChip = document.getElementById('btnFilmHkFilter');
     if (hkChip) hkChip.textContent = `HK (${hkCount})`;
     const jpChip = document.getElementById('btnFilmJpFilter');
@@ -11367,7 +11367,7 @@
           </div>
           <div class="filter-pills-wrap" id="labFilmBrandPills">
             <button class="filter-chip" data-lab-fbrand="all" type="button">All (${FILM_STOCKS.length})</button>
-            <button class="filter-chip" data-lab-fbrand="recent" type="button">Hay dùng (5)</button>
+            <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (5)</button>
             <button class="filter-chip" data-lab-fbrand="match" type="button">★ Best (${POPULAR_BEST_FILM_IDS.length})</button>
             <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait</button>
             <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday</button>
@@ -15481,8 +15481,9 @@
 
       if (hasLiveVideo) {
         const isCapturing = !!document.getElementById('btnShutter')?.disabled;
-        const slowThrottle = !!(appShellEl?.classList.contains('picker-open') || state.camNeedsRewind);
-        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? (isMoving ? 30 : 82) : 180));
+        const isPickerOpen = !!appShellEl?.classList.contains('picker-open');
+        const slowThrottle = !!state.camNeedsRewind;
+        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? (isPickerOpen ? 66 : (isMoving ? 30 : 82)) : 180));
         const elapsed = nowTs - last;
         state.camLoopToken = (state.camLoopToken || 0) + 1;
         window.clearTimeout(state.camLoopTimer);
