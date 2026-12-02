@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090a0c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="Tee's Film Lab" />
-  <title>Tee's Film Lab — 35mm Film Mobile</title>
+  <meta name="apple-mobile-web-app-title" content="T-Lab Film" />
+  <title>T-Lab Film — 35mm Film Mobile</title>
   <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <link rel="apple-touch-icon" href="./logo.jpg" />
   <link rel="manifest" href="./manifest.json" />
@@ -5797,10 +5797,10 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo-wrap">
-          <img src="./logo.jpg" alt="Tee's Film Lab" class="brand-logo-img" />
+          <img src="./logo.jpg" alt="T-Lab Film" class="brand-logo-img" />
         </div>
         <div class="brand-info">
-          <div class="brand-title">Tee's Film Lab</div>
+          <div class="brand-title">T-Lab Film</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -6025,7 +6025,7 @@
         <!-- Minimal Camera Top Plate (Mini Logo + Counter | Wind Lever + Sound Toggle) -->
         <div class="cam-top-plate">
           <div class="cam-plate-left">
-            <div class="cam-mini-logo" title="Tee's Film Lab"><img src="./logo.jpg" alt="Tee's Film Lab" /></div>
+            <div class="cam-mini-logo" title="T-Lab Film"><img src="./logo.jpg" alt="T-Lab Film" /></div>
           </div>
           <div class="cam-top-right">
             <button class="cam-wind-lever is-cocked is-auto" id="btnWindFilm" type="button" title="Film advance lever — tap/swipe to wind, hold for Auto-Wind" aria-label="Wind film (hold for Auto-Wind)">
@@ -17047,7 +17047,7 @@
     });
   }
 
-  const TEES_ALBUM_NAME = "Tee's Film Lab";
+  const TEES_ALBUM_NAME = "T-Lab Film";
   function getNativeAlbumPlugin() {
     const cap = window.Capacitor;
     if (!cap?.isNativePlatform?.()) return null;
@@ -17342,8 +17342,8 @@
     const customCaption = String(opts.customCaption ?? (opts.fromCamera ? '' : state.exportCaption) ?? '').trim();
     const camCaption = isPnsBody ? body.name : `${body.name} - ${lensShort}`;
     const captionText = isOrig
-      ? `Original Photo (Unedited) | ${camCaption} | ${dateDisplay} | Tee's Film Lab`
-      : `Film: ${film.name} (ISO ${iso}, ${filmTypeLabel}) | Camera: ${camCaption} | Shutter: ${shutterHz >= 1 ? `1/${Math.round(shutterHz)}s` : `${(1 / shutterHz).toFixed(1)}s`} | Strength ${opts.fromCamera ? 85 : state.strength}%, Exp ${evStr}, Grain ${grainVal}%, Frame ${frameLabel}${state.leakType !== 'none' && state.leakAmt > 0 ? `, Leak ${state.leakAmt}%` : ''} | ${dateDisplay} | Tee's Film Lab`;
+      ? `Original Photo (Unedited) | ${camCaption} | ${dateDisplay} | T-Lab Film`
+      : `Film: ${film.name} (ISO ${iso}, ${filmTypeLabel}) | Camera: ${camCaption} | Shutter: ${shutterHz >= 1 ? `1/${Math.round(shutterHz)}s` : `${(1 / shutterHz).toFixed(1)}s`} | Strength ${opts.fromCamera ? 85 : state.strength}%, Exp ${evStr}, Grain ${grainVal}%, Frame ${frameLabel}${state.leakType !== 'none' && state.leakAmt > 0 ? `, Leak ${state.leakAmt}%` : ''} | ${dateDisplay} | T-Lab Film`;
     return {
       film, body, lens, isOrig, iso, focalMm, focal35mm, apertureNum, shutterHz, evVal, lensShort, evStr, frameLabel, filmTypeLabel,
       dateExif, dateDisplay, headline, subline, footerLeft, footerRight, captionText, customCaption
@@ -17396,10 +17396,10 @@
       const customCaption = String(spec.customCaption || '').trim();
 
       const ifd0Entries = [
-        mkAscii(0x010F, "Tee's Film Lab"),
+        mkAscii(0x010F, "T-Lab Film"),
         mkAscii(0x0110, cleanModel),
         mkShort(0x0112, 1),
-        mkAscii(0x0131, `Tee's Film Lab v${document.getElementById('versionLabel')?.textContent?.replace(/^v/i, '') || '2.4'}`),
+        mkAscii(0x0131, `T-Lab Film v${document.getElementById('versionLabel')?.textContent?.replace(/^v/i, '') || '2.4'}`),
         mkAscii(0x0132, spec.dateExif),
         mkLong(0x8769, 0)
       ];
@@ -17416,7 +17416,7 @@
         mkSRat(0x9204, Math.round((Number(spec.evVal) || 0) * 10), 10),
         mkRat(0x920A, Math.max(10, Math.round((spec.focalMm || 50) * 10)), 10),
         mkShort(0xA405, Math.max(10, Math.min(1000, Math.round(spec.focal35mm || spec.focalMm || 50)))),
-        mkAscii(0xA433, "Tee's Film Lab"),
+        mkAscii(0xA433, "T-Lab Film"),
         mkAscii(0xA434, cleanLens)
       ];
       if (customCaption) {

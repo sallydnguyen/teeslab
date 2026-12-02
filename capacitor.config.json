@@ -1,6 +1,6 @@
 {
   "appId": "com.teeslab.film",
-  "appName": "Tee's Film Lab",
+  "appName": "T-Lab Film",
   "webDir": "www",
   "ios": {
     "contentInset": "never",
