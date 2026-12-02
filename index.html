@@ -11409,13 +11409,20 @@
     syncPickerActiveUI();
   }
 
-  const TWEAK_FRAME_LABELS = { 'none': 'Off', '35mm-sprocket': '35mm', 'darkroom-white': 'Border', 'polaroid': 'Polaroid' };
+  const TWEAK_FRAME_LABELS = { 'none': 'Off', '35mm-sprocket': '35mm', 'darkroom-white': 'Border', 'polaroid': 'Instax' };
   const TWEAK_FRAME_OPTIONS = [
     { id: 'none', label: 'Off', sub: 'Full bleed photo', cls: 'f-none' },
     { id: 'darkroom-white', label: 'Border', sub: 'White lab paper', cls: 'f-border' },
     { id: '35mm-sprocket', label: '35mm', sub: 'Film sprocket holes', cls: 'f-35mm' },
-    { id: 'polaroid', label: 'Polaroid', sub: 'Classic instant border', cls: 'f-polaroid' }
+    { id: 'polaroid', label: 'Instax', sub: 'Instant white border', cls: 'f-polaroid' }
   ];
+  function getFrameOptionsForBody(bodyOrId = state.bodyId) {
+    const id = typeof bodyOrId === 'string' ? bodyOrId : bodyOrId?.id;
+    if (id === 'instax') {
+      return TWEAK_FRAME_OPTIONS.filter(o => o.id === 'polaroid' || o.id === 'none');
+    }
+    return TWEAK_FRAME_OPTIONS.filter(o => o.id !== 'polaroid');
+  }
 
   function resetSingleTweak(key) {
     const { film } = getSelectedGear();
@@ -11785,10 +11792,12 @@
 
     const frameStrip = document.getElementById('tweakFrameStrip');
     if (frameStrip) {
-      if (!frameStrip.dataset.built) {
-        frameStrip.dataset.built = '1';
+      const frameOpts = getFrameOptionsForBody(state.bodyId);
+      const frameKey = frameOpts.map(o => o.id).join('|');
+      if (frameStrip.dataset.frameKey !== frameKey) {
+        frameStrip.dataset.frameKey = frameKey;
         frameStrip.innerHTML = '';
-        TWEAK_FRAME_OPTIONS.forEach(opt => {
+        frameOpts.forEach(opt => {
           const card = document.createElement('button');
           card.type = 'button';
           card.dataset.frameId = opt.id;
@@ -12313,7 +12322,8 @@
     state.camLockedEV = null;
     state.camLockedLum = null;
     if (mode.id !== 'half-frame') clearPendingHalfFrame();
-    if (mode.id === 'instax' && state.frameType === '35mm-sprocket') state.frameType = 'polaroid';
+    if (mode.id === 'instax') state.frameType = 'polaroid';
+    else if (state.frameType === 'polaroid') state.frameType = 'darkroom-white';
     const focals = getModeFocals(mode.id);
     const keepCurrent = focals.find(f => f.id === state.lensId);
     const nextFocal = keepCurrent || focals.find(f => f.id === mode.defaultFocalId) || focals[0];
@@ -14669,7 +14679,7 @@
 
     const frameBtn = document.getElementById('btnVfFrameToggle');
     if (frameBtn) {
-      const labels = { 'none': 'FRAME: OFF', '35mm-sprocket': 'FRAME: 35MM', 'darkroom-white': 'FRAME: BORDER', 'polaroid': 'FRAME: POLAROID' };
+      const labels = { 'none': 'FRAME: OFF', '35mm-sprocket': 'FRAME: 35MM', 'darkroom-white': 'FRAME: BORDER', 'polaroid': 'FRAME: INSTAX' };
       frameBtn.textContent = labels[state.frameType] || 'FRAME: OFF';
       frameBtn.classList.toggle('active', state.frameType !== 'none');
     }
@@ -19264,8 +19274,9 @@
     renderPreview();
   });
   document.getElementById('btnVfFrameToggle').addEventListener('click', () => {
-    const order = ['none', 'darkroom-white', '35mm-sprocket', 'polaroid'];
-    state.frameType = order[(order.indexOf(state.frameType) + 1) % order.length];
+    const order = getFrameOptionsForBody(state.bodyId).map(o => o.id);
+    const curIdx = order.indexOf(state.frameType);
+    state.frameType = order[(curIdx >= 0 ? curIdx + 1 : 0) % order.length];
     playLensClickSound(false, 'ev');
     syncAllUI();
     renderPreview();
