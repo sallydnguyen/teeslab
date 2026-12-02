@@ -6559,7 +6559,6 @@
         <div class="filter-pills-wrap" id="filmBrandPills">
           <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (34)</button>
           <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (5)</button>
-          <button class="filter-chip" data-fbrand="match" id="btnFilmMatchFilter" type="button">★ Best (11)</button>
           <button class="filter-chip" data-fbrand="portrait" type="button">Portrait</button>
           <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
           <button class="filter-chip" data-fbrand="landscape" type="button">Landscape</button>
@@ -11068,7 +11067,7 @@
     });
 
     // 3. Film Stocks Track (all rolls filtered by Vibe, scene, or ★ Best match)
-    const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'match', 'portrait', 'everyday', 'landscape', 'night']);
+    const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
     const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
@@ -11084,8 +11083,6 @@
     if (hkChip) hkChip.textContent = `HK (${hkCount})`;
     const jpChip = document.getElementById('btnFilmJpFilter');
     if (jpChip) jpChip.textContent = `JP (${jpCount})`;
-    const matchChip = document.getElementById('btnFilmMatchFilter');
-    if (matchChip) matchChip.textContent = `★ Best (${POPULAR_BEST_FILM_IDS.length})`;
 
     document.querySelectorAll('#filmBrandPills .filter-chip[data-fbrand]').forEach(chip => {
       chip.classList.toggle('active', chip.dataset.fbrand === state.filmBrandFilter);
@@ -11350,7 +11347,7 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'match', 'portrait', 'everyday', 'landscape', 'night']);
+      const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
       const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
@@ -11368,7 +11365,6 @@
           <div class="filter-pills-wrap" id="labFilmBrandPills">
             <button class="filter-chip" data-lab-fbrand="all" type="button">All (${FILM_STOCKS.length})</button>
             <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (5)</button>
-            <button class="filter-chip" data-lab-fbrand="match" type="button">★ Best (${POPULAR_BEST_FILM_IDS.length})</button>
             <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait</button>
             <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday</button>
             <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape</button>
@@ -17660,7 +17656,7 @@
   document.getElementById('btnApplyBodyMatch')?.addEventListener('click', applyRecommendedPairForBody);
   document.getElementById('btnJumpRecLens')?.addEventListener('click', () => setPickerTab('lens'));
   document.getElementById('btnJumpRecFilm')?.addEventListener('click', () => {
-    state.filmBrandFilter = 'match';
+    state.filmBrandFilter = 'all';
     renderComboPickerSheet();
     setPickerTab('film');
   });
