@@ -11301,9 +11301,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.id = f.id;
-        btn.className = `picker-tile${isRec ? ' is-rec' : ''}`;
+        btn.className = 'picker-tile';
         btn.innerHTML = `
-          ${isRec ? '<span class="picker-rec-badge" title="Recommended for this body">★ Best</span>' : ''}
           <div class="combo-card-art">${svgFocalBadge(f)}</div>
           <span class="picker-tile-name">${escapeHtml(f.label)}</span>
           <span class="picker-tile-sub">${escapeHtml(f.tileSub || f.meta)}</span>
@@ -11595,9 +11594,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.id = f.id;
-          btn.className = `picker-tile${isRec ? ' is-rec' : ''}`;
+          btn.className = 'picker-tile';
           btn.innerHTML = `
-            ${isRec ? '<span class="picker-rec-badge">★ Best</span>' : ''}
             <div class="combo-card-art">${svgFocalBadge(f)}</div>
             <div class="lab-lens-txt">
               <span class="picker-tile-name">${escapeHtml(f.label)}</span>
