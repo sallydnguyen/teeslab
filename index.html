@@ -6558,7 +6558,7 @@
       <div class="picker-section" id="pickerSecFilm">
         <div class="filter-pills-wrap" id="filmBrandPills">
           <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (34)</button>
-          <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (5)</button>
+          <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (0)</button>
           <button class="filter-chip" data-fbrand="portrait" type="button">Portrait</button>
           <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
           <button class="filter-chip" data-fbrand="landscape" type="button">Landscape</button>
@@ -7173,11 +7173,10 @@
     }
   };
 
-  const DEFAULT_RECENT_FILM_IDS = ['kodak-portra-400', 'kodak-gold-200', 'fuji-c200', 'cinestill-800t', 'agfa-vista-200'];
   function getFilmsByFilter(filterKey) {
     if (filterKey === 'all') return FILM_STOCKS;
     if (filterKey === 'recent') {
-      const ids = Array.isArray(state?.recentFilmIds) && state.recentFilmIds.length ? state.recentFilmIds : DEFAULT_RECENT_FILM_IDS;
+      const ids = Array.isArray(state?.recentFilmIds) ? state.recentFilmIds : [];
       return ids.map(id => FILM_STOCKS.find(f => f.id === id)).filter(Boolean).slice(0, 5);
     }
     if (filterKey === 'match') {
@@ -8819,7 +8818,7 @@
     afTargetPos: 0.45,
     focusPoint: { x: 0.5, y: 0.48 },
     filmId: 'kodak-portra-400',
-    recentFilmIds: DEFAULT_RECENT_FILM_IDS.slice(),
+    recentFilmIds: [],
     filmBrandFilter: 'all',
     pickerTab: 'camera',
     activeTweakKey: 'strength',
@@ -11073,16 +11072,17 @@
     const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
-    const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
+    const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
     document.getElementById('pickerFilmCount').innerHTML = `<strong>${String(filmIdx).padStart(2, '0')}</strong>/${filteredFilms.length}`;
 
+    const recentCount = getFilmsByFilter('recent').length;
     const bwCount = FILM_STOCKS.filter(f => !!f.isBW).length;
     const hkCount = FILM_STOCKS.filter(f => f.vibe === 'hk').length;
     const jpCount = FILM_STOCKS.filter(f => f.vibe === 'jp').length;
     const allChip = document.getElementById('btnFilmAllFilter');
     if (allChip) allChip.textContent = `All (${FILM_STOCKS.length})`;
     const recentChip = document.getElementById('btnFilmRecentFilter');
-    if (recentChip) recentChip.textContent = `Recent (${filteredFilms.length && state.filmBrandFilter === 'recent' ? filteredFilms.length : 5})`;
+    if (recentChip) recentChip.textContent = `Recent (${recentCount})`;
     const bwChip = document.getElementById('btnFilmBwFilter');
     if (bwChip) bwChip.textContent = `B&W (${bwCount})`;
     const hkChip = document.getElementById('btnFilmHkFilter');
@@ -11100,6 +11100,9 @@
     if (filmTrack.dataset.filterKey !== filterKey) {
       filmTrack.dataset.filterKey = filterKey;
       filmTrack.innerHTML = '';
+      if (filteredFilms.length === 0) {
+        filmTrack.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
+      }
       filteredFilms.forEach(f => {
         const isRec = POPULAR_BEST_FILM_SET.has(f.id);
         const vibeMeta = f.vibe ? FILM_VIBE_META[f.vibe] : null;
@@ -11356,8 +11359,9 @@
       const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
-      const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
-      const recentSig = state.filmBrandFilter === 'recent' ? `|${(state.recentFilmIds || []).join(',')}` : '';
+      const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
+      const recentCount = getFilmsByFilter('recent').length;
+      const recentSig = `|${(state.recentFilmIds || []).join(',')}`;
       const rKey = `film|${body.id}|${lens.id}|${state.filmBrandFilter}${recentSig}`;
       if (dd.dataset.renderKey !== rKey) {
         dd.dataset.renderKey = rKey;
@@ -11371,7 +11375,7 @@
           </div>
           <div class="filter-pills-wrap" id="labFilmBrandPills">
             <button class="filter-chip" data-lab-fbrand="all" type="button">All (${FILM_STOCKS.length})</button>
-            <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (5)</button>
+            <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (${recentCount})</button>
             <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait</button>
             <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday</button>
             <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape</button>
@@ -11390,6 +11394,9 @@
           });
         });
         const gridEl = dd.querySelector('#labGearFilmGrid');
+        if (filteredFilms.length === 0) {
+          gridEl.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
+        }
         filteredFilms.forEach(f => {
           const isRec = POPULAR_BEST_FILM_SET.has(f.id);
           const vibeMeta = f.vibe ? FILM_VIBE_META[f.vibe] : null;
@@ -11944,13 +11951,12 @@
     const cur = Array.isArray(state.recentFilmIds)
       ? state.recentFilmIds.filter(id => id !== filmId && FILM_STOCKS.some(f => f.id === id))
       : [];
-    state.recentFilmIds = [filmId, ...cur, ...DEFAULT_RECENT_FILM_IDS.filter(id => id !== filmId)].slice(0, 5);
+    state.recentFilmIds = [filmId, ...cur].slice(0, 5);
   }
 
   function selectFilmStock(filmId) {
     state.labOriginalMode = false;
     state.filmId = filmId;
-    recordRecentFilm(filmId);
     state.camISO = null;
     const f = FILM_STOCKS.find(x => x.id === filmId);
     if (f) { state.grain = f.grainBase; state.halation = f.halationBase; }
@@ -15909,6 +15915,7 @@
       : shot);
     state.activeRollShotId = shot.id;
     viewerCurrentIndex = 0;
+    recordRecentFilm(film.id);
     syncAllUI();
     renderContactSheet();
     if (state.camNeedsRewind) {
@@ -16605,6 +16612,16 @@
         state.camRollNumber = 1;
         state.camShotCount = 0;
         saveCameraRollMeta();
+      } else if (!Array.isArray(state.recentFilmIds) || state.recentFilmIds.length === 0) {
+        const seen = [];
+        for (const s of state.camRollShots) {
+          const match = FILM_STOCKS.find(f => f.name === s.filmName);
+          if (match && !seen.includes(match.id)) {
+            seen.push(match.id);
+            if (seen.length >= 5) break;
+          }
+        }
+        if (seen.length) { state.recentFilmIds = seen; saveSettings(); }
       }
       const pendingHalf = await loadPendingHalfFrame(state.camRollId).catch(() => null);
       if (pendingHalf) {
