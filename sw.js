@@ -1,15 +1,8 @@
-const CACHE_NAME = 'tees-lab-shell-v232';
+const CACHE_NAME = 'tees-lab-shell-v233';
 const CORE_FILES = [
   './', './index.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
-  './assets/fonts/Caveat-TeeLab.woff2',
-  './assets/gear/bodies/slr.webp',
-  './assets/gear/bodies/rangefinder.webp',
-  './assets/gear/bodies/half-frame.webp',
-  './assets/gear/bodies/pns.webp',
-  './assets/gear/bodies/hasselblad-500cm.webp',
-  './assets/gear/bodies/disposable.webp',
-  './assets/gear/bodies/medium-format.webp'
+  './assets/fonts/Caveat-TeeLab.woff2'
 ];
 const WARM_FILES = [
   './assets/gear/films/fuji-c200.webp',
