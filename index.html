@@ -15364,8 +15364,13 @@
       const availH = Math.max(120, bh - topReserve - botReserve);
       const bezelW = 0;
       const bezelH = isSlrF2 ? 28 : (isPns35Ti ? 32 : 0);
+      const shellEl = isMobileLandscape ? document.querySelector('.app-shell') : null;
+      const shellCS = shellEl ? getComputedStyle(shellEl) : null;
+      const shellInnerW = shellEl
+        ? Math.max(240, shellEl.clientWidth - (parseFloat(shellCS.paddingLeft) || 0) - (parseFloat(shellCS.paddingRight) || 0))
+        : (window.innerWidth || bw);
       const steadyMaxW = isMobileLandscape
-        ? Math.min(bw, Math.max(240, (window.innerWidth || bw) - 180 - 174 - 16))
+        ? Math.min(bw, Math.max(240, shellInnerW - 180 - 174 - 16))
         : bw;
       let w = steadyMaxW;
       let photoW = Math.max(80, w - bezelW);
@@ -20543,7 +20548,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261202-0335';
+  const APP_BUILD = '20261202-1448';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -20559,6 +20564,7 @@
         }
         const reg = await navigator.serviceWorker?.getRegistration?.();
         await reg?.update?.().catch(() => {});
+        await fetch('./index.html', { cache: 'reload' }).catch(() => {});
         location.reload();
       }
     } catch (ignored) {}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tees-lab-shell-v234';
+const CACHE_NAME = 'tees-lab-shell-v240';
 const CORE_FILES = [
   './', './index.html', './about.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
@@ -86,7 +86,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || reqUrl.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(new Request(request, { cache: 'no-cache' })).then(async response => {
+    event.respondWith(fetch(new Request(request, { cache: 'reload' })).then(async response => {
       if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put('./index.html', response.clone()));
       return response;
     }).catch(async () => (await caches.match('./index.html')) || (await caches.match('./')) || Response.error()));
