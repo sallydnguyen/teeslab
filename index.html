@@ -5490,15 +5490,15 @@
       }
       .app-shell[data-active-tab="camera"]:not(.picker-open) .cam-wrap {
         display: grid;
-        grid-template-columns: clamp(214px, 28%, 256px) minmax(0, 1fr);
-        grid-template-rows: 28px minmax(0, 1fr) auto;
+        grid-template-columns: clamp(172px, 23%, 206px) minmax(0, 1fr);
+        grid-template-rows: 26px minmax(0, 1fr) auto;
         align-items: stretch;
         justify-content: stretch;
         height: 100%;
         max-height: 100%;
         overflow: hidden;
-        gap: 4px 8px;
-        padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+        gap: 3px 6px;
+        padding: 3px 4px calc(3px + env(safe-area-inset-bottom));
       }
       .app-shell[data-active-tab="camera"]:not(.picker-open) .cam-top-plate {
         display: contents;
@@ -5813,7 +5813,7 @@
         padding: 2px 5px;
       }
       .app-shell[data-active-tab="camera"]:not(.picker-open) .bottom-nav {
-        width: 86px;
+        width: 74px;
         height: 100%;
         flex-shrink: 0;
         display: grid;
@@ -5822,7 +5822,7 @@
         justify-items: center;
         align-items: center;
         gap: 6px;
-        padding: 8px 7px calc(8px + env(safe-area-inset-bottom));
+        padding: 6px 5px calc(6px + env(safe-area-inset-bottom));
         border-top: none;
         border-left: 1px solid #1b1f27;
       }
@@ -5878,22 +5878,25 @@
         padding: 4px 6px;
         gap: 4px;
       }
-      .app-shell[data-active-tab="camera"].picker-open .cam-top-plate {
-        margin-bottom: 0;
+      .app-shell[data-active-tab="camera"].picker-open .cam-top-plate,
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-hint {
+        display: none;
       }
       .app-shell[data-active-tab="camera"].picker-open .cam-vf-box {
         flex: 1 1 auto;
         min-height: 0;
       }
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
-        width: clamp(330px, 50vw, 450px);
-        flex: 0 0 clamp(330px, 50vw, 450px);
+        order: -1;
+        width: clamp(290px, 40vw, 360px);
+        flex: 0 0 clamp(290px, 40vw, 360px);
         height: 100% !important;
         max-height: 100% !important;
         border-top: none;
-        border-left: 1px solid #2b303c;
-        border-radius: 14px 0 0 14px;
-        padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+        border-left: none;
+        border-right: 1px solid #2b303c;
+        border-radius: 0 14px 14px 0;
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
         gap: 4px;
       }
       .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-barrel-ring {
