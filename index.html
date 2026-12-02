@@ -4029,7 +4029,7 @@
       display: none;
     }
     .app-shell.picker-open .cam-wrap {
-      padding: 4px 10px 6px;
+      padding: 4px 8px 5px;
     }
     .app-shell.picker-open .stage-area {
       padding: 4px 4px 6px;
@@ -5531,7 +5531,7 @@
         width: 66px;
         height: 30px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel {
+      .app-shell[data-active-tab="camera"] #camLensBarrel {
         grid-column: 1;
         grid-row: 2;
         align-self: stretch;
@@ -5543,33 +5543,33 @@
         flex-direction: row;
         align-items: stretch;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-divider {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-divider {
         width: 1px;
         height: auto;
         background: linear-gradient(180deg, #11151d, #3c4353 50%, #11151d);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .pns-mode-row {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .pns-mode-row {
         flex-direction: column;
         height: auto;
         width: 72px;
         flex-shrink: 0;
         align-items: stretch;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .pns-mode-controls {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .pns-mode-controls {
         flex-direction: column;
         justify-content: center;
         padding: 4px;
         gap: 4px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .pns-mode-pills {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .pns-mode-pills {
         flex-direction: column;
         width: 100%;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .pns-mode-btn {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .pns-mode-btn {
         width: 100%;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-ring,
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-ring[data-ring="focal"] {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-ring,
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-ring[data-ring="focal"] {
         flex: 1 1 0;
         min-width: 0;
         min-height: 0;
@@ -5578,7 +5578,7 @@
         flex-direction: column;
         align-items: stretch;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-tag {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-tag {
         width: 100%;
         height: 21px;
         border-right: none;
@@ -5587,7 +5587,7 @@
         letter-spacing: 0.2px;
         padding: 0 2px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-viewport {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-viewport {
         flex: 1 1 0;
         width: 100%;
         height: auto;
@@ -5595,14 +5595,14 @@
         cursor: ns-resize;
         background: linear-gradient(90deg, #141820 0%, #0d1016 55%, #161a23 100%);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-track {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-track {
         left: 0;
         right: 0;
         top: 0;
         bottom: auto;
         width: auto;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-knurl-band {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-knurl-band {
         top: -240px;
         bottom: -240px;
         left: auto;
@@ -5611,17 +5611,17 @@
         height: auto;
         background: repeating-linear-gradient(180deg, rgba(255,255,255,0.22) 0 1px, rgba(0,0,0,0.75) 1px 4px);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-knurl-band.top {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-knurl-band.top {
         left: 0;
         border-bottom: none;
         border-right: 1px solid rgba(255,255,255,0.06);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-knurl-band.bot {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-knurl-band.bot {
         right: 0;
         border-top: none;
         border-left: 1px solid rgba(0,0,0,0.65);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-lock-curtain {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-lock-curtain {
         left: 3.5px;
         right: 3.5px;
         top: -240px;
@@ -5630,7 +5630,7 @@
         border-right: none;
         border-bottom: 1.5px solid rgba(239, 68, 68, 0.72);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-dof-bracket {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-dof-bracket {
         left: 4px;
         top: 50%;
         width: 4.5px;
@@ -5645,12 +5645,12 @@
         background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), transparent);
         transition: height 0.08s ease-out, border-color 0.14s ease, opacity 0.14s ease;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-dof-bracket.is-af {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-dof-bracket.is-af {
         border-color: rgba(74, 222, 128, 0.85);
         border-left-color: rgba(74, 222, 128, 0.45);
         background: linear-gradient(90deg, rgba(74, 222, 128, 0.2), transparent);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-tick {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-tick {
         left: auto;
         right: 4px;
         bottom: auto;
@@ -5658,24 +5658,24 @@
         height: 1px;
         transform: translateY(-0.5px);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-tick.half {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-tick.half {
         width: 5.5px;
         height: 1px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-tick.major {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-tick.major {
         width: 7px;
         height: 1px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-mark {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-mark {
         left: 45%;
         transform: translate(-50%, -50%);
         font-size: 9px;
         padding: 1px 0;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-mark.minor {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-mark.minor {
         font-size: 7.5px;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-shade {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-shade {
         background: linear-gradient(
           180deg,
           rgba(6, 8, 12, 0.92) 0%,
@@ -5687,7 +5687,7 @@
         );
         box-shadow: inset 2px 0 4px rgba(0,0,0,0.65), inset -2px 0 4px rgba(0,0,0,0.65);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-index {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-index {
         top: 50%;
         bottom: auto;
         left: 0;
@@ -5696,7 +5696,7 @@
         height: 1.5px;
         transform: translateY(-50%);
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-index::before {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-index::before {
         top: 50%;
         left: 0;
         transform: translateY(-50%);
@@ -5705,11 +5705,11 @@
         border-left: 3.5px solid var(--cyan);
         border-right: none;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::before {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::before {
         border-top-color: transparent;
         border-left-color: #4ade80;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-index::after {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-index::after {
         top: 50%;
         bottom: auto;
         left: auto;
@@ -5720,11 +5720,11 @@
         border-right: 3.5px solid var(--cyan);
         border-left: none;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::after {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::after {
         border-bottom-color: transparent;
         border-right-color: #4ade80;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-ring-val {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-val {
         width: 100%;
         height: 22px;
         border-left: none;
@@ -5735,7 +5735,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .app-shell[data-active-tab="camera"]:not(.picker-open) #camLensBarrel .lens-barrel-ring[data-ring="shutter"] .lens-ring-val {
+      .app-shell[data-active-tab="camera"] #camLensBarrel .lens-barrel-ring[data-ring="shutter"] .lens-ring-val {
         font-size: 7.5px;
         letter-spacing: -0.45px;
       }
@@ -5872,240 +5872,53 @@
         flex: 1 1 auto;
         min-width: 0;
         height: 100%;
+        overflow: hidden;
       }
       .app-shell[data-active-tab="camera"].picker-open .cam-wrap {
+        display: grid;
+        grid-template-columns: clamp(156px, 19vw, 184px) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+        justify-content: stretch;
         height: 100%;
-        padding: 4px 6px;
-        gap: 4px;
+        max-height: 100%;
+        overflow: hidden;
+        padding: 3px 4px calc(3px + env(safe-area-inset-bottom));
+        gap: 3px 6px;
       }
       .app-shell[data-active-tab="camera"].picker-open .cam-top-plate,
-      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-hint {
-        display: none;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .cam-vf-box {
-        flex: 1 1 auto;
-        min-height: 0;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
-        order: -1;
-        width: clamp(380px, 49vw, 456px);
-        flex: 0 0 clamp(380px, 49vw, 456px);
-        height: 100% !important;
-        max-height: 100% !important;
-        display: grid !important;
-        grid-template-columns: clamp(134px, 16.5vw, 158px) minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr);
-        column-gap: 8px;
-        row-gap: 4px;
-        border-top: none;
-        border-left: none;
-        border-right: 1px solid #2b303c;
-        border-radius: 0 14px 14px 0;
-        padding: 5px 8px calc(6px + env(safe-area-inset-bottom));
-      }
-      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open > .picker-topbar {
-        grid-column: 2;
-        grid-row: 1;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open > .clapper-box {
-        grid-column: 2;
-        grid-row: 2;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open > .picker-section.active {
-        grid-column: 2;
-        grid-row: 3;
-      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-hint,
       .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #camLensBarrel {
         display: flex !important;
         grid-column: 1;
         grid-row: 1 / -1;
-        align-self: stretch;
         height: 100%;
-        min-height: 0;
-        max-height: 100%;
-        overflow: hidden;
-        margin-bottom: 0;
-        flex-direction: row;
-        align-items: stretch;
       }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-divider {
-        width: 1px;
-        height: auto;
-        background: linear-gradient(180deg, #11151d, #3c4353 50%, #11151d);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .pns-mode-row {
-        flex-direction: column;
-        height: auto;
-        width: 58px;
-        flex-shrink: 0;
-        align-items: stretch;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .pns-mode-controls {
-        flex-direction: column;
-        justify-content: center;
-        padding: 4px;
-        gap: 4px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .pns-mode-pills {
-        flex-direction: column;
-        width: 100%;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .pns-mode-btn {
-        width: 100%;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-ring,
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-ring[data-ring="focal"] {
-        flex: 1 1 0;
-        min-width: 0;
-        min-height: 0;
-        height: auto !important;
+      .app-shell[data-active-tab="camera"].picker-open .cam-vf-box {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        margin: 0;
         align-self: stretch;
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-tag {
-        width: 100%;
-        height: 20px;
-        border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        font-size: 6px;
-        letter-spacing: 0.1px;
-        padding: 0 2px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-viewport {
-        flex: 1 1 0;
-        width: 100%;
         height: auto;
         min-height: 0;
-        cursor: ns-resize;
-        background: linear-gradient(90deg, #141820 0%, #0d1016 55%, #161a23 100%);
       }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-track {
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: auto;
-        width: auto;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-knurl-band {
-        top: -240px;
-        bottom: -240px;
-        left: auto;
-        right: auto;
-        width: 3px;
-        height: auto;
-        background: repeating-linear-gradient(180deg, rgba(255,255,255,0.22) 0 1px, rgba(0,0,0,0.75) 1px 4px);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-knurl-band.top {
-        left: 0;
-        border-bottom: none;
-        border-right: 1px solid rgba(255,255,255,0.06);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-knurl-band.bot {
-        right: 0;
+      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
+        order: 0;
+        width: clamp(234px, 29vw, 270px);
+        flex: 0 0 clamp(234px, 29vw, 270px);
+        height: 100% !important;
+        max-height: 100% !important;
+        display: flex !important;
+        flex-direction: column;
+        gap: 4px;
         border-top: none;
-        border-left: 1px solid rgba(0,0,0,0.65);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-lock-curtain {
-        left: 3px;
-        right: 3px;
-        top: -240px;
-        bottom: auto;
-        width: auto;
         border-right: none;
-        border-bottom: 1.5px solid rgba(239, 68, 68, 0.72);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-dof-bracket {
-        left: 3.5px;
-        top: 50%;
-        width: 4px;
-        height: 22px;
-        max-width: none;
-        max-height: calc(100% - 8px);
-        transform: translateY(-50%);
-        border-left: 1px solid var(--cyan-border);
-        border-right: none;
-        border-top: 1.5px solid var(--cyan);
-        border-bottom: 1.5px solid var(--cyan);
-        background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), transparent);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-dof-bracket.is-af {
-        border-color: rgba(74, 222, 128, 0.85);
-        border-left-color: rgba(74, 222, 128, 0.45);
-        background: linear-gradient(90deg, rgba(74, 222, 128, 0.2), transparent);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-tick {
-        left: auto;
-        right: 3.5px;
-        bottom: auto;
-        width: 4px;
-        height: 1px;
-        transform: translateY(-0.5px);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-tick.half { width: 5px; height: 1px; }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-tick.major { width: 6.5px; height: 1px; }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-mark {
-        left: 44%;
-        transform: translate(-50%, -50%);
-        font-size: 8.5px;
-        padding: 1px 0;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-mark.minor { font-size: 7px; }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-shade {
-        background: linear-gradient(180deg, rgba(6,8,12,0.92) 0%, rgba(6,8,12,0.36) 14%, transparent 30%, transparent 70%, rgba(6,8,12,0.36) 86%, rgba(6,8,12,0.92) 100%);
-        box-shadow: inset 2px 0 4px rgba(0,0,0,0.65), inset -2px 0 4px rgba(0,0,0,0.65);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-index {
-        top: 50%;
-        bottom: auto;
-        left: 0;
-        right: 0;
-        width: auto;
-        height: 1.5px;
-        transform: translateY(-50%);
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-index::before {
-        top: 50%;
-        left: 0;
-        transform: translateY(-50%);
-        border-top: 3px solid transparent;
-        border-bottom: 3px solid transparent;
-        border-left: 3px solid var(--cyan);
-        border-right: none;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::before {
-        border-top-color: transparent;
-        border-left-color: #4ade80;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-index::after {
-        top: 50%;
-        bottom: auto;
-        left: auto;
-        right: 0;
-        transform: translateY(-50%);
-        border-top: 3px solid transparent;
-        border-bottom: 3px solid transparent;
-        border-right: 3px solid var(--cyan);
-        border-left: none;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-ring[data-ring="focus"].is-af .lens-ring-index::after {
-        border-bottom-color: transparent;
-        border-right-color: #4ade80;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-ring-val {
-        width: 100%;
-        height: 20px;
-        border-left: none;
-        border-top: 1px solid rgba(255,255,255,0.1);
-        font-size: 7.5px;
-        letter-spacing: -0.35px;
-        padding: 0 2px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel .lens-barrel-ring[data-ring="shutter"] .lens-ring-val {
-        font-size: 7px;
-        letter-spacing: -0.45px;
+        border-left: 1px solid #2b303c;
+        border-radius: 14px 0 0 14px;
+        padding: 5px 8px calc(6px + env(safe-area-inset-bottom));
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-tile {
         padding: 3px 3px;
@@ -15259,11 +15072,15 @@
       const topHud = box.querySelector('.vf-top-hud');
       const botHud = box.querySelector('.vf-bottom-hud');
       const topReserve = topHud ? (topHud.offsetHeight + (isMobileLandscape ? 7 : 12)) : 8;
-      const botReserve = botHud ? (botHud.offsetHeight + (isMobileLandscape ? 6 : 10)) : (isMobileLandscape ? 34 : 82);
+      const rawBotReserve = botHud ? (botHud.offsetHeight + (isMobileLandscape ? 6 : 10)) : (isMobileLandscape ? 34 : 82);
+      const botReserve = isMobileLandscape ? Math.max(rawBotReserve, 32) : Math.max(rawBotReserve, 34);
       const availH = Math.max(120, bh - topReserve - botReserve);
       const bezelW = 0;
       const bezelH = isSlrF2 ? 28 : (isPns35Ti ? 32 : 0);
-      let w = bw;
+      const steadyMaxW = isMobileLandscape
+        ? Math.min(bw, Math.max(240, (window.innerWidth || bw) - 186 - 270 - 16))
+        : bw;
+      let w = steadyMaxW;
       let photoW = Math.max(80, w - bezelW);
       let photoH = photoW / targetRatio;
       let h = photoH + bezelH;
@@ -15271,7 +15088,7 @@
         h = availH;
         photoH = Math.max(80, h - bezelH);
         photoW = photoH * targetRatio;
-        w = Math.min(bw, photoW + bezelW);
+        w = Math.min(steadyMaxW, photoW + bezelW);
       }
       const roundW = Math.round(w);
       const roundH = Math.round(h);
