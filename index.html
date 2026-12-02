@@ -6790,25 +6790,6 @@
       disposableCast: false
     },
     {
-      id: 'medium-format',
-      name: 'Contax 645',
-      formatLabel: '120 · 6×4.5 AF',
-      aspect: 4 / 3,
-      meta: 'Contax 645 autofocus medium format (6×4.5) · Ultra-fine grain & wide dynamic range',
-      defaultFocalId: '140mm',
-      recLenses: ['140mm'],
-      recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'kodak-portra-800'],
-      blackLift: 0.012,
-      contrast: 1.04,
-      highlightRolloff: 0.30,
-      bodyWarmth: 0,
-      bodyTint: 0,
-      grainScale: 0.52,
-      softFocus: 0,
-      vignetteBoost: 0,
-      disposableCast: false
-    },
-    {
       id: 'hasselblad-500cm',
       name: 'Hasselblad 500C/M',
       formatLabel: '120 · 6×6 WLF',
@@ -6878,9 +6859,6 @@
     ],
     disposable: [
       { id: '32mm', mm: 32, minF: 10, maxF: 10, isFixedAperture: true, focusProfile: 'fixed', focalTag: '32mm', aperture: 'f/10', label: '32mm f/10', short: '32mm', recScene: 'everyday', recFilms: ['kodak-ultramax-400', 'kodak-gold-200', 'fuji-c200'], tileSub: 'Fixed · Daylight/Flash', meta: 'Fixed 32mm plastic lens · Deep focus with toggleable direct flash', cropZoom: 1.12, barrelDistort: 0.018, apertureEV: -0.10, dofStrength: 0, dofRadius: 1.0, shakeSens: 0, skinFlatter: 0, coatingWarmth: -2, coatingTint: -4, bloomBase: 28, vignetteBase: 26, chromaticAb: 0.55, edgeSoft: 0.06 }
-    ],
-    'medium-format': [
-      { id: '140mm', mm: 140, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '140mm', aperture: 'f/2.8', label: '140mm f/2.8', short: '140mm', recScene: 'portrait', recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-portra-800', 'kodak-ektar-100'], tileSub: 'Portrait · Creamy bokeh', meta: '140mm f/2.8 · Flagship 6×4.5 portrait telephoto (~85mm eq) with buttery bokeh', formatAspect: 4 / 3, formatLabel: '120 · 6×4.5', cropZoom: 2.05, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.96, dofRadius: 0.28, shakeSens: 0.06, skinFlatter: 0.16, coatingWarmth: 1.5, coatingTint: 0, bloomBase: 20, vignetteBase: 14, chromaticAb: 0.10, edgeSoft: 0.01 }
     ],
     'hasselblad-500cm': [
       { id: '80mm', mm: 80, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '80mm', aperture: 'f/2.8', label: '80mm f/2.8', short: '80mm', recScene: 'portrait', recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'], tileSub: '6×6 · Zeiss Planar WLF', meta: 'Carl Zeiss Planar 80mm f/2.8 · Iconic 6×6 square (~44mm eq) with crisp micro-contrast & WLF ground glass', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.45, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.92, dofRadius: 0.30, shakeSens: 0.05, skinFlatter: 0.14, coatingWarmth: 1, coatingTint: 0, bloomBase: 18, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.01 }
@@ -9118,7 +9096,7 @@
     if (oldId === 'leica-m6') return 'rangefinder';
     if (oldId === 'fuji-tx1') return 'slr';
     if (oldId === 'half-frame-single' || oldId === 'rollie-35' || oldId === 'contax-t2') return 'half-frame';
-    if (oldId === 'hasselblad-500') return 'hasselblad-500cm';
+    if (oldId === 'medium-format' || oldId === 'hasselblad-500') return 'hasselblad-500cm';
     return 'slr';
   }
   function migrateFocalId(modeId, oldFocal) {
@@ -10202,7 +10180,7 @@
 
   function isMediumFormatBody(bodyOrId) {
     const id = typeof bodyOrId === 'string' ? bodyOrId : bodyOrId?.id;
-    return id === 'medium-format' || id === 'hasselblad-500cm';
+    return id === 'hasselblad-500cm';
   }
   function getBodyFormatLabel(body, lens) {
     if (body?.id === 'pns' && state.pnsPanorama) return '35mm · 13×36 Panorama';
@@ -11316,10 +11294,9 @@
         const notice = document.createElement('div');
         notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
         notice.innerHTML = `
-          <span>🎞️ <strong>120 film</strong> is only for Medium Format bodies</span>
+          <span>🎞️ <strong>120 film</strong> is only for Medium Format (Hasselblad 500C/M)</span>
           <span style="display:inline-flex;gap:6px;">
             <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
-            <button type="button" class="filter-chip" data-mf-switch="medium-format" style="padding:3px 9px;font-size:10px;">Contax 645</button>
           </span>
         `;
         notice.querySelectorAll('[data-mf-switch]').forEach(b => {
@@ -11641,10 +11618,9 @@
           const notice = document.createElement('div');
           notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
           notice.innerHTML = `
-            <span>🎞️ <strong>120 film</strong> is only for Medium Format bodies</span>
+            <span>🎞️ <strong>120 film</strong> is only for Medium Format (Hasselblad 500C/M)</span>
             <span style="display:inline-flex;gap:6px;">
               <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
-              <button type="button" class="filter-chip" data-mf-switch="medium-format" style="padding:3px 9px;font-size:10px;">Contax 645</button>
             </span>
           `;
           notice.querySelectorAll('[data-mf-switch]').forEach(b => {
