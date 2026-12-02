@@ -6548,8 +6548,6 @@
         <div class="filter-pills-wrap" id="filmBrandPills">
           <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (52)</button>
           <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (0)</button>
-          <button class="filter-chip" data-fbrand="135" id="btnFilm135Filter" type="button">135 (49)</button>
-          <button class="filter-chip" data-fbrand="120" id="btnFilm120Filter" type="button">120 (24)</button>
           <button class="filter-chip" data-fbrand="cine" id="btnFilmCineFilter" type="button">Cine (9)</button>
           <button class="filter-chip" data-fbrand="instax" id="btnFilmInstaxFilter" type="button">Instax (3)</button>
           <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (6)</button>
@@ -7296,23 +7294,33 @@
     'lomochrome-metropolis', 'lomochrome-purple', 'lomochrome-turquoise'
   ]);
 
-  function getFilmsByFilter(filterKey) {
-    if (filterKey === 'all') return FILM_STOCKS;
+  function getCompatibleFilmsForBody(bodyOrId = state?.bodyId) {
+    const isMf = typeof isMediumFormatBody === 'function'
+      ? isMediumFormatBody(bodyOrId)
+      : ((typeof bodyOrId === 'string' ? bodyOrId : bodyOrId?.id) === 'hasselblad-500cm' || (typeof bodyOrId === 'string' ? bodyOrId : bodyOrId?.id) === 'medium-format');
+    return isMf
+      ? FILM_STOCKS.filter(f => !f.archived && FORMAT_120_FILM_SET.has(f.id))
+      : FILM_STOCKS.filter(f => !f.archived && !INSTAX_FILM_SET.has(f.id));
+  }
+
+  function getFilmsByFilter(filterKey, bodyOrId = state?.bodyId) {
+    const compatible = getCompatibleFilmsForBody(bodyOrId);
+    if (filterKey === 'all') return compatible;
     if (filterKey === 'recent') {
+      const compatSet = new Set(compatible.map(f => f.id));
       const ids = Array.isArray(state?.recentFilmIds) ? state.recentFilmIds : [];
-      return ids.map(id => FILM_STOCKS.find(f => f.id === id)).filter(Boolean).slice(0, 5);
+      return ids.filter(id => compatSet.has(id)).map(id => compatible.find(f => f.id === id)).filter(Boolean).slice(0, 5);
     }
     if (filterKey === 'match') {
-      return POPULAR_BEST_FILM_IDS.map(id => FILM_STOCKS.find(f => f.id === id)).filter(Boolean);
+      const compatSet = new Set(compatible.map(f => f.id));
+      return POPULAR_BEST_FILM_IDS.filter(id => compatSet.has(id)).map(id => compatible.find(f => f.id === id)).filter(Boolean);
     }
     let base;
-    if (filterKey === '135') base = FILM_STOCKS.filter(f => !INSTAX_FILM_SET.has(f.id));
-    else if (filterKey === '120') base = FILM_STOCKS.filter(f => FORMAT_120_FILM_SET.has(f.id));
-    else if (filterKey === 'cine') base = FILM_STOCKS.filter(f => CINE_FILM_SET.has(f.id));
-    else if (filterKey === 'instax') base = FILM_STOCKS.filter(f => INSTAX_FILM_SET.has(f.id));
-    else if (filterKey === 'hk' || filterKey === 'jp') base = FILM_STOCKS.filter(f => f.vibe === filterKey);
-    else if (filterKey === 'bw') base = FILM_STOCKS.filter(f => !!f.isBW);
-    else base = FILM_STOCKS.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey));
+    if (filterKey === 'instax') base = FILM_STOCKS.filter(f => !f.archived && INSTAX_FILM_SET.has(f.id));
+    else if (filterKey === 'cine') base = compatible.filter(f => CINE_FILM_SET.has(f.id));
+    else if (filterKey === 'hk' || filterKey === 'jp') base = compatible.filter(f => f.vibe === filterKey);
+    else if (filterKey === 'bw') base = compatible.filter(f => !!f.isBW);
+    else base = compatible.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey));
     return base.slice().sort((a, b) => {
       const aPop = POPULAR_BEST_FILM_SET.has(a.id) ? 0 : 1;
       const bPop = POPULAR_BEST_FILM_SET.has(b.id) ? 0 : 1;
@@ -11250,27 +11258,24 @@
       btn.classList.toggle('active', btn.dataset.id === lens.id);
     });
 
-    // 3. Film Stocks Track (all rolls filtered by Format, Vibe, B&W, Portrait, or Recent)
-    const validFilmFilters = new Set(['all', 'recent', '135', '120', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
+    // 3. Film Stocks Track (auto-filtered by body format 135/120, then by Vibe, B&W, Portrait, Instax, or Recent)
+    const validFilmFilters = new Set(['all', 'recent', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
-    const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
+    const filteredFilms = getFilmsByFilter(state.filmBrandFilter, body.id);
     const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
     document.getElementById('pickerFilmCount').innerHTML = `<strong>${String(filmIdx).padStart(2, '0')}</strong>/${filteredFilms.length}`;
 
-    const recentCount = getFilmsByFilter('recent').length;
-    const f135Count = getFilmsByFilter('135').length;
-    const f120Count = getFilmsByFilter('120').length;
-    const cineCount = getFilmsByFilter('cine').length;
-    const instaxCount = getFilmsByFilter('instax').length;
-    const bwCount = getFilmsByFilter('bw').length;
-    const portraitCount = getFilmsByFilter('portrait').length;
-    const hkCount = getFilmsByFilter('hk').length;
-    const jpCount = getFilmsByFilter('jp').length;
+    const allCount = getFilmsByFilter('all', body.id).length;
+    const recentCount = getFilmsByFilter('recent', body.id).length;
+    const cineCount = getFilmsByFilter('cine', body.id).length;
+    const instaxCount = getFilmsByFilter('instax', body.id).length;
+    const bwCount = getFilmsByFilter('bw', body.id).length;
+    const portraitCount = getFilmsByFilter('portrait', body.id).length;
+    const hkCount = getFilmsByFilter('hk', body.id).length;
+    const jpCount = getFilmsByFilter('jp', body.id).length;
     const tabLabels = {
-      btnFilmAllFilter: `All (${FILM_STOCKS.length})`,
+      btnFilmAllFilter: `All (${allCount})`,
       btnFilmRecentFilter: `Recent (${recentCount})`,
-      btnFilm135Filter: `135 (${f135Count})`,
-      btnFilm120Filter: `120 (${f120Count})`,
       btnFilmCineFilter: `Cine (${cineCount})`,
       btnFilmInstaxFilter: `Instax (${instaxCount})`,
       btnFilmBwFilter: `B&W (${bwCount})`,
@@ -11293,23 +11298,6 @@
     if (filmTrack.dataset.filterKey !== filterKey) {
       filmTrack.dataset.filterKey = filterKey;
       filmTrack.innerHTML = '';
-      if (state.filmBrandFilter === '120' && !isMediumFormatBody(body)) {
-        const notice = document.createElement('div');
-        notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
-        notice.innerHTML = `
-          <span>🎞️ <strong>120 film</strong> is only for Medium Format (Hasselblad 500C/M)</span>
-          <span style="display:inline-flex;gap:6px;">
-            <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
-          </span>
-        `;
-        notice.querySelectorAll('[data-mf-switch]').forEach(b => {
-          b.addEventListener('click', () => {
-            selectViewfinderMode(b.dataset.mfSwitch);
-            showToast(`📷 Switched to ${b.textContent} (120 Medium Format)`);
-          });
-        });
-        filmTrack.appendChild(notice);
-      }
       if (filteredFilms.length === 0) {
         filmTrack.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
       }
@@ -11336,13 +11324,7 @@
           e.stopPropagation();
           openFilmInfoForStock(f.id);
         });
-        const pickFilm = () => {
-          if (state.filmBrandFilter === '120' && !isMediumFormatBody(state.bodyId)) {
-            selectViewfinderMode('hasselblad-500cm');
-            showToast('📷 Switched to Hasselblad 500C/M for 120 film');
-          }
-          selectFilmStock(f.id);
-        };
+        const pickFilm = () => selectFilmStock(f.id);
         btn.addEventListener('click', pickFilm);
         btn.addEventListener('keydown', e => {
           if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) {
@@ -11573,33 +11555,30 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'recent', '135', '120', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
+      const validFilmFilters = new Set(['all', 'recent', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
-      const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
+      const filteredFilms = getFilmsByFilter(state.filmBrandFilter, body.id);
       const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
-      const recentCount = getFilmsByFilter('recent').length;
+      const allCount = getFilmsByFilter('all', body.id).length;
+      const recentCount = getFilmsByFilter('recent', body.id).length;
       const recentSig = `|${(state.recentFilmIds || []).join(',')}`;
       const rKey = `film|${body.id}|${lens.id}|${state.filmBrandFilter}${recentSig}`;
       if (dd.dataset.renderKey !== rKey) {
         dd.dataset.renderKey = rKey;
-        const f135Count = getFilmsByFilter('135').length;
-        const f120Count = getFilmsByFilter('120').length;
-        const cineCount = getFilmsByFilter('cine').length;
-        const instaxCount = getFilmsByFilter('instax').length;
-        const bwCount = getFilmsByFilter('bw').length;
-        const portraitCount = getFilmsByFilter('portrait').length;
-        const hkCount = getFilmsByFilter('hk').length;
-        const jpCount = getFilmsByFilter('jp').length;
+        const cineCount = getFilmsByFilter('cine', body.id).length;
+        const instaxCount = getFilmsByFilter('instax', body.id).length;
+        const bwCount = getFilmsByFilter('bw', body.id).length;
+        const portraitCount = getFilmsByFilter('portrait', body.id).length;
+        const hkCount = getFilmsByFilter('hk', body.id).length;
+        const jpCount = getFilmsByFilter('jp', body.id).length;
         dd.innerHTML = `
           <div class="lab-gear-subhead">
             <span class="lab-gear-subnote" id="labGearFilmNote"></span>
             <span class="lab-gear-substat" id="labGearFilmStat"></span>
           </div>
           <div class="filter-pills-wrap" id="labFilmBrandPills">
-            <button class="filter-chip" data-lab-fbrand="all" type="button">All (${FILM_STOCKS.length})</button>
+            <button class="filter-chip" data-lab-fbrand="all" type="button">All (${allCount})</button>
             <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (${recentCount})</button>
-            <button class="filter-chip" data-lab-fbrand="135" type="button">135 (${f135Count})</button>
-            <button class="filter-chip" data-lab-fbrand="120" type="button">120 (${f120Count})</button>
             <button class="filter-chip" data-lab-fbrand="cine" type="button">Cine (${cineCount})</button>
             <button class="filter-chip" data-lab-fbrand="instax" type="button">Instax (${instaxCount})</button>
             <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
@@ -11617,23 +11596,6 @@
           });
         });
         const gridEl = dd.querySelector('#labGearFilmGrid');
-        if (state.filmBrandFilter === '120' && !isMediumFormatBody(body)) {
-          const notice = document.createElement('div');
-          notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
-          notice.innerHTML = `
-            <span>🎞️ <strong>120 film</strong> is only for Medium Format (Hasselblad 500C/M)</span>
-            <span style="display:inline-flex;gap:6px;">
-              <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
-            </span>
-          `;
-          notice.querySelectorAll('[data-mf-switch]').forEach(b => {
-            b.addEventListener('click', () => {
-              selectViewfinderMode(b.dataset.mfSwitch);
-              showToast(`📷 Switched to ${b.textContent} (120 Medium Format)`);
-            });
-          });
-          gridEl.appendChild(notice);
-        }
         if (filteredFilms.length === 0) {
           gridEl.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
         }
@@ -11657,13 +11619,7 @@
             e.stopPropagation();
             openFilmInfoForStock(f.id);
           });
-          const pickFilm = () => {
-            if (state.filmBrandFilter === '120' && !isMediumFormatBody(state.bodyId)) {
-              selectViewfinderMode('hasselblad-500cm');
-              showToast('📷 Switched to Hasselblad 500C/M for 120 film');
-            }
-            selectFilmStock(f.id);
-          };
+          const pickFilm = () => selectFilmStock(f.id);
           btn.addEventListener('click', pickFilm);
           btn.addEventListener('keydown', e => {
             if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) {
@@ -12316,6 +12272,13 @@
     apPinnedWideOpen = Math.abs(state.lensAperture - nextMinF) < 0.04;
     if (nextFocal.recScene === 'portrait' && state.filmBrandFilter === 'portrait') {
       state.filmBrandFilter = nextFocal.recScene;
+    }
+    const compatibleFilms = getCompatibleFilmsForBody(mode.id);
+    if (compatibleFilms.length && !compatibleFilms.some(f => f.id === state.filmId)) {
+      const compatibleSet = new Set(compatibleFilms.map(f => f.id));
+      state.filmId = (nextFocal.recFilms || []).find(id => compatibleSet.has(id))
+        || (mode.recFilms || []).find(id => compatibleSet.has(id))
+        || compatibleFilms[0].id;
     }
     const { lens } = getSelectedGear();
     state.bloom = lens.bloomBase;
@@ -17900,7 +17863,7 @@
     selectFocalOption(focals[nextIdx].id);
   }
   function stepFilmStock(delta) {
-    const activeFilms = FILM_STOCKS.filter(f => !f.archived);
+    const activeFilms = getCompatibleFilmsForBody(state.bodyId);
     const list = activeFilms.length ? activeFilms : FILM_STOCKS;
     if (!list.length) return;
     const curIdx = list.findIndex(f => f.id === state.filmId);
