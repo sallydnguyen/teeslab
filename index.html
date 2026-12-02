@@ -1627,6 +1627,27 @@
       object-fit: cover;
       display: block;
     }
+    .cam-pro-pill {
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      background: rgba(17, 21, 30, 0.85);
+      color: #f3d28a;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cam-pro-pill.is-pro {
+      background: rgba(212, 168, 83, 0.22);
+      border-color: rgba(243, 210, 138, 0.78);
+      color: #fde68a;
+    }
     .cam-counter-slot {
       min-width: 44px;
       height: 22px;
@@ -6581,6 +6602,7 @@
         <div class="cam-top-plate">
           <div class="cam-plate-left">
             <div class="cam-mini-logo" title="T-Lab Film"><img src="./logo.jpg" alt="T-Lab Film" /></div>
+            <button class="cam-pro-pill" id="btnCamProBadge" type="button" title="T-Lab Pro &amp; License">✦ PRO</button>
           </div>
           <div class="cam-top-right">
             <button class="cam-wind-lever is-cocked is-auto" id="btnWindFilm" type="button" title="Film advance lever — tap/swipe to wind, hold for Auto-Wind" aria-label="Wind film (hold for Auto-Wind)">
@@ -20731,12 +20753,18 @@
     return Boolean(getProLicense()?.active);
   }
 
+  const camProBadgeBtn = document.getElementById('btnCamProBadge');
+
   function syncProUI() {
     const lic = getProLicense();
     const active = Boolean(lic?.active);
     if (menuProBadge) {
       menuProBadge.textContent = active ? 'PRO' : 'FREE';
       menuProBadge.style.color = active ? '#f3d28a' : '';
+    }
+    if (camProBadgeBtn) {
+      camProBadgeBtn.textContent = active ? '✦ PRO ✓' : '✦ PRO';
+      camProBadgeBtn.classList.toggle('is-pro', active);
     }
     if (proStatusPill) {
       proStatusPill.textContent = active ? '✦ T-LAB PRO ACTIVE' : 'FREE PLAN';
@@ -20748,6 +20776,8 @@
     if (btnResetProKey) btnResetProKey.style.display = active ? 'inline-flex' : 'none';
     if (btnProLater) btnProLater.style.display = active ? 'none' : 'inline-flex';
   }
+
+  camProBadgeBtn?.addEventListener('click', openProLicenseSheet);
 
   function openProLicenseSheet() {
     document.getElementById('labMenuPopover')?.classList.remove('open');
