@@ -6545,15 +6545,16 @@
 
       <div class="picker-section" id="pickerSecFilm">
         <div class="filter-pills-wrap" id="filmBrandPills">
-          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (47)</button>
+          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (52)</button>
           <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (0)</button>
-          <button class="filter-chip" data-fbrand="portrait" type="button">Portrait</button>
-          <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
-          <button class="filter-chip" data-fbrand="landscape" type="button">Landscape</button>
-          <button class="filter-chip" data-fbrand="night" type="button">Night</button>
-          <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (5)</button>
-          <button class="filter-chip" data-fbrand="hk" id="btnFilmHkFilter" type="button">HK (8)</button>
-          <button class="filter-chip" data-fbrand="jp" id="btnFilmJpFilter" type="button">JP (8)</button>
+          <button class="filter-chip" data-fbrand="135" id="btnFilm135Filter" type="button">135 (49)</button>
+          <button class="filter-chip" data-fbrand="120" id="btnFilm120Filter" type="button">120 (24)</button>
+          <button class="filter-chip" data-fbrand="cine" id="btnFilmCineFilter" type="button">Cine (9)</button>
+          <button class="filter-chip" data-fbrand="instax" id="btnFilmInstaxFilter" type="button">Instax (3)</button>
+          <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (6)</button>
+          <button class="filter-chip" data-fbrand="portrait" id="btnFilmPortraitFilter" type="button">Portrait (25)</button>
+          <button class="filter-chip" data-fbrand="hk" id="btnFilmHkFilter" type="button">HK (9)</button>
+          <button class="filter-chip" data-fbrand="jp" id="btnFilmJpFilter" type="button">JP (9)</button>
         </div>
         <div class="picker-grid-3" id="pickerFilmTrack"></div>
       </div>
@@ -6879,15 +6880,20 @@
     { id: 'kodak-pro-image-100', vibe: null, brand: 'kodak', brandLabel: 'KODAK', name: 'Pro Image 100', subtitle: 'Natural balanced skin & fine daylight grain', iso: 100, edgeCode: 'KODAK PROIMAGE100 11', matrix: [1.04,0.02,-0.02,0.01,1.02,-0.01,-0.01,0.01,0.98], shadowTint: [2,3,-1], midTint: [6,4,-3], highlightTint: [10,6,-4], foliageShift: {gBoost:3,bShift:-2,rShift:6,satScale:0.98}, skyShift: {cyanBoost:8,bDepth:10}, redHueShift: -6, skinWarmth: 6, vibrance: 0.02, skinProtect: 0.88, saturation: 0.99, contrast: 1.03, blackLift: 0.030, grainBase: 11, grainSize: 0.78, halationBase: 12, isBW: false },
     { id: 'kodak-tri-x-400', vibe: null, brand: 'bw', brandLabel: 'KODAK', name: 'Tri-X 400', subtitle: 'Iconic street contrast & gritty silver grain', iso: 400, edgeCode: 'KODAK 400TX       19', matrix: [1,0,0,0,1,0,0,0,1], shadowTint: [1,1,0], midTint: [2,2,-1], highlightTint: [4,3,-1], foliageShift: null, skyShift: null, skinProtect: 0, saturation: 0, contrast: 1.18, blackLift: 0.032, grainBase: 30, grainSize: 1.06, halationBase: 8, isBW: true, bwWeights: [0.38,0.48,0.14] },
     { id: 'kodak-ultramax-400', vibe: null, brand: 'kodak', brandLabel: 'KODAK', name: 'UltraMax 400', subtitle: 'Deep blue skies', iso: 400, edgeCode: 'KODAK GC 400-8    17', matrix: [1.05,0.01,-0.02,0.0,1.02,-0.01,-0.01,-0.02,1.05], shadowTint: [-7,0,15], midTint: [8,4,-5], highlightTint: [12,7,-6], foliageShift: {gBoost:6,bShift:-4,rShift:8,satScale:1.06}, skyShift: {cyanBoost:-2,bDepth:20}, redHueShift: -6, skinWarmth: 5, vibrance: 0.08, skinProtect: 0.75, saturation: 1.10, contrast: 1.09, blackLift: 0.024, grainBase: 27, grainSize: 1.04, halationBase: 19, isBW: false },
+    { id: 'kodak-vision3-50d', vibe: 'hk', brand: 'cinema', brandLabel: 'KODAK', name: 'Vision3 50D', subtitle: 'Ultra-fine daylight cinema & warm sunlit latitude', iso: 50, edgeCode: 'KODAK 5203 50D    08', matrix: [1.05,0.02,-0.02,0.01,1.02,-0.01,-0.01,0.01,0.96], shadowTint: [-2,2,4], midTint: [8,5,-4], highlightTint: [15,9,-6], foliageShift: {gBoost:5,bShift:-3,rShift:6,satScale:1.04}, skyShift: {cyanBoost:9,bDepth:13}, redHueShift: -7, skinWarmth: 7, vibrance: 0.06, skinProtect: 0.88, saturation: 1.05, contrast: 1.01, blackLift: 0.032, grainBase: 8, grainSize: 0.72, halationBase: 16, isBW: false },
     { id: 'kodak-vision3-200t', vibe: 'hk', brand: 'cinema', brandLabel: 'KODAK', name: 'Vision3 200T', subtitle: 'Emerald-cyan shadows & HK cinema tungsten', iso: 200, edgeCode: 'KODAK 5213 200T   17', matrix: [0.95,0.03,0.02,-0.01,1.04,0.02,0.01,0.05,1.04], shadowTint: [-15,12,17], midTint: [-6,5,9], highlightTint: [10,7,-3], foliageShift: {gBoost:6,bShift:15,rShift:-12,satScale:0.94}, skyShift: {cyanBoost:20,bDepth:10}, redHueShift: -5, skinWarmth: 5, vibrance: 0.02, skinProtect: 0.80, saturation: 0.99, contrast: 1.00, blackLift: 0.036, grainBase: 16, grainSize: 0.88, halationBase: 12, isBW: false },
     { id: 'kodak-vision3-250d', vibe: 'hk', brand: 'cinema', brandLabel: 'KODAK', name: 'Vision3 250D', subtitle: 'Warm daylight cinema & smooth skin', iso: 250, edgeCode: 'KODAK 5207 250D   25A', matrix: [1.04,0.02,-0.02,0.01,1.02,-0.01,-0.01,0.02,0.97], shadowTint: [-3,3,4], midTint: [6,4,-3], highlightTint: [13,8,-5], foliageShift: {gBoost:4,bShift:-2,rShift:5,satScale:1.00}, skyShift: {cyanBoost:8,bDepth:11}, redHueShift: -7, skinWarmth: 6, vibrance: 0.05, skinProtect: 0.86, saturation: 1.03, contrast: 0.99, blackLift: 0.036, grainBase: 17, grainSize: 0.90, halationBase: 13, isBW: false },
     { id: 'kodak-vision3-500t', vibe: 'hk', brand: 'cinema', brandLabel: 'KODAK', name: 'Vision3 500T', subtitle: 'Rich cinema tungsten & clean shadows', iso: 500, edgeCode: 'KODAK 5219 500T   42', matrix: [0.96,0.02,0.02,-0.01,1.02,0.03,0.01,0.05,1.06], shadowTint: [-14,8,18], midTint: [-6,3,10], highlightTint: [11,6,-4], foliageShift: {gBoost:3,bShift:14,rShift:-10,satScale:0.95}, skyShift: {cyanBoost:18,bDepth:12}, redHueShift: -6, skinWarmth: 5, vibrance: 0.03, skinProtect: 0.78, saturation: 1.00, contrast: 1.01, blackLift: 0.038, grainBase: 22, grainSize: 0.96, halationBase: 14, isBW: false },
 
     // Fujifilm (alphabetical)
     { id: 'fuji-c200', vibe: 'jp', brand: 'fuji', brandLabel: 'FUJI', name: 'Fujicolor C200', subtitle: 'Japanese cool greens · Clean daylight', iso: 200, edgeCode: 'FUJICOLOR C200    06', matrix: [0.98,0.02,0.01,-0.02,1.04,0.01,-0.01,0.03,1.01], shadowTint: [-12,14,11], midTint: [-3,5,3], highlightTint: [6,5,2], foliageShift: {gBoost:16,bShift:13,rShift:-14,satScale:1.02}, skyShift: {cyanBoost:17,bDepth:8}, redHueShift: 5, skinWarmth: 3, vibrance: 0.04, skinProtect: 0.80, saturation: 1.01, contrast: 1.04, blackLift: 0.024, grainBase: 18, grainSize: 0.92, halationBase: 14, isBW: false },
+    { id: 'fuji-cine-200', vibe: 'jp', brand: 'cinema', brandLabel: 'FUJI', name: 'Fuji Cine 200', subtitle: 'Spooled Fuji motion picture · Cool-cyan shadows', iso: 200, edgeCode: 'FUJI ETERNA 200   14', matrix: [0.96,0.02,0.02,-0.02,1.04,0.02,0.0,0.04,1.04], shadowTint: [-14,12,15], midTint: [-4,5,5], highlightTint: [8,6,-1], foliageShift: {gBoost:14,bShift:14,rShift:-12,satScale:1.00}, skyShift: {cyanBoost:18,bDepth:11}, redHueShift: 4, skinWarmth: 4, vibrance: 0.03, skinProtect: 0.82, saturation: 1.00, contrast: 1.01, blackLift: 0.034, grainBase: 17, grainSize: 0.88, halationBase: 18, isBW: false },
     { id: 'fuji-classic-chrome', vibe: null, brand: 'fuji', brandLabel: 'FUJI', name: 'Classic Chrome', subtitle: 'Muted vintage editorial', iso: 200, edgeCode: 'FUJICHROME CC   08A', matrix: [0.94,0.07,-0.01,0.01,0.98,0.02,-0.02,0.07,0.95], shadowTint: [-10,6,12], midTint: [-3,2,-2], highlightTint: [10,8,-4], foliageShift: {gBoost:-8,bShift:11,rShift:6,satScale:0.68}, skyShift: {cyanBoost:24,bDepth:-12}, redHueShift: -8, skinWarmth: 2, vibrance: -0.15, skinProtect: 0.64, saturation: 0.76, contrast: 1.13, blackLift: 0.028, grainBase: 16, grainSize: 0.88, halationBase: 9, isBW: false },
     { id: 'fuji-fujicolor-100', vibe: 'jp', brand: 'fuji', brandLabel: 'FUJI', name: 'Fujicolor 100', subtitle: 'Crisp daylight cool-green', iso: 100, edgeCode: 'FUJICOLOR 100     07', matrix: [0.97,0.02,0.01,-0.02,1.03,0.02,-0.01,0.03,1.02], shadowTint: [-10,12,11], midTint: [-2,4,4], highlightTint: [5,7,4], foliageShift: {gBoost:14,bShift:12,rShift:-12,satScale:1.00}, skyShift: {cyanBoost:16,bDepth:10}, redHueShift: 6, skinWarmth: 2, vibrance: 0.03, skinProtect: 0.78, saturation: 0.99, contrast: 1.03, blackLift: 0.022, grainBase: 11, grainSize: 0.80, halationBase: 11, isBW: false },
     { id: 'fuji-industrial-100', vibe: 'jp', brand: 'fuji', brandLabel: 'FUJI', name: 'Industrial 100', subtitle: 'Crisp Japanese domestic cool-cyan street', iso: 100, edgeCode: 'FUJI 100 GYOMU   12', matrix: [0.97,0.02,0.01,-0.02,1.04,0.02,-0.01,0.04,1.02], shadowTint: [-12,13,13], midTint: [-3,4,4], highlightTint: [6,6,3], foliageShift: {gBoost:15,bShift:14,rShift:-13,satScale:1.02}, skyShift: {cyanBoost:18,bDepth:11}, redHueShift: 6, skinWarmth: 2, vibrance: 0.03, skinProtect: 0.78, saturation: 1.00, contrast: 1.06, blackLift: 0.020, grainBase: 14, grainSize: 0.84, halationBase: 10, isBW: false },
+    { id: 'fuji-instax-mini', vibe: null, brand: 'fuji', brandLabel: 'INSTAX', name: 'Instax Mini', subtitle: 'Crisp cool-neutral instant print & soft bloom', iso: 800, edgeCode: 'FUJIFILM INSTAX  01', matrix: [0.99,0.02,0.01,-0.01,1.02,0.02,0.01,0.03,1.03], shadowTint: [-8,6,12], midTint: [2,3,2], highlightTint: [8,7,4], foliageShift: {gBoost:8,bShift:10,rShift:-8,satScale:0.96}, skyShift: {cyanBoost:14,bDepth:10}, redHueShift: 2, skinWarmth: 5, vibrance: 0.04, skinProtect: 0.86, saturation: 1.00, contrast: 1.07, blackLift: 0.034, grainBase: 14, grainSize: 0.85, halationBase: 12, isBW: false },
+    { id: 'fuji-instax-wide', vibe: null, brand: 'fuji', brandLabel: 'INSTAX', name: 'Instax Wide', subtitle: 'Warm daylight instant & creamy skin highlights', iso: 800, edgeCode: 'FUJI INSTAX WIDE 04', matrix: [1.02,0.02,-0.01,0.0,1.02,0.01,-0.01,0.02,0.99], shadowTint: [-4,5,8], midTint: [6,4,-2], highlightTint: [12,8,-2], foliageShift: {gBoost:6,bShift:4,rShift:-4,satScale:0.98}, skyShift: {cyanBoost:10,bDepth:10}, redHueShift: -4, skinWarmth: 6, vibrance: 0.05, skinProtect: 0.88, saturation: 1.02, contrast: 1.05, blackLift: 0.036, grainBase: 13, grainSize: 0.82, halationBase: 14, isBW: false },
+    { id: 'fuji-instax-mono', vibe: null, brand: 'bw', brandLabel: 'INSTAX', name: 'Instax Mono', subtitle: 'Silvery instant monochrome & punchy midtones', iso: 800, edgeCode: 'INSTAX MONO 800  07', matrix: [1,0,0,0,1,0,0,0,1], shadowTint: [1,1,2], midTint: [2,2,2], highlightTint: [4,4,4], foliageShift: null, skyShift: null, skinProtect: 0, saturation: 0, contrast: 1.11, blackLift: 0.036, grainBase: 16, grainSize: 0.90, halationBase: 6, isBW: true, bwWeights: [0.30,0.56,0.14] },
     { id: 'fuji-natura-1600', vibe: 'jp', brand: 'fuji', brandLabel: 'FUJI', name: 'Natura 1600', subtitle: 'Legendary Japan ISO 1600 pastel glow', iso: 1600, edgeCode: 'FUJI NATURA 1600 36', matrix: [0.99,0.03,0.02,-0.01,1.04,0.02,-0.01,0.04,1.00], shadowTint: [-11,13,14], midTint: [4,6,3], highlightTint: [12,8,2], foliageShift: {gBoost:12,bShift:16,rShift:-12,satScale:0.92}, skyShift: {cyanBoost:19,bDepth:2}, redHueShift: 3, skinWarmth: 6, vibrance: -0.02, skinProtect: 0.88, saturation: 0.96, contrast: 0.95, blackLift: 0.046, grainBase: 36, grainSize: 1.16, halationBase: 22, isBW: false },
     { id: 'fuji-pro-400h', vibe: 'jp', brand: 'fuji', brandLabel: 'FUJI', name: 'Pro 400H', subtitle: 'Pastel teal', iso: 400, edgeCode: 'FUJI PRO 400H   24A', matrix: [0.95,0.03,0.02,-0.02,1.03,0.03,-0.01,0.05,1.01], shadowTint: [-12,16,15], midTint: [-3,7,6], highlightTint: [4,7,5], foliageShift: {gBoost:10,bShift:20,rShift:-16,satScale:0.84}, skyShift: {cyanBoost:22,bDepth:-4}, redHueShift: 5, skinWarmth: 3, vibrance: -0.07, skinProtect: 0.84, saturation: 0.90, contrast: 0.93, blackLift: 0.048, grainBase: 17, grainSize: 0.92, halationBase: 12, isBW: false },
     { id: 'fuji-provia-100f', vibe: null, brand: 'fuji', brandLabel: 'FUJI', name: 'Provia 100F', subtitle: 'Professional neutral color & ultra-fine detail', iso: 100, edgeCode: 'FUJI PROVIA 100F  11', matrix: [0.99,0.01,0.01,-0.01,1.03,0.01,-0.01,0.01,1.04], shadowTint: [-8,6,10], midTint: [-2,3,4], highlightTint: [4,4,2], foliageShift: {gBoost:12,bShift:8,rShift:-8,satScale:1.06}, skyShift: {cyanBoost:12,bDepth:18}, redHueShift: 2, skinWarmth: 3, vibrance: 0.08, skinProtect: 0.82, saturation: 1.08, contrast: 1.15, blackLift: 0.014, grainBase: 9, grainSize: 0.74, halationBase: 7, isBW: false },
@@ -6988,7 +6994,12 @@
     'orwo-nc400': 'Cool European street tones & bold reds',
     'orwo-nc500': 'Muted cool-blue shadows & gritty cinema grain',
     'adox-color-mission': 'Minty greens & peachy warm highlights',
-    'lucky-color-200': 'Warm nostalgic Chinese daylight emulsion'
+    'lucky-color-200': 'Warm nostalgic Chinese daylight emulsion',
+    'kodak-vision3-50d': 'Ultra-fine daylight cinema & warm sunlit latitude',
+    'fuji-cine-200': 'Spooled Fuji motion picture · Cool-cyan shadows',
+    'fuji-instax-mini': 'Crisp cool-neutral instant print & soft bloom',
+    'fuji-instax-wide': 'Warm daylight instant & creamy skin highlights',
+    'fuji-instax-mono': 'Silvery instant monochrome & punchy midtones'
   };
   FILM_STOCKS.forEach(film => {
     film.subtitle = FILM_SUBTITLES_EN[film.id];
@@ -7236,8 +7247,50 @@
     'lucky-color-200': {
       scenes: ['everyday', 'portrait'],
       tip: 'Film màu ISO 200 thế hệ mới với tông vàng ấm hoài cổ, hạt gọn & màu da dễ chịu.'
+    },
+    'kodak-vision3-50d': {
+      scenes: ['everyday', 'landscape', 'portrait'],
+      tip: 'Film Cine Kodak Vision3 50D (5203) có lớp than remjet — hạt siêu mịn, dải sáng rộng (kéo ISO thấp màu ấm hơn, đẩy cao màu lạnh hơn).',
+      vibeLabel: 'HK Golden Cinema',
+      vibeGear: 'Leica M6 · 35mm f/2',
+      vibeNote: 'Nắng trưa rực rỡ, dải highlight điện ảnh mượt & độ chi tiết cực cao.'
+    },
+    'fuji-cine-200': {
+      scenes: ['everyday', 'portrait'],
+      tip: 'Film Cine Fujifilm chiết từ bánh lớn (ISO 200) — ngược với Kodak: chụp ISO cao ảnh lạnh xanh hơn, hạ ISO ảnh ấm dịu lên.',
+      vibeLabel: 'JP Spooled Cine',
+      vibeGear: 'Nikon FM2 · 50mm f/1.4',
+      vibeNote: 'Bóng đổ xanh ngọc kiểu Nhật, chuyển màu điện ảnh mịn & tiết kiệm chi phí cuộn.'
+    },
+    'fuji-instax-mini': {
+      scenes: ['everyday', 'portrait'],
+      tip: 'Film chụp lấy liền Instax Mini ISO 800 — tông mát trung tính, ánh flash dịu & viền ảnh kỷ niệm.'
+    },
+    'fuji-instax-wide': {
+      scenes: ['everyday', 'portrait', 'landscape'],
+      tip: 'Film chụp lấy liền Instax Wide khổ lớn ISO 800 — màu da ấm tự nhiên, hợp chụp nhóm & du lịch.'
+    },
+    'fuji-instax-mono': {
+      scenes: ['everyday', 'portrait'],
+      tip: 'Film chụp lấy liền đen trắng Instax Monochrome ISO 800 — sắc bạc mịn & tương phản cổ điển.'
     }
   };
+
+  const INSTAX_FILM_SET = new Set(['fuji-instax-mini', 'fuji-instax-wide', 'fuji-instax-mono']);
+  const CINE_FILM_SET = new Set([
+    'kodak-vision3-50d', 'kodak-vision3-200t', 'kodak-vision3-250d', 'kodak-vision3-500t',
+    'fuji-cine-200', 'amber-t800', 'cinestill-50d', 'cinestill-400d', 'cinestill-800t'
+  ]);
+  const FORMAT_120_FILM_SET = new Set([
+    'kodak-portra-160', 'kodak-portra-400', 'kodak-portra-800', 'kodak-ektar-100',
+    'kodak-ektachrome-e100', 'kodak-gold-200', 'kodak-tri-x-400',
+    'fuji-pro-400h', 'fuji-provia-100f', 'fuji-velvia-50',
+    'cinestill-50d', 'cinestill-400d', 'cinestill-800t',
+    'ilford-hp5', 'ilford-delta-100', 'ilford-delta-3200',
+    'harman-phoenix-200', 'harman-red-125',
+    'lomo-100', 'lomo-400', 'lomo-800',
+    'lomochrome-metropolis', 'lomochrome-purple', 'lomochrome-turquoise'
+  ]);
 
   function getFilmsByFilter(filterKey) {
     if (filterKey === 'all') return FILM_STOCKS;
@@ -7248,11 +7301,14 @@
     if (filterKey === 'match') {
       return POPULAR_BEST_FILM_IDS.map(id => FILM_STOCKS.find(f => f.id === id)).filter(Boolean);
     }
-    const base = (filterKey === 'hk' || filterKey === 'jp')
-      ? FILM_STOCKS.filter(f => f.vibe === filterKey)
-      : (filterKey === 'bw'
-        ? FILM_STOCKS.filter(f => !!f.isBW)
-        : FILM_STOCKS.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey)));
+    let base;
+    if (filterKey === '135') base = FILM_STOCKS.filter(f => !INSTAX_FILM_SET.has(f.id));
+    else if (filterKey === '120') base = FILM_STOCKS.filter(f => FORMAT_120_FILM_SET.has(f.id));
+    else if (filterKey === 'cine') base = FILM_STOCKS.filter(f => CINE_FILM_SET.has(f.id));
+    else if (filterKey === 'instax') base = FILM_STOCKS.filter(f => INSTAX_FILM_SET.has(f.id));
+    else if (filterKey === 'hk' || filterKey === 'jp') base = FILM_STOCKS.filter(f => f.vibe === filterKey);
+    else if (filterKey === 'bw') base = FILM_STOCKS.filter(f => !!f.isBW);
+    else base = FILM_STOCKS.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey));
     return base.slice().sort((a, b) => {
       const aPop = POPULAR_BEST_FILM_SET.has(a.id) ? 0 : 1;
       const bPop = POPULAR_BEST_FILM_SET.has(b.id) ? 0 : 1;
@@ -11186,27 +11242,38 @@
       btn.classList.toggle('active', btn.dataset.id === lens.id);
     });
 
-    // 3. Film Stocks Track (all rolls filtered by Vibe, scene, or ★ Best match)
-    const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
+    // 3. Film Stocks Track (all rolls filtered by Format, Vibe, B&W, Portrait, or Recent)
+    const validFilmFilters = new Set(['all', 'recent', '135', '120', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
     const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
     document.getElementById('pickerFilmCount').innerHTML = `<strong>${String(filmIdx).padStart(2, '0')}</strong>/${filteredFilms.length}`;
 
     const recentCount = getFilmsByFilter('recent').length;
-    const bwCount = FILM_STOCKS.filter(f => !!f.isBW).length;
-    const hkCount = FILM_STOCKS.filter(f => f.vibe === 'hk').length;
-    const jpCount = FILM_STOCKS.filter(f => f.vibe === 'jp').length;
-    const allChip = document.getElementById('btnFilmAllFilter');
-    if (allChip) allChip.textContent = `All (${FILM_STOCKS.length})`;
-    const recentChip = document.getElementById('btnFilmRecentFilter');
-    if (recentChip) recentChip.textContent = `Recent (${recentCount})`;
-    const bwChip = document.getElementById('btnFilmBwFilter');
-    if (bwChip) bwChip.textContent = `B&W (${bwCount})`;
-    const hkChip = document.getElementById('btnFilmHkFilter');
-    if (hkChip) hkChip.textContent = `HK (${hkCount})`;
-    const jpChip = document.getElementById('btnFilmJpFilter');
-    if (jpChip) jpChip.textContent = `JP (${jpCount})`;
+    const f135Count = getFilmsByFilter('135').length;
+    const f120Count = getFilmsByFilter('120').length;
+    const cineCount = getFilmsByFilter('cine').length;
+    const instaxCount = getFilmsByFilter('instax').length;
+    const bwCount = getFilmsByFilter('bw').length;
+    const portraitCount = getFilmsByFilter('portrait').length;
+    const hkCount = getFilmsByFilter('hk').length;
+    const jpCount = getFilmsByFilter('jp').length;
+    const tabLabels = {
+      btnFilmAllFilter: `All (${FILM_STOCKS.length})`,
+      btnFilmRecentFilter: `Recent (${recentCount})`,
+      btnFilm135Filter: `135 (${f135Count})`,
+      btnFilm120Filter: `120 (${f120Count})`,
+      btnFilmCineFilter: `Cine (${cineCount})`,
+      btnFilmInstaxFilter: `Instax (${instaxCount})`,
+      btnFilmBwFilter: `B&W (${bwCount})`,
+      btnFilmPortraitFilter: `Portrait (${portraitCount})`,
+      btnFilmHkFilter: `HK (${hkCount})`,
+      btnFilmJpFilter: `JP (${jpCount})`
+    };
+    Object.entries(tabLabels).forEach(([elId, label]) => {
+      const el = document.getElementById(elId);
+      if (el) el.textContent = label;
+    });
 
     document.querySelectorAll('#filmBrandPills .filter-chip[data-fbrand]').forEach(chip => {
       chip.classList.toggle('active', chip.dataset.fbrand === state.filmBrandFilter);
@@ -11474,7 +11541,7 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
+      const validFilmFilters = new Set(['all', 'recent', '135', '120', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
       const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
@@ -11483,9 +11550,14 @@
       const rKey = `film|${body.id}|${lens.id}|${state.filmBrandFilter}${recentSig}`;
       if (dd.dataset.renderKey !== rKey) {
         dd.dataset.renderKey = rKey;
-        const bwCount = FILM_STOCKS.filter(f => !!f.isBW).length;
-        const hkCount = FILM_STOCKS.filter(f => f.vibe === 'hk').length;
-        const jpCount = FILM_STOCKS.filter(f => f.vibe === 'jp').length;
+        const f135Count = getFilmsByFilter('135').length;
+        const f120Count = getFilmsByFilter('120').length;
+        const cineCount = getFilmsByFilter('cine').length;
+        const instaxCount = getFilmsByFilter('instax').length;
+        const bwCount = getFilmsByFilter('bw').length;
+        const portraitCount = getFilmsByFilter('portrait').length;
+        const hkCount = getFilmsByFilter('hk').length;
+        const jpCount = getFilmsByFilter('jp').length;
         dd.innerHTML = `
           <div class="lab-gear-subhead">
             <span class="lab-gear-subnote" id="labGearFilmNote"></span>
@@ -11494,11 +11566,12 @@
           <div class="filter-pills-wrap" id="labFilmBrandPills">
             <button class="filter-chip" data-lab-fbrand="all" type="button">All (${FILM_STOCKS.length})</button>
             <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (${recentCount})</button>
-            <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait</button>
-            <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday</button>
-            <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape</button>
-            <button class="filter-chip" data-lab-fbrand="night" type="button">Night</button>
+            <button class="filter-chip" data-lab-fbrand="135" type="button">135 (${f135Count})</button>
+            <button class="filter-chip" data-lab-fbrand="120" type="button">120 (${f120Count})</button>
+            <button class="filter-chip" data-lab-fbrand="cine" type="button">Cine (${cineCount})</button>
+            <button class="filter-chip" data-lab-fbrand="instax" type="button">Instax (${instaxCount})</button>
             <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
+            <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait (${portraitCount})</button>
             <button class="filter-chip" data-lab-fbrand="hk" type="button">HK (${hkCount})</button>
             <button class="filter-chip" data-lab-fbrand="jp" type="button">JP (${jpCount})</button>
           </div>
@@ -12115,7 +12188,7 @@
     updateAdaptiveAfTarget({ syncFocusToAf: state.focusMode !== 'mf' || !!matched.isFixedAperture, center: state.focusPoint });
     const matchedMinF = matched.isZoom ? getZoomMinF(matched, state.zoomFocalMm) : (matched.minF || 2.8);
     apPinnedWideOpen = Math.abs(state.lensAperture - matchedMinF) < 0.04;
-    if (matched.recScene && ['portrait', 'everyday', 'landscape', 'night'].includes(state.filmBrandFilter)) {
+    if (matched.recScene === 'portrait' && state.filmBrandFilter === 'portrait') {
       state.filmBrandFilter = matched.recScene;
     }
     const { lens } = getSelectedGear();
@@ -12185,7 +12258,7 @@
     updateAdaptiveAfTarget({ syncFocusToAf: state.focusMode !== 'mf' || !!nextFocal.isFixedAperture || mode.id === 'pns', center: state.focusPoint });
     const nextMinF = nextFocal.isZoom ? getZoomMinF(nextFocal, state.zoomFocalMm) : (nextFocal.minF || 2.8);
     apPinnedWideOpen = Math.abs(state.lensAperture - nextMinF) < 0.04;
-    if (nextFocal.recScene && ['portrait', 'everyday', 'landscape', 'night'].includes(state.filmBrandFilter)) {
+    if (nextFocal.recScene === 'portrait' && state.filmBrandFilter === 'portrait') {
       state.filmBrandFilter = nextFocal.recScene;
     }
     const { lens } = getSelectedGear();
@@ -18053,8 +18126,9 @@
     return 'Rich / Bold';
   }
   function describeFilmProcess(f) {
+    if (INSTAX_FILM_SET.has(f.id)) return f.isBW ? 'Instax B&W' : 'Instax Instant';
     if (f.isBW) return 'True B&W';
-    if (f.id === 'kodak-vision3-500t' || f.id === 'kodak-vision3-250d' || f.id === 'kodak-vision3-200t') return 'ECN-2 Cine';
+    if (CINE_FILM_SET.has(f.id)) return 'ECN-2 Cine';
     if (f.id === 'kodak-ektachrome-e100' || f.id === 'fuji-velvia-50' || f.id === 'fuji-provia-100f' || f.id === 'fuji-classic-chrome') return 'E-6 Slide';
     return 'C-41 Color';
   }
