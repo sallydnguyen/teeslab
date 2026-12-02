@@ -5931,6 +5931,117 @@
         padding-top: 4px !important;
       }
     }
+
+    /* PWA Install Banner & Pro License Sheet */
+    .pwa-install-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: min(92vw, 420px);
+      padding: 8px 10px 8px 12px;
+      border-radius: 14px;
+      background: rgba(17, 21, 30, 0.94);
+      border: 1px solid rgba(212, 168, 83, 0.42);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-size: 12px;
+    }
+    .pwa-install-banner.visible { display: flex; }
+    .pwa-install-banner-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.3;
+    }
+    .pwa-install-banner-title {
+      font-weight: 700;
+      color: #f3d28a;
+      font-size: 12px;
+    }
+    .pwa-install-banner-sub {
+      color: #cbd5e1;
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+    .pwa-step-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .pwa-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .pwa-step-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(212, 168, 83, 0.2);
+      border: 1px solid rgba(212, 168, 83, 0.5);
+      color: #f3d28a;
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pro-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .pro-status-pill.is-pro {
+      background: rgba(212, 168, 83, 0.2);
+      color: #f3d28a;
+      border-color: rgba(212, 168, 83, 0.55);
+    }
+    .pro-feature-list {
+      display: grid;
+      gap: 6px;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .pro-key-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .pro-key-msg {
+      margin-top: 6px;
+      font-size: 11px;
+      min-height: 16px;
+      color: #94a3b8;
+    }
+    .pro-key-msg.is-ok { color: #34d399; }
+    .pro-key-msg.is-err { color: #f87171; }
   </style>
 </head>
 <body>
@@ -5965,6 +6076,15 @@
             <button class="topbar-menu-item" id="btnMenuResetTweaks" type="button" role="menuitem">
               <span>↺</span><span>Reset Lab Tweaks</span>
             </button>
+            <button class="topbar-menu-item" id="btnMenuInstallPwa" type="button" role="menuitem">
+              <span>📲</span><span>Install App (PWA)</span>
+            </button>
+            <button class="topbar-menu-item" id="btnMenuProLicense" type="button" role="menuitem">
+              <span>✦</span><span>T-Lab Pro</span><span class="menu-badge" id="menuProBadge">FREE</span>
+            </button>
+            <a class="topbar-menu-item" id="btnMenuAboutPage" href="./about.html" role="menuitem" style="text-decoration:none;">
+              <span>ℹ</span><span>About &amp; Guide</span>
+            </a>
           </div>
         </div>
       </div>
@@ -6893,6 +7013,75 @@
             <button class="btn-pill btn-ghost" id="btnViewerOpenLab" type="button" title="Edit in Lab" aria-label="Edit in Lab" style="width:34px;height:30px;padding:0;font-size:14px;">✏️</button>
             <button class="btn-pill btn-save-icon" id="btnViewerSave" type="button" title="Save photo" aria-label="Save photo" style="width:34px;height:30px;padding:0;font-size:14px;">💾</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PWA INSTALL BANNER -->
+    <div class="pwa-install-banner" id="pwaInstallBanner" role="region" aria-label="Install T-Lab Film App">
+      <div class="pwa-install-banner-text">
+        <div class="pwa-install-banner-title">📲 Cài T-Lab Film lên màn hình chính</div>
+        <div class="pwa-install-banner-sub">Dùng toàn màn hình &amp; offline như app thật (0đ)</div>
+      </div>
+      <button class="btn-pill btn-brass" id="btnBannerInstallPwa" type="button" style="height:28px;font-size:11px;padding:0 10px;">Cài App</button>
+      <button class="btn-pill btn-ghost" id="btnDismissPwaBanner" type="button" aria-label="Dismiss" style="height:28px;width:28px;padding:0;font-size:12px;">✕</button>
+    </div>
+
+    <!-- BOTTOM SHEET: PWA INSTALL GUIDE -->
+    <div class="sheet-backdrop" id="pwaInstallSheetBackdrop">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span>📲 Cài T-Lab Film (PWA)</span>
+          <button class="btn-pill btn-ghost" id="btnClosePwaSheet" type="button" style="height:26px;">✕</button>
+        </div>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+          Cài trực tiếp từ trình duyệt, không cần App Store — chạy toàn màn hình, mở camera nhanh và xử lý ảnh hoàn toàn offline.
+        </div>
+        <div class="pwa-step-list">
+          <div class="pwa-step-card">
+            <span class="pwa-step-num">1</span>
+            <div><strong>iPhone / iPad (Safari):</strong> Bấm nút <strong>Share</strong> (ô vuông có mũi tên lên ⎋) ở thanh dưới cùng → cuộn xuống chọn <strong>Add to Home Screen (Thêm vào MH chính)</strong> → bấm <strong>Add</strong>.</div>
+          </div>
+          <div class="pwa-step-card">
+            <span class="pwa-step-num">2</span>
+            <div><strong>Android (Chrome):</strong> Bấm biểu tượng menu <strong>⋮</strong> góc trên phải → chọn <strong>Install app (Cài đặt ứng dụng)</strong> hoặc <strong>Add to Home screen</strong>.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-pill btn-brass" id="btnNativePwaInstall" type="button" style="flex:1;height:36px;justify-content:center;font-size:12px;display:none;">📲 Cài đặt ngay</button>
+          <button class="btn-pill btn-ghost" id="btnPwaDone" type="button" style="flex:1;height:36px;justify-content:center;font-size:12px;">Đã hiểu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: T-LAB PRO LICENSE -->
+    <div class="sheet-backdrop" id="proLicenseBackdrop">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span>✦ T-Lab Film Pro</span>
+          <button class="btn-pill btn-ghost" id="btnCloseProSheet" type="button" style="height:26px;">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="pro-status-pill" id="proStatusPill">FREE PLAN</span>
+          <span style="font-size:10.5px;color:#94a3b8;font-family:var(--mono);" id="proActiveKeyLabel"></span>
+        </div>
+        <div class="pro-feature-list">
+          <div>✓ <strong>6 dòng máy film:</strong> SLR, Rangefinder, PnS, Medium 6×6, Half-frame, Instant</div>
+          <div>✓ <strong>50+ cuộn film &amp; Darkroom:</strong> Kéo màu, grain, halation, recipes &amp; EXIF chuẩn film</div>
+          <div>✓ <strong>Hỗ trợ phát triển:</strong> Kích hoạt Pro để mở khóa toàn bộ tính năng nâng cao &amp; bản cập nhật mới</div>
+        </div>
+        <div class="export-caption-box" style="margin-bottom:8px;">
+          <label class="export-caption-lbl" for="proKeyInput">Nhập mã kích hoạt (License Key)</label>
+          <div class="pro-key-row">
+            <input type="text" id="proKeyInput" class="export-caption-input" maxlength="48" placeholder="VD: TLAB-PRO-XXXX-XXXX" autocomplete="off" style="flex:1;text-transform:uppercase;font-family:var(--mono);" />
+            <button class="btn-pill btn-brass" id="btnActivateProKey" type="button" style="height:34px;padding:0 14px;font-size:12px;">Kích hoạt</button>
+          </div>
+          <div class="pro-key-msg" id="proKeyMsg"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <a class="btn-pill btn-ghost" href="./about.html#pricing" style="height:36px;justify-content:center;font-size:12px;text-decoration:none;">🛒 Xem gói Pro</a>
+          <button class="btn-pill btn-ghost" id="btnResetProKey" type="button" style="height:36px;justify-content:center;font-size:12px;display:none;">Hủy kích hoạt</button>
+          <button class="btn-pill btn-ghost" id="btnProLater" type="button" style="height:36px;justify-content:center;font-size:12px;">Đóng</button>
         </div>
       </div>
     </div>
@@ -20107,7 +20296,247 @@
   await loadSampleScenePhotos();
   loadSourceCanvas(SAMPLES[0].canvas, null, { sampleId: SAMPLES[0].id, forcePreviewRender: state.activeTab === 'darkroom' });
   if (hasUrlPreset) showToast('🔗 Applied shared film recipe');
-  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, state };
+
+  // 1. PWA INSTALL BANNER & GUIDE SHEET
+  const PWA_DISMISS_KEY = 'tlab_pwa_dismissed_at';
+  let deferredInstallPrompt = null;
+  const pwaBanner = document.getElementById('pwaInstallBanner');
+  const pwaSheetBackdrop = document.getElementById('pwaInstallSheetBackdrop');
+  const btnNativePwaInstall = document.getElementById('btnNativePwaInstall');
+
+  function isAppInstalledStandalone() {
+    return window.matchMedia?.('(display-mode: standalone)')?.matches
+      || window.navigator.standalone === true
+      || Boolean(window.Capacitor?.isNativePlatform?.());
+  }
+
+  function closePwaInstallSheet() {
+    pwaSheetBackdrop?.classList.remove('open');
+  }
+
+  function openPwaInstallSheet() {
+    document.getElementById('labMenuPopover')?.classList.remove('open');
+    document.getElementById('btnLabMenu')?.setAttribute('aria-expanded', 'false');
+    if (btnNativePwaInstall) {
+      btnNativePwaInstall.style.display = deferredInstallPrompt ? 'inline-flex' : 'none';
+    }
+    pwaSheetBackdrop?.classList.add('open');
+  }
+
+  function maybeShowPwaBanner() {
+    if (!pwaBanner || isAppInstalledStandalone()) return;
+    try {
+      const dismissedAt = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0);
+      if (dismissedAt && (Date.now() - dismissedAt) < 7 * 24 * 60 * 60 * 1000) return;
+    } catch (_) {}
+    pwaBanner.classList.add('visible');
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnNativePwaInstall) btnNativePwaInstall.style.display = 'inline-flex';
+    maybeShowPwaBanner();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    pwaBanner?.classList.remove('visible');
+    closePwaInstallSheet();
+    showToast('📲 Đã cài T-Lab Film lên màn hình chính');
+  });
+
+  async function triggerPwaInstallOrGuide() {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          pwaBanner?.classList.remove('visible');
+        }
+        deferredInstallPrompt = null;
+        return;
+      } catch (_) {}
+    }
+    openPwaInstallSheet();
+  }
+
+  document.getElementById('btnBannerInstallPwa')?.addEventListener('click', triggerPwaInstallOrGuide);
+  document.getElementById('btnNativePwaInstall')?.addEventListener('click', triggerPwaInstallOrGuide);
+  document.getElementById('btnDismissPwaBanner')?.addEventListener('click', () => {
+    pwaBanner?.classList.remove('visible');
+    try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now())); } catch (_) {}
+  });
+  document.getElementById('btnClosePwaSheet')?.addEventListener('click', closePwaInstallSheet);
+  document.getElementById('btnPwaDone')?.addEventListener('click', closePwaInstallSheet);
+  pwaSheetBackdrop?.addEventListener('click', e => {
+    if (e.target === pwaSheetBackdrop) closePwaInstallSheet();
+  });
+  document.getElementById('btnMenuInstallPwa')?.addEventListener('click', openPwaInstallSheet);
+  setTimeout(maybeShowPwaBanner, 2200);
+
+  // 2. T-LAB PRO LICENSE KEY SYSTEM (OFFLINE CHECKSUM + OPTIONAL GUMROAD/LEMON SQUEEZY API)
+  const PRO_STORAGE_KEY = 'tlab_pro_license_v1';
+  const GUMROAD_PRODUCT_ID = ''; // Optional: paste Gumroad product_id to verify online keys
+  const proBackdrop = document.getElementById('proLicenseBackdrop');
+  const proStatusPill = document.getElementById('proStatusPill');
+  const proActiveKeyLabel = document.getElementById('proActiveKeyLabel');
+  const proKeyInput = document.getElementById('proKeyInput');
+  const proKeyMsg = document.getElementById('proKeyMsg');
+  const menuProBadge = document.getElementById('menuProBadge');
+  const btnResetProKey = document.getElementById('btnResetProKey');
+  const btnProLater = document.getElementById('btnProLater');
+
+  function computeProChecksum(seed) {
+    const clean = String(seed || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let h = 2166136261;
+    const str = `${clean}:TLAB2026`;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      out += alphabet[(h >>> (i * 5)) & 31];
+    }
+    return out;
+  }
+
+  function isValidOfflineProKey(rawKey) {
+    const m = String(rawKey || '').trim().toUpperCase().match(/^TLAB-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+    if (!m) return false;
+    return computeProChecksum(m[1]) === m[2];
+  }
+
+  function getProLicense() {
+    try {
+      const raw = localStorage.getItem(PRO_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.active ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isProUnlocked() {
+    return Boolean(getProLicense()?.active);
+  }
+
+  function syncProUI() {
+    const lic = getProLicense();
+    const active = Boolean(lic?.active);
+    if (menuProBadge) {
+      menuProBadge.textContent = active ? 'PRO' : 'FREE';
+      menuProBadge.style.color = active ? '#f3d28a' : '';
+    }
+    if (proStatusPill) {
+      proStatusPill.textContent = active ? '✦ T-LAB PRO ACTIVE' : 'FREE PLAN';
+      proStatusPill.classList.toggle('is-pro', active);
+    }
+    if (proActiveKeyLabel) {
+      proActiveKeyLabel.textContent = active && lic?.key ? lic.key : '';
+    }
+    if (btnResetProKey) btnResetProKey.style.display = active ? 'inline-flex' : 'none';
+    if (btnProLater) btnProLater.style.display = active ? 'none' : 'inline-flex';
+  }
+
+  function openProLicenseSheet() {
+    document.getElementById('labMenuPopover')?.classList.remove('open');
+    document.getElementById('btnLabMenu')?.setAttribute('aria-expanded', 'false');
+    if (proKeyMsg) {
+      proKeyMsg.textContent = '';
+      proKeyMsg.className = 'pro-key-msg';
+    }
+    syncProUI();
+    proBackdrop?.classList.add('open');
+  }
+
+  function closeProLicenseSheet() {
+    proBackdrop?.classList.remove('open');
+  }
+
+  async function verifyAndActivateProKey() {
+    const rawKey = String(proKeyInput?.value || '').trim().toUpperCase();
+    if (!rawKey) {
+      if (proKeyMsg) {
+        proKeyMsg.textContent = 'Vui lòng nhập mã kích hoạt.';
+        proKeyMsg.className = 'pro-key-msg is-err';
+      }
+      return;
+    }
+
+    let verified = isValidOfflineProKey(rawKey);
+    let source = 'offline';
+
+    if (!verified && GUMROAD_PRODUCT_ID) {
+      try {
+        const res = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: rawKey })
+        });
+        const data = await res.json();
+        if (data?.success && !data?.purchase?.refunded && !data?.purchase?.chargebacked) {
+          verified = true;
+          source = 'gumroad';
+        }
+      } catch (_) {}
+    }
+
+    if (!verified) {
+      if (proKeyMsg) {
+        proKeyMsg.textContent = 'Mã chưa hợp lệ. Kiểm tra lại định dạng TLAB-PRO-XXXX-XXXX.';
+        proKeyMsg.className = 'pro-key-msg is-err';
+      }
+      return;
+    }
+
+    try {
+      localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify({
+        active: true,
+        key: rawKey,
+        source,
+        activatedAt: Date.now()
+      }));
+    } catch (_) {}
+    if (proKeyInput) proKeyInput.value = '';
+    if (proKeyMsg) {
+      proKeyMsg.textContent = '✓ Đã kích hoạt T-Lab Film Pro thành công!';
+      proKeyMsg.className = 'pro-key-msg is-ok';
+    }
+    syncProUI();
+    showToast('✦ Đã kích hoạt T-Lab Film Pro');
+  }
+
+  document.getElementById('btnMenuProLicense')?.addEventListener('click', openProLicenseSheet);
+  document.getElementById('btnCloseProSheet')?.addEventListener('click', closeProLicenseSheet);
+  btnProLater?.addEventListener('click', closeProLicenseSheet);
+  document.getElementById('btnActivateProKey')?.addEventListener('click', verifyAndActivateProKey);
+  proKeyInput?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); verifyAndActivateProKey(); }
+  });
+  btnResetProKey?.addEventListener('click', () => {
+    try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
+    if (proKeyMsg) {
+      proKeyMsg.textContent = 'Đã hủy kích hoạt trên thiết bị này.';
+      proKeyMsg.className = 'pro-key-msg';
+    }
+    syncProUI();
+  });
+  proBackdrop?.addEventListener('click', e => {
+    if (e.target === proBackdrop) closeProLicenseSheet();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (pwaSheetBackdrop?.classList.contains('open')) closePwaInstallSheet();
+      if (proBackdrop?.classList.contains('open')) closeProLicenseSheet();
+    }
+  });
+  syncProUI();
+
+  window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, isProUnlocked, openPwaInstallSheet, openProLicenseSheet, state };
 })();
 </script>
 </body>
