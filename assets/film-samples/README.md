@@ -72,4 +72,30 @@ These locally bundled real-film sample photographs (2 per film roll across all 3
 | `ilford-delta-3200-2.jpg` | Ilford Delta 3200 | Low-light indoor jazz & dramatic grain | Colin Poe (Flickr / Filmtypes) |
 | `agfa-vista-200-1.jpg` | AgfaPhoto Vista Plus 200 | Bangkok red roadster & vibrant street signs | 405 Mi16 (Flickr / Filmtypes) |
 | `agfa-vista-200-2.jpg` | AgfaPhoto Vista Plus 200 | Sunlit corner cafe & lush foliage | Sai Mr. (Flickr / Filmtypes) |
+| `kodak-pro-image-100-1.jpg` | Kodak Pro Image 100 | Beaver Lake Preserve | polarapfel (Flickr) |
+| `kodak-pro-image-100-2.jpg` | Kodak Pro Image 100 | Bridle Trails State Park | polarapfel (Flickr) |
+| `lomo-100-1.jpg` | Lomography CN 100 | Sunny daylight street | Phillip Pessar (Flickr / Filmtypes) |
+| `lomo-100-2.jpg` | Lomography CN 100 | Crisp vibrant neighborhood | Charley Lhasa (Flickr / Filmtypes) |
+| `lomo-400-1.jpg` | Lomography CN 400 | Everyday color street | spablab (Flickr / Filmtypes) |
+| `lomo-400-2.jpg` | Lomography CN 400 | Golden urban tones | Nick Page (Flickr / Filmtypes) |
+| `lomochrome-purple-1.jpg` | LomoChrome Purple | Surreal violet foliage | chris lovelock (Flickr / Filmtypes) |
+| `lomochrome-purple-2.jpg` | LomoChrome Purple | Magenta dreamscape | 丸 蔡 (Flickr / Filmtypes) |
+| `lomochrome-turquoise-1.jpg` | LomoChrome Turquoise | Cyan-cobalt offering | traviscroyphoto (Flickr) |
+| `lomochrome-turquoise-2.jpg` | LomoChrome Turquoise | Beppu turquoise shift | ivanscvh (Flickr) |
+| `lomochrome-metropolis-1.jpg` | LomoChrome Metropolis | Muted urban contrast | T. P. Hazard (Flickr) |
+| `lomochrome-metropolis-2.jpg` | LomoChrome Metropolis | Desaturated city portrait | Nybbleth (Flickr) |
+| `lomocolor-92-1.jpg` | LomoColor '92 | Retro blue-cast street | alf sigaro (Flickr) |
+| `lomocolor-92-2.jpg` | LomoColor '92 | The Shard dusk | Gary Kinsman (Flickr) |
+| `harman-phoenix-200-1.jpg` | Harman Phoenix 200 | Bainbridge Island Ferry I | polarapfel (Flickr) |
+| `harman-phoenix-200-2.jpg` | Harman Phoenix 200 | Bainbridge Island Ferry II | polarapfel (Flickr) |
+| `harman-red-125-1.jpg` | Harman Red 125 | Redscale night headlights | bauhausdive (Flickr) |
+| `harman-red-125-2.jpg` | Harman Red 125 | Crimson architectural atrium | bauhausdive (Flickr) |
+| `orwo-nc400-1.jpg` | ORWO Wolfen NC400 | Autumn forest I | boris.film (Flickr) |
+| `orwo-nc400-2.jpg` | ORWO Wolfen NC400 | Autumn forest II | boris.film (Flickr) |
+| `orwo-nc500-1.jpg` | ORWO Wolfen NC500 | Cool-grain street frame | Simon Hartmann (Flickr) |
+| `orwo-nc500-2.jpg` | ORWO Wolfen NC500 | Muted European dusk | Simon Hartmann (Flickr) |
+| `adox-color-mission-1.jpg` | Adox Color Mission 200 | Edersee shoreline I | heinz-bernd (Flickr) |
+| `adox-color-mission-2.jpg` | Adox Color Mission 200 | Edersee shoreline II | heinz-bernd (Flickr) |
+| `lucky-color-200-1.jpg` | Lucky Color 200 | Daughter in the kitchen | Adolfo Rozenfeld (Flickr) |
+| `lucky-color-200-2.jpg` | Lucky Color 200 | Kings Cross street | commontropes (Flickr) |
 

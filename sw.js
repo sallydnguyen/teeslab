@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tees-lab-shell-v230';
+const CACHE_NAME = 'tees-lab-shell-v231';
 const CORE_FILES = [
   './', './index.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
@@ -29,21 +29,34 @@ const WARM_FILES = [
   './assets/gear/films/kodak-portra-160.webp',
   './assets/gear/films/kodak-portra-400.webp',
   './assets/gear/films/kodak-portra-800.webp',
+  './assets/gear/films/kodak-pro-image-100.webp',
   './assets/gear/films/kodak-tri-x-400.webp',
   './assets/gear/films/kodak-ultramax-400.webp',
   './assets/gear/films/kodak-vision3-200t.webp',
   './assets/gear/films/kodak-vision3-250d.webp',
   './assets/gear/films/kodak-vision3-500t.webp',
+  './assets/gear/films/adox-color-mission.webp',
+  './assets/gear/films/agfa-apx-400.webp',
+  './assets/gear/films/agfa-vista-200.webp',
   './assets/gear/films/amber-t800.webp',
   './assets/gear/films/cinestill-50d.webp',
   './assets/gear/films/cinestill-400d.webp',
   './assets/gear/films/cinestill-800t.webp',
+  './assets/gear/films/harman-phoenix-200.webp',
+  './assets/gear/films/harman-red-125.webp',
   './assets/gear/films/ilford-delta-100.webp',
   './assets/gear/films/ilford-delta-3200.webp',
   './assets/gear/films/ilford-hp5.webp',
-  './assets/gear/films/agfa-apx-400.webp',
-  './assets/gear/films/agfa-vista-200.webp',
+  './assets/gear/films/lomo-100.webp',
+  './assets/gear/films/lomo-400.webp',
   './assets/gear/films/lomo-800.webp',
+  './assets/gear/films/lomochrome-metropolis.webp',
+  './assets/gear/films/lomochrome-purple.webp',
+  './assets/gear/films/lomochrome-turquoise.webp',
+  './assets/gear/films/lomocolor-92.webp',
+  './assets/gear/films/lucky-color-200.webp',
+  './assets/gear/films/orwo-nc400.webp',
+  './assets/gear/films/orwo-nc500.webp',
   './assets/gear/films/popho-luminar-100.webp'
 ];
 
