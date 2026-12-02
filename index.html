@@ -6546,14 +6546,14 @@
 
       <div class="picker-section" id="pickerSecFilm">
         <div class="filter-pills-wrap" id="filmBrandPills">
-          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (52)</button>
+          <button class="filter-chip active" data-fbrand="all" id="btnFilmAllFilter" type="button">All (49)</button>
           <button class="filter-chip" data-fbrand="recent" id="btnFilmRecentFilter" type="button">Recent (0)</button>
-          <button class="filter-chip" data-fbrand="cine" id="btnFilmCineFilter" type="button">Cine (9)</button>
+          <button class="filter-chip" data-fbrand="portrait" id="btnFilmPortraitFilter" type="button">Portrait (0)</button>
+          <button class="filter-chip" data-fbrand="everyday" id="btnFilmEverydayFilter" type="button">Everyday (0)</button>
+          <button class="filter-chip" data-fbrand="landscape" id="btnFilmLandscapeFilter" type="button">Landscape (0)</button>
+          <button class="filter-chip" data-fbrand="night" id="btnFilmNightFilter" type="button">Night (0)</button>
+          <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (0)</button>
           <button class="filter-chip" data-fbrand="instax" id="btnFilmInstaxFilter" type="button">Instax (3)</button>
-          <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (6)</button>
-          <button class="filter-chip" data-fbrand="portrait" id="btnFilmPortraitFilter" type="button">Portrait (25)</button>
-          <button class="filter-chip" data-fbrand="hk" id="btnFilmHkFilter" type="button">HK (9)</button>
-          <button class="filter-chip" data-fbrand="jp" id="btnFilmJpFilter" type="button">JP (9)</button>
         </div>
         <div class="picker-grid-3" id="pickerFilmTrack"></div>
       </div>
@@ -11258,8 +11258,8 @@
       btn.classList.toggle('active', btn.dataset.id === lens.id);
     });
 
-    // 3. Film Stocks Track (auto-filtered by body format 135/120, then by Vibe, B&W, Portrait, Instax, or Recent)
-    const validFilmFilters = new Set(['all', 'recent', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
+    // 3. Film Stocks Track (auto-filtered by body format 135/120, then by scene/use-case, B&W, Instax, or Recent)
+    const validFilmFilters = new Set(['all', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'bw', 'instax']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     const filteredFilms = getFilmsByFilter(state.filmBrandFilter, body.id);
     const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
@@ -11267,21 +11267,21 @@
 
     const allCount = getFilmsByFilter('all', body.id).length;
     const recentCount = getFilmsByFilter('recent', body.id).length;
-    const cineCount = getFilmsByFilter('cine', body.id).length;
-    const instaxCount = getFilmsByFilter('instax', body.id).length;
-    const bwCount = getFilmsByFilter('bw', body.id).length;
     const portraitCount = getFilmsByFilter('portrait', body.id).length;
-    const hkCount = getFilmsByFilter('hk', body.id).length;
-    const jpCount = getFilmsByFilter('jp', body.id).length;
+    const everydayCount = getFilmsByFilter('everyday', body.id).length;
+    const landscapeCount = getFilmsByFilter('landscape', body.id).length;
+    const nightCount = getFilmsByFilter('night', body.id).length;
+    const bwCount = getFilmsByFilter('bw', body.id).length;
+    const instaxCount = getFilmsByFilter('instax', body.id).length;
     const tabLabels = {
       btnFilmAllFilter: `All (${allCount})`,
       btnFilmRecentFilter: `Recent (${recentCount})`,
-      btnFilmCineFilter: `Cine (${cineCount})`,
-      btnFilmInstaxFilter: `Instax (${instaxCount})`,
-      btnFilmBwFilter: `B&W (${bwCount})`,
       btnFilmPortraitFilter: `Portrait (${portraitCount})`,
-      btnFilmHkFilter: `HK (${hkCount})`,
-      btnFilmJpFilter: `JP (${jpCount})`
+      btnFilmEverydayFilter: `Everyday (${everydayCount})`,
+      btnFilmLandscapeFilter: `Landscape (${landscapeCount})`,
+      btnFilmNightFilter: `Night (${nightCount})`,
+      btnFilmBwFilter: `B&W (${bwCount})`,
+      btnFilmInstaxFilter: `Instax (${instaxCount})`
     };
     Object.entries(tabLabels).forEach(([elId, label]) => {
       const el = document.getElementById(elId);
@@ -11555,7 +11555,7 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'recent', 'cine', 'instax', 'bw', 'portrait', 'hk', 'jp']);
+      const validFilmFilters = new Set(['all', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'bw', 'instax']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = getFilmsByFilter(state.filmBrandFilter, body.id);
       const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
@@ -11565,12 +11565,12 @@
       const rKey = `film|${body.id}|${lens.id}|${state.filmBrandFilter}${recentSig}`;
       if (dd.dataset.renderKey !== rKey) {
         dd.dataset.renderKey = rKey;
-        const cineCount = getFilmsByFilter('cine', body.id).length;
-        const instaxCount = getFilmsByFilter('instax', body.id).length;
-        const bwCount = getFilmsByFilter('bw', body.id).length;
         const portraitCount = getFilmsByFilter('portrait', body.id).length;
-        const hkCount = getFilmsByFilter('hk', body.id).length;
-        const jpCount = getFilmsByFilter('jp', body.id).length;
+        const everydayCount = getFilmsByFilter('everyday', body.id).length;
+        const landscapeCount = getFilmsByFilter('landscape', body.id).length;
+        const nightCount = getFilmsByFilter('night', body.id).length;
+        const bwCount = getFilmsByFilter('bw', body.id).length;
+        const instaxCount = getFilmsByFilter('instax', body.id).length;
         dd.innerHTML = `
           <div class="lab-gear-subhead">
             <span class="lab-gear-subnote" id="labGearFilmNote"></span>
@@ -11579,12 +11579,12 @@
           <div class="filter-pills-wrap" id="labFilmBrandPills">
             <button class="filter-chip" data-lab-fbrand="all" type="button">All (${allCount})</button>
             <button class="filter-chip" data-lab-fbrand="recent" type="button">Recent (${recentCount})</button>
-            <button class="filter-chip" data-lab-fbrand="cine" type="button">Cine (${cineCount})</button>
-            <button class="filter-chip" data-lab-fbrand="instax" type="button">Instax (${instaxCount})</button>
-            <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
             <button class="filter-chip" data-lab-fbrand="portrait" type="button">Portrait (${portraitCount})</button>
-            <button class="filter-chip" data-lab-fbrand="hk" type="button">HK (${hkCount})</button>
-            <button class="filter-chip" data-lab-fbrand="jp" type="button">JP (${jpCount})</button>
+            <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday (${everydayCount})</button>
+            <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape (${landscapeCount})</button>
+            <button class="filter-chip" data-lab-fbrand="night" type="button">Night (${nightCount})</button>
+            <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
+            <button class="filter-chip" data-lab-fbrand="instax" type="button">Instax (${instaxCount})</button>
           </div>
           <div class="lab-gear-grid-3" id="labGearFilmGrid"></div>
         `;
