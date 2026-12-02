@@ -10323,7 +10323,7 @@
     }
     const safeId = escapeHtml(id);
     const safeAlt = escapeHtml(alt || id);
-    return `<img src="./assets/gear/bodies/${safeId}.webp" alt="${safeAlt}" data-folder="bodies" data-id="${safeId}" loading="eager" decoding="async" onerror="window.__gearImgErr(this)" />`;
+    return `<img src="./assets/gear/bodies/${safeId}.webp?v=2" alt="${safeAlt}" data-folder="bodies" data-id="${safeId}" loading="eager" decoding="async" onerror="window.__gearImgErr(this)" />`;
   }
 
   const FILM_ART_SVG_ONLY = new Set();
