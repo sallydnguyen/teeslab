@@ -1779,16 +1779,16 @@
     }
     /* Camera 3-card combo deck with visual artwork for Body, Lens, Film */
     #camComboTrio {
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
     #camComboTrio .combo-card {
-      min-height: 52px;
+      min-height: 44px;
       height: auto;
-      padding: 4px 4px 4px;
-      gap: 1px;
+      padding: 4px 6px;
+      gap: 2px;
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 9px;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 6px rgba(0,0,0,0.4);
     }
     #camComboTrio .combo-card-nav-row {
@@ -1797,13 +1797,13 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     #camComboTrio .combo-card-nav-row .combo-card-art {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 33px;
+      height: 22px;
       width: 100%;
       flex: 1;
       min-width: 0;
@@ -1811,7 +1811,7 @@
     }
     #camComboTrio .combo-card-nav-row .combo-card-art svg,
     #camComboTrio .combo-card-nav-row .combo-card-art img {
-      height: 32px;
+      height: 21px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -1825,12 +1825,71 @@
       display: none !important;
     }
     #camComboTrio .combo-card-tag {
-      font-size: 7.5px;
+      font-size: 7px;
       letter-spacing: 0.65px;
     }
     #camComboTrio .combo-card-val {
       font-size: 10.5px;
       max-width: 100%;
+    }
+    .cam-barrel-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #161a22 0%, #0e1117 100%);
+      border: 1px solid #282d39;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .cam-barrel-pill.is-open {
+      border-color: var(--cyan-border);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .cam-barrel-pill-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .cam-barrel-pill-val {
+      color: var(--cyan-bright);
+      font-weight: 700;
+    }
+    .cam-barrel-pill-caret {
+      color: var(--text-muted);
+      font-size: 11px;
+      transition: transform 0.16s ease;
+    }
+    .cam-barrel-pill.is-open .cam-barrel-pill-caret {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+    @media (max-width: 767px) {
+      #camLensBarrel {
+        display: none;
+      }
+      #camLensBarrel.is-expanded {
+        display: flex;
+      }
+    }
+    @media (min-width: 768px) {
+      .cam-barrel-pill {
+        display: none !important;
+      }
+    }
+    .app-shell.picker-open .cam-barrel-pill {
+      display: none !important;
     }
     @media (max-height: 700px) {
       #camComboTrio .combo-card {
@@ -3123,6 +3182,9 @@
       gap: 4px;
       z-index: 6;
       pointer-events: none;
+    }
+    .vf-ev-row:not(.is-open) {
+      display: none !important;
     }
     .vf-hud-meta-row {
       width: 100%;
@@ -6402,6 +6464,7 @@
             <div class="vf-hud-meta-row">
               <div class="vf-hud-left">
                 <button class="vf-badge-btn active" id="btnVfFrameToggle" type="button" title="Cycle film border">FRAME: BORDER</button>
+                <button class="vf-badge-btn" id="btnVfEvToggle" type="button" title="Toggle Exposure Compensation slider">0.0 EV</button>
                 <button class="vf-badge-btn active" id="btnVfFlashToggle" type="button" title="Toggle Flash" style="display:none;">⚡ FLASH</button>
               </div>
               <div class="vf-hud-center-actions">
@@ -6416,6 +6479,12 @@
 
           <div class="shutter-flash" id="shutterFlash"></div>
         </div>
+
+        <!-- Compact Controls Toggle Pill (expands Aperture / AF / Shutter dial on mobile) -->
+        <button class="cam-barrel-pill" id="camBarrelTogglePill" type="button" aria-expanded="false" title="Tap to expand Aperture / Focus / Shutter dials">
+          <span class="cam-barrel-pill-left"><span>DIAL</span><span class="cam-barrel-pill-val" id="camBarrelPillVal">f/3.5 · AF · 1/250s</span></span>
+          <span class="cam-barrel-pill-caret">▾</span>
+        </button>
 
         <!-- Mechanical Lens Barrel Controller (Detached below Viewfinder) -->
         <div class="lens-barrel-dock lens-barrel-vf" id="camLensBarrel" aria-label="Lens focal, manual focus and aperture rings"></div>
@@ -14859,6 +14928,22 @@
       frameBtn.classList.toggle('active', state.frameType !== 'none');
     }
 
+    const evToggleBtn = document.getElementById('btnVfEvToggle');
+    const evRowEl = document.getElementById('vfEvRow');
+    if (evToggleBtn) {
+      const evNow = Number(state.camExposureEV || 0);
+      evToggleBtn.textContent = `${evNow > 0 ? '+' : ''}${evNow.toFixed(1)} EV`;
+      evToggleBtn.classList.toggle('active', !!(evRowEl?.classList.contains('is-open') || Math.abs(evNow) >= 0.05));
+    }
+    const barrelPillVal = document.getElementById('camBarrelPillVal');
+    if (barrelPillVal) {
+      const apTxt = lens.aperture || `f/${Number((lens.activeF || state.lensAperture || lens.minF || 2.8).toFixed(1))}`;
+      const focTxt = lens.focusLocked ? 'FF' : (lens.focusMode === 'af' ? `AF ${lens.focusDistanceLabel || ''}`.trim() : `MF ${lens.focusDistanceLabel || ''}`.trim());
+      const shInfo = getEffectiveShutterInfo(lens, film);
+      const shTxt = shInfo.isAuto ? `A·${formatShutterSpeedSec(shInfo.effectiveSpeed)}` : formatShutterSpeedSec(shInfo.effectiveSpeed);
+      barrelPillVal.textContent = `${apTxt} · ${focTxt} · ${shTxt}`;
+    }
+
     syncVfZoomModeBtn(body, lens);
 
     const isHalfFrame = body.id === 'half-frame';
@@ -19455,6 +19540,21 @@
     playLensClickSound(false, 'ev');
     syncAllUI();
     renderPreview();
+  });
+  document.getElementById('btnVfEvToggle')?.addEventListener('click', () => {
+    const evRow = document.getElementById('vfEvRow');
+    if (evRow) evRow.classList.toggle('is-open');
+    playLensClickSound(false, 'ev');
+    syncCameraHudUI();
+  });
+  document.getElementById('camBarrelTogglePill')?.addEventListener('click', () => {
+    const pill = document.getElementById('camBarrelTogglePill');
+    const barrel = document.getElementById('camLensBarrel');
+    if (!pill || !barrel) return;
+    const open = barrel.classList.toggle('is-expanded');
+    pill.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    playLensClickSound(false, 'ev');
   });
   document.getElementById('btnVfZoomModeToggle').addEventListener('click', () => {
     const focals = getModeFocals(state.bodyId);
