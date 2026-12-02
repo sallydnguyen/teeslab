@@ -4166,6 +4166,9 @@
       height: 2px;
       background: var(--cyan);
     }
+    .clapper-col-ico {
+      display: none;
+    }
     .clapper-col-head {
       display: flex;
       justify-content: space-between;
@@ -5930,115 +5933,94 @@
       }
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
         order: 0;
-        width: clamp(154px, 18.5vw, 174px);
-        flex: 0 0 clamp(154px, 18.5vw, 174px);
-        height: 100% !important;
+        width: clamp(128px, 15.5vw, 150px);
+        flex: 0 0 clamp(128px, 15.5vw, 150px);
+        margin: 3px 4px calc(3px + env(safe-area-inset-bottom)) 0;
+        height: auto !important;
         max-height: 100% !important;
+        align-self: stretch;
         display: flex !important;
         flex-direction: column;
-        gap: 4px;
-        border-top: none;
-        border-right: none;
-        border-left: 1px solid #2b303c;
-        border-radius: 14px 0 0 14px;
-        padding: 4px 6px calc(5px + env(safe-area-inset-bottom));
+        gap: 5px;
+        border: 1px solid #2b303c;
+        border-radius: 10px;
+        padding: 5px 6px;
+        box-shadow: none;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-topbar {
-        flex-wrap: wrap;
-        gap: 2px 4px;
-        min-height: 0;
+        justify-content: space-between;
+        gap: 4px;
+        min-height: 22px;
       }
-      .app-shell[data-active-tab="camera"].picker-open #clapperSceneLabel {
+      .app-shell[data-active-tab="camera"].picker-open #clapperSceneLabel,
+      .app-shell[data-active-tab="camera"].picker-open .picker-saved-lbl {
         display: none;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-topbar-left {
         gap: 4px;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-topbar .filter-chip {
-        padding: 2px 6px !important;
-        font-size: 9px !important;
+        min-width: 28px;
+        height: 22px;
+        padding: 0 6px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px !important;
+        border-radius: 7px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-box {
+        flex-shrink: 0;
+        border-radius: 9px;
       }
       .app-shell[data-active-tab="camera"].picker-open .clapper-stripes {
         height: 4px;
       }
       .app-shell[data-active-tab="camera"].picker-open .clapper-cols {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       }
       .app-shell[data-active-tab="camera"].picker-open .clapper-col {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-        padding: 3px 6px;
-        border-right: none;
-        border-bottom: 1px solid #222630;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .clapper-col:last-child {
+        justify-content: center;
+        padding: 6px 2px;
+        min-height: 30px;
+        border-right: 1px solid #222630;
         border-bottom: none;
       }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col:last-child {
+        border-right: none;
+      }
       .app-shell[data-active-tab="camera"].picker-open .clapper-col.active::after {
-        top: 0;
+        top: auto;
         bottom: 0;
-        left: 0;
-        right: auto;
-        width: 3px;
-        height: auto;
+        left: 16%;
+        right: 16%;
+        width: auto;
+        height: 2.5px;
+        border-radius: 2px 2px 0 0;
       }
-      .app-shell[data-active-tab="camera"].picker-open .clapper-col-head {
-        margin-bottom: 0;
-        flex-shrink: 0;
-        gap: 4px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .clapper-col-lbl {
-        font-size: 8px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .clapper-col-num {
-        font-size: 7.5px;
-      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-head,
       .app-shell[data-active-tab="camera"].picker-open .clapper-col-val {
-        font-size: 9.5px;
-        text-align: right;
-        flex: 1;
-        min-width: 0;
+        display: none !important;
       }
-      .app-shell[data-active-tab="camera"].picker-open .picker-spec-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 3px;
-        min-height: 0;
-        gap: 1px;
-        font-size: 8px;
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-ico {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        color: #94a3b8;
+        transition: color 0.14s ease, transform 0.14s ease;
       }
-      .app-shell[data-active-tab="camera"].picker-open .picker-spec-note {
-        font-size: 8px;
-        max-width: 100%;
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col.active .clapper-col-ico {
+        color: var(--cyan-bright);
+        transform: scale(1.06);
       }
-      .app-shell[data-active-tab="camera"].picker-open .picker-spec-stat {
-        font-size: 8px;
-        max-width: 100%;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-match-bar {
-        flex-wrap: wrap;
-        gap: 2px 4px;
-        padding: 3px 5px;
-        margin-bottom: 4px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-match-info {
-        flex-wrap: wrap;
-        font-size: 8px;
-        gap: 2px 3px;
-        width: 100%;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-match-lbl {
-        display: none;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-match-link {
-        font-size: 8.5px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-match-apply {
-        font-size: 8px;
-        padding: 1px 6px;
-        margin-left: auto;
+      .app-shell[data-active-tab="camera"].picker-open #pickerSecCamera .picker-spec-bar,
+      .app-shell[data-active-tab="camera"].picker-open #pickerSecLens .picker-spec-bar,
+      .app-shell[data-active-tab="camera"].picker-open #pickerBodyMatchBar {
+        display: none !important;
       }
       .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap {
         flex-wrap: nowrap;
@@ -6054,15 +6036,15 @@
       }
       .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap .filter-chip {
         padding: 2px 6px;
-        font-size: 8.5px;
+        font-size: 8px;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerInlineLensTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack.picker-grid-3 {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 4px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5px !important;
         padding: 2px 1px 4px;
         max-height: none !important;
       }
@@ -6071,63 +6053,52 @@
         overflow-y: visible !important;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile {
-        display: grid;
-        grid-template-columns: 28px minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        display: flex;
         align-items: center;
-        column-gap: 6px;
-        row-gap: 1px;
-        text-align: left;
-        padding: 4px 6px;
-        min-height: 34px;
+        justify-content: center;
+        width: 100% !important;
+        height: 46px;
+        padding: 4px;
+        border-radius: 9px;
+        text-align: center;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile.active {
+        background: rgba(34, 211, 238, 0.14);
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art {
-        grid-column: 1;
-        grid-row: 1 / 3;
-        width: 28px;
-        height: 22px;
-        justify-self: center;
+        width: 100%;
+        height: 34px;
+        margin: 0;
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art svg,
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art img {
-        height: 21px;
-        max-width: 28px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-name {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: start;
-        font-size: 9.5px;
-        padding: 1px 4px;
+        height: 32px;
         max-width: 100%;
+        object-fit: contain;
       }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-name,
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-sub {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: start;
-        font-size: 7.5px;
-        max-width: 100%;
+        display: none !important;
       }
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile {
-        padding-right: 22px;
+        height: 50px;
+        padding: 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-rec-badge {
+        display: none !important;
       }
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-info-btn {
         top: 2px;
         right: 2px;
         left: auto;
-        width: 15px;
-        height: 15px;
-        font-size: 8.5px;
-      }
-      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-rec-badge {
-        top: auto;
-        bottom: 2px;
-        right: 2px;
-        font-size: 5.5px;
-        padding: 0 2px;
+        width: 14px;
+        height: 14px;
+        font-size: 8px;
+        opacity: 0.72;
       }
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-vibe-badge {
         top: 2px;
@@ -6136,8 +6107,8 @@
         padding: 0 2px;
       }
       .app-shell[data-active-tab="camera"].picker-open #pickerInlineLensBox {
-        margin-top: 5px !important;
-        padding-top: 5px !important;
+        margin-top: 6px !important;
+        padding-top: 6px !important;
       }
       .app-shell[data-active-tab="camera"].picker-open #pickerInlineLensTrack.picker-grid-3 {
         max-height: none !important;
@@ -7084,7 +7055,7 @@
       <div class="picker-topbar">
         <div class="picker-topbar-left">
           <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.6px;color:var(--text-secondary);white-space:nowrap;" id="clapperSceneLabel">SCENE 01 · ROLL 01</span>
-          <button class="filter-chip" id="btnTabSaved" type="button" style="padding:2px 8px;font-size:9.5px;">★ Saved</button>
+          <button class="filter-chip" id="btnTabSaved" type="button" style="padding:2px 8px;font-size:9.5px;">★<span class="picker-saved-lbl"> Saved</span></button>
           <button class="filter-chip" id="btnShareCombo" type="button" title="Copy shareable recipe link" style="padding:2px 7px;font-size:9.5px;">🔗</button>
         </div>
         <div class="picker-topbar-right">
@@ -7098,21 +7069,47 @@
       <div class="clapper-box">
         <div class="clapper-stripes"></div>
         <div class="clapper-cols">
-          <button class="clapper-col active" data-picker-tab="camera" type="button">
+          <button class="clapper-col active" data-picker-tab="camera" type="button" aria-label="Body">
+            <span class="clapper-col-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6.5h3.2l1.6-2.5h6.4l1.6 2.5H21a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 21 18H3a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 3 6.5z"/>
+                <circle cx="12" cy="12" r="3.4"/>
+                <circle cx="17.8" cy="9.2" r="0.75" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
             <div class="clapper-col-head">
               <span class="clapper-col-lbl">BODY</span>
               <span class="clapper-col-num" id="pickerBodyCount"><strong>01</strong>/5</span>
             </div>
             <div class="clapper-col-val" id="clapperBodyVal">SLR</div>
           </button>
-          <button class="clapper-col" data-picker-tab="lens" type="button">
+          <button class="clapper-col" data-picker-tab="lens" type="button" aria-label="Lens">
+            <span class="clapper-col-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.5"/>
+                <circle cx="12" cy="12" r="5.2" stroke-opacity="0.85"/>
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M12 6.8l2.6 4.5M16.5 9.4l-2.6 4.5M14.6 16.5H9.4M7.5 14.6l2.6-4.5M9.4 7.5h5.2" stroke-width="1.1" stroke-opacity="0.7"/>
+              </svg>
+            </span>
             <div class="clapper-col-head">
               <span class="clapper-col-lbl">LENS</span>
               <span class="clapper-col-num" id="pickerLensCount"><strong>04</strong>/7</span>
             </div>
             <div class="clapper-col-val" id="clapperLensVal">50mm f/1.2</div>
           </button>
-          <button class="clapper-col film-col" data-picker-tab="film" type="button">
+          <button class="clapper-col film-col" data-picker-tab="film" type="button" aria-label="Film">
+            <span class="clapper-col-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="6" width="9" height="13" rx="1.6"/>
+                <path d="M6.5 6V3.8h4V6"/>
+                <path d="M13 8.5h6.2a1.2 1.2 0 0 1 1.2 1.2v5.6a1.2 1.2 0 0 1-1.2 1.2H13"/>
+                <line x1="15.5" y1="10.5" x2="15.5" y2="10.6" stroke-width="1.9"/>
+                <line x1="18" y1="10.5" x2="18" y2="10.6" stroke-width="1.9"/>
+                <line x1="15.5" y1="14.5" x2="15.5" y2="14.6" stroke-width="1.9"/>
+                <line x1="18" y1="14.5" x2="18" y2="14.6" stroke-width="1.9"/>
+              </svg>
+            </span>
             <div class="clapper-col-head">
               <span class="clapper-col-lbl">FILM</span>
               <span class="clapper-col-num" id="pickerFilmCount"><strong>01</strong>/11</span>
@@ -11947,7 +11944,9 @@
     const savedBtn = document.getElementById('btnTabSaved');
     if (savedBtn) {
       savedBtn.classList.toggle('active', tab === 'saved');
-      savedBtn.textContent = state.recipes.length ? `★ Saved (${state.recipes.length})` : '★ Saved';
+      savedBtn.innerHTML = state.recipes.length
+        ? `★<span class="picker-saved-lbl"> Saved (${state.recipes.length})</span>`
+        : '★<span class="picker-saved-lbl"> Saved</span>';
     }
     const secMap = { camera: 'pickerSecCamera', lens: 'pickerSecLens', film: 'pickerSecFilm', saved: 'pickerSecSaved' };
     Object.entries(secMap).forEach(([k, id]) => {
@@ -15392,7 +15391,7 @@
         ? Math.max(240, shellEl.clientWidth - (parseFloat(shellCS.paddingLeft) || 0) - (parseFloat(shellCS.paddingRight) || 0))
         : (window.innerWidth || bw);
       const steadyMaxW = isMobileLandscape
-        ? Math.min(bw, Math.max(240, shellInnerW - 180 - 174 - 16))
+        ? Math.min(bw, Math.max(240, shellInnerW - 180 - 150 - 14))
         : bw;
       let w = steadyMaxW;
       let photoW = Math.max(80, w - bezelW);
@@ -20570,7 +20569,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261202-1448';
+  const APP_BUILD = '20261202-1505';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
