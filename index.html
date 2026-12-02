@@ -5830,7 +5830,7 @@
           </div>
           <div class="stage-tools-right">
             <button class="stage-tool-pill danger" id="btnLabDeleteRollShot" type="button" title="Delete this photo from Film Roll" aria-label="Delete photo from Film Roll" style="display:none;">🗑 Delete</button>
-            <span class="stage-gear-summary" id="liveGearBadge" title="Tap to open Gear tab">Nikon F2 · 50mm f/3.5 · <strong>Portra 400</strong></span>
+            <span class="stage-gear-summary" id="liveGearBadge" title="Tap to open Gear tab">Classic SLR · 50mm f/1.2 · <strong>Portra 400</strong></span>
           </div>
         </div>
 
@@ -5877,7 +5877,7 @@
             <div class="gear-compact-grid" id="labGearCompactTrio">
               <button class="gear-pill-box" id="labGearBtnBody" data-lab-gear-open="camera" type="button" title="Tap to open Body list · Swipe to cycle">
                 <span class="gear-box-label"><span>BODY</span><span class="gear-box-caret">▾</span></span>
-                <span class="gear-box-val" id="labCardBodyName">Nikon F2</span>
+                <span class="gear-box-val" id="labCardBodyName">Classic SLR</span>
               </button>
               <button class="gear-pill-box" id="labGearBtnLens" data-lab-gear-open="lens" type="button" title="Tap to open Lens list · Swipe to cycle">
                 <span class="gear-box-label"><span>LENS</span><span class="gear-box-caret">▾</span></span>
@@ -6276,8 +6276,8 @@
                   </svg>
                 </div>
                 <div class="vf-pns-bottom-bezel">
-                  <div class="vf-pns-lcd-window" id="vfPnsLcdBar" title="Nikon 35Ti Optical LCD Readout (tap for Illuminator)">
-                    <span class="vf-pns-fmt-marks" id="vfPnsFmtMarks" title="Nikon 35Ti Format: Standard 3:2 / Panorama 13×36 (tap to switch)">
+                  <div class="vf-pns-lcd-window" id="vfPnsLcdBar" title="PnS Optical LCD Readout (tap for Illuminator)">
+                    <span class="vf-pns-fmt-marks" id="vfPnsFmtMarks" title="PnS Format: Standard 3:2 / Panorama 13×36 (tap to switch)">
                       <svg class="vf-pns-fmt-full-svg" id="vfPnsFmtFull" viewBox="0 0 26 20" aria-hidden="true">
                         <path d="M 2 6.5 V 2.5 H 7 M 19 2.5 H 24 V 6.5 M 2 13.5 V 17.5 H 7 M 19 17.5 H 24 V 13.5" fill="none" stroke="rgba(125,211,252,0.88)" stroke-width="1.6" stroke-linecap="square" />
                         <rect x="5" y="4.5" width="16" height="11" rx="1.1" fill="#f9e696" stroke="rgba(125,211,252,0.45)" stroke-width="0.65" />
@@ -6732,10 +6732,10 @@
   const VIEWFINDER_MODES = [
     {
       id: 'slr',
-      name: 'Nikon F2',
+      name: 'Classic SLR',
       formatLabel: '35mm SLR · 3:2',
       aspect: 3 / 2,
-      meta: 'Nikon F2 Photomic (DP-1) pro 35mm SLR · Type A/K split-image + bottom DP-1 match-needle & ADR',
+      meta: 'Classic 35mm SLR · Split-image focusing screen + bottom match-needle exposure meter',
       defaultFocalId: '50mm',
       recLenses: ['50mm', '28-70mm', '85mm'],
       recFilms: ['kodak-portra-400', 'kodak-gold-200', 'kodak-ultramax-400', 'cinestill-800t'],
@@ -6751,10 +6751,10 @@
     },
     {
       id: 'rangefinder',
-      name: 'Leica M6 0.72×',
+      name: 'Rangefinder',
       formatLabel: '35mm Rangefinder',
       aspect: 3 / 2,
-      meta: 'Leica M6 0.72× optical rangefinder · 35mm brightlines, coincident patch & TTL ◄ ● ► meter',
+      meta: '0.72× optical rangefinder · 35mm brightlines, coincident patch & TTL ◄ ● ► meter',
       defaultFocalId: '35mm',
       recLenses: ['35mm'],
       recFilms: ['kodak-portra-400', 'ilford-hp5', 'kodak-gold-200', 'fuji-c200'],
@@ -6770,10 +6770,10 @@
     },
     {
       id: 'pns',
-      name: 'Nikon 35Ti',
+      name: 'PnS',
       formatLabel: '35mm Compact · AF',
       aspect: 3 / 2,
-      meta: 'Nikon 35Ti luxury titanium compact · 35mm f/2.8 Nikkor, illuminated finder & 13×36 Panorama',
+      meta: 'Titanium point-and-shoot compact · 35mm f/2.8 prime, illuminated finder & 13×36 Panorama',
       defaultFocalId: '35mm',
       recLenses: ['35mm'],
       recFilms: ['kodak-gold-200', 'fuji-c200', 'kodak-ultramax-400', 'kodak-portra-400'],
@@ -6789,10 +6789,10 @@
     },
     {
       id: 'hasselblad-500cm',
-      name: 'Hasselblad 500C/M',
+      name: 'Medium 6×6',
       formatLabel: '120 · 6×6 WLF',
       aspect: 1,
-      meta: 'Hasselblad 500C/M mechanical 6×6 (1:1) Waist-Level Finder · Carl Zeiss Planar 80mm f/2.8',
+      meta: 'Mechanical 6×6 (1:1) Waist-Level Finder · 80mm f/2.8 standard lens',
       defaultFocalId: '80mm',
       recLenses: ['80mm', '50mm', '120mm', '150mm'],
       recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'],
@@ -6808,10 +6808,10 @@
     },
     {
       id: 'half-frame',
-      name: 'Olympus Pen FT',
+      name: 'Half-frame',
       formatLabel: '35mm Half · 2-in-1',
       aspect: 3 / 4,
-      meta: 'Olympus Pen FT Half Frame SLR · 2 vertical 3:4 frames paired into 1 horizontal 3:2 shot',
+      meta: 'Half-frame 35mm SLR · 2 vertical 3:4 frames paired into 1 horizontal 3:2 shot',
       defaultFocalId: '38mm',
       recLenses: ['38mm'],
       recFilms: ['kodak-gold-200', 'kodak-ultramax-400', 'fuji-c200', 'ilford-hp5'],
@@ -6827,10 +6827,10 @@
     },
     {
       id: 'instax',
-      name: 'Fujifilm Instax',
+      name: 'Instant',
       formatLabel: 'Instant · Mini / Sq / Wide',
       aspect: 3 / 4,
-      meta: 'Fujifilm Instax instant camera · Fixed 60mm lens with Mini (3:4), Square (1:1) & Wide (8:5) instant film formats',
+      meta: 'Instant print camera · Fixed 60mm lens with Mini (3:4), Square (1:1) & Wide (8:5) instant film formats',
       defaultFocalId: '60mm',
       recLenses: ['60mm'],
       recFilms: ['fuji-instax-mini', 'fuji-instax-square', 'fuji-instax-wide', 'fuji-instax-mono'],
@@ -6869,25 +6869,25 @@
       { id: '85mm', mm: 85, minF: 1.8, maxF: 16, focusProfile: 'portrait', focalTag: '85mm', aperture: 'f/1.8', label: '85mm f/1.8', short: '85mm', recScene: 'portrait', recScenes: ['portrait', 'night'], recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-portra-800'], tileSub: 'Portrait · Min 0.85m', meta: '85mm f/1.8 (f/1.8–f/16, min focus 0.85m, 9-blade) · Portrait prime with smooth creamy bokeh & classic skin rendering', cropZoom: 2.55, barrelDistort: 0, apertureEV: 0.18, dofStrength: 0.96, dofRadius: 0.28, shakeSens: 0, skinFlatter: 0.14, coatingWarmth: 2, coatingTint: 0, bloomBase: 25, vignetteBase: 20, chromaticAb: 0.16, edgeSoft: 0.016, bokehCatScale: 0.45 }
     ],
     rangefinder: [
-      { id: '35mm', mm: 35, minF: 2.0, maxF: 16, defaultAperture: 4.0, focusProfile: 'rf35', focalTag: '35mm', aperture: 'f/2', label: '35mm f/2', short: '35mm', recScene: 'everyday', recFilms: ['kodak-portra-400', 'kodak-gold-200', 'fuji-c200', 'ilford-hp5'], tileSub: 'Everyday · 0.72× RF Prime', meta: '35mm f/2 · Compact M-mount wide-standard prime, crisp micro-contrast & 0.72× brightlines', cropZoom: 1.28, brightlinePct: 78, barrelDistort: 0.002, apertureEV: 0.14, dofStrength: 0.72, dofRadius: 0.38, shakeSens: 0, skinFlatter: 0.04, coatingWarmth: 0, coatingTint: 0, bloomBase: 14, vignetteBase: 16, chromaticAb: 0.11, edgeSoft: 0.011 }
+      { id: '35mm', mm: 35, minF: 2.0, maxF: 16, defaultAperture: 4.0, focusProfile: 'rf35', focalTag: '35mm', aperture: 'f/2', label: '35mm f/2', short: '35mm', recScene: 'everyday', recFilms: ['kodak-portra-400', 'kodak-gold-200', 'fuji-c200', 'ilford-hp5'], tileSub: 'Everyday · 0.72× RF Prime', meta: '35mm f/2 · Compact rangefinder wide-standard prime, crisp micro-contrast & 0.72× brightlines', cropZoom: 1.28, brightlinePct: 78, barrelDistort: 0.002, apertureEV: 0.14, dofStrength: 0.72, dofRadius: 0.38, shakeSens: 0, skinFlatter: 0.04, coatingWarmth: 0, coatingTint: 0, bloomBase: 14, vignetteBase: 16, chromaticAb: 0.11, edgeSoft: 0.011 }
     ],
     pns: [
-      { id: '35mm', mm: 35, minF: 2.8, maxF: 22, focusProfile: 'pns', focalTag: '35mm', aperture: 'f/2.8', label: '35mm f/2.8', short: '35mm', recScene: 'everyday', recFilms: ['kodak-gold-200', 'fuji-c200', 'kodak-ultramax-400', 'kodak-portra-400'], tileSub: 'Everyday · Sharp prime', meta: '35mm f/2.8 Nikkor (6 elements in 4 groups) · Razor sharpness, parallax-compensated finder & 13×36 Panorama', cropZoom: 1.24, barrelDistort: 0.004, apertureEV: 0, dofStrength: 0.52, dofRadius: 0.46, shakeSens: 0, skinFlatter: 0.02, coatingWarmth: 1, coatingTint: 0, bloomBase: 15, vignetteBase: 14, chromaticAb: 0.14, edgeSoft: 0.013 }
+      { id: '35mm', mm: 35, minF: 2.8, maxF: 22, focusProfile: 'pns', focalTag: '35mm', aperture: 'f/2.8', label: '35mm f/2.8', short: '35mm', recScene: 'everyday', recFilms: ['kodak-gold-200', 'fuji-c200', 'kodak-ultramax-400', 'kodak-portra-400'], tileSub: 'Everyday · Sharp prime', meta: '35mm f/2.8 prime (6 elements in 4 groups) · Razor sharpness, parallax-compensated finder & 13×36 Panorama', cropZoom: 1.24, barrelDistort: 0.004, apertureEV: 0, dofStrength: 0.52, dofRadius: 0.46, shakeSens: 0, skinFlatter: 0.02, coatingWarmth: 1, coatingTint: 0, bloomBase: 15, vignetteBase: 14, chromaticAb: 0.14, edgeSoft: 0.013 }
     ],
     disposable: [
       { id: '32mm', mm: 32, minF: 10, maxF: 10, isFixedAperture: true, focusProfile: 'fixed', focalTag: '32mm', aperture: 'f/10', label: '32mm f/10', short: '32mm', recScene: 'everyday', recFilms: ['kodak-ultramax-400', 'kodak-gold-200', 'fuji-c200'], tileSub: 'Fixed · Daylight/Flash', meta: 'Fixed 32mm plastic lens · Deep focus with toggleable direct flash', cropZoom: 1.12, barrelDistort: 0.018, apertureEV: -0.10, dofStrength: 0, dofRadius: 1.0, shakeSens: 0, skinFlatter: 0, coatingWarmth: -2, coatingTint: -4, bloomBase: 28, vignetteBase: 26, chromaticAb: 0.55, edgeSoft: 0.06 }
     ],
     'hasselblad-500cm': [
-      { id: '50mm', mm: 50, minF: 4.0, maxF: 22, focusProfile: 'standard', isFormatLens: true, focalTag: '50mm', aperture: 'f/4', label: '50mm f/4', short: '50mm', recScene: 'landscape', recScenes: ['landscape', 'everyday'], recFilms: ['kodak-ektar-100', 'kodak-ektachrome-e100', 'kodak-gold-200', 'ilford-delta-100'], tileSub: 'Distagon · ~28mm eq · Landscape', meta: 'Carl Zeiss Distagon 50mm f/4 (~28mm eq) · Wide-angle 6×6 for landscape, architecture & travel (min 0.50m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.05, barrelDistort: 0.004, apertureEV: 0.02, dofStrength: 0.62, dofRadius: 0.44, shakeSens: 0.03, skinFlatter: 0.03, coatingWarmth: 0.5, coatingTint: 0, bloomBase: 14, vignetteBase: 17, chromaticAb: 0.09, edgeSoft: 0.010 },
-      { id: '80mm', mm: 80, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '80mm', aperture: 'f/2.8', label: '80mm f/2.8', short: '80mm', recScene: 'everyday', recScenes: ['everyday', 'portrait'], recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'], tileSub: 'Planar · ~45mm eq · Standard', meta: 'Carl Zeiss Planar 80mm f/2.8 (~45mm eq) · Iconic default 6×6 standard for everyday & half-body portraits (min 0.90m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.45, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.86, dofRadius: 0.34, shakeSens: 0.05, skinFlatter: 0.12, coatingWarmth: 1, coatingTint: 0, bloomBase: 18, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.010 },
-      { id: '120mm', mm: 120, minF: 4.0, maxF: 32, focusProfile: 'medium-format', isFormatLens: true, focalTag: '120mm', aperture: 'f/4', label: '120mm f/4', short: '120mm', recScene: 'portrait', recScenes: ['portrait', 'everyday'], recFilms: ['kodak-portra-160', 'kodak-portra-400', 'fuji-provia-100f', 'ilford-delta-100'], tileSub: 'Makro-Planar · ~66mm eq · Macro', meta: 'Carl Zeiss Makro-Planar 120mm f/4 (~66mm eq) · Razor-sharp close-up macro & studio portrait lens (min 0.80m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.85, barrelDistort: 0, apertureEV: 0.04, dofStrength: 0.92, dofRadius: 0.28, shakeSens: 0.06, skinFlatter: 0.10, coatingWarmth: 0.5, coatingTint: 0, bloomBase: 15, vignetteBase: 14, chromaticAb: 0.06, edgeSoft: 0.008 },
-      { id: '150mm', mm: 150, minF: 4.0, maxF: 32, focusProfile: 'tele', isFormatLens: true, focalTag: '150mm', aperture: 'f/4', label: '150mm f/4', short: '150mm', recScene: 'portrait', recScenes: ['portrait'], recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-portra-800', 'ilford-hp5'], tileSub: 'Sonnar · ~82mm eq · Portrait', meta: 'Carl Zeiss Sonnar 150mm f/4 (~82mm eq) · Classic 6×6 portrait telephoto with creamy background separation (min 1.40m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 2.25, barrelDistort: 0, apertureEV: 0.04, dofStrength: 0.97, dofRadius: 0.25, shakeSens: 0.08, skinFlatter: 0.16, coatingWarmth: 1.5, coatingTint: 0, bloomBase: 20, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.010 }
+      { id: '50mm', mm: 50, minF: 4.0, maxF: 22, focusProfile: 'standard', isFormatLens: true, focalTag: '50mm', aperture: 'f/4', label: '50mm f/4', short: '50mm', recScene: 'landscape', recScenes: ['landscape', 'everyday'], recFilms: ['kodak-ektar-100', 'kodak-ektachrome-e100', 'kodak-gold-200', 'ilford-delta-100'], tileSub: 'Wide · ~28mm eq · Landscape', meta: '50mm f/4 (~28mm eq) · Wide-angle 6×6 for landscape, architecture & travel (min 0.50m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.05, barrelDistort: 0.004, apertureEV: 0.02, dofStrength: 0.62, dofRadius: 0.44, shakeSens: 0.03, skinFlatter: 0.03, coatingWarmth: 0.5, coatingTint: 0, bloomBase: 14, vignetteBase: 17, chromaticAb: 0.09, edgeSoft: 0.010 },
+      { id: '80mm', mm: 80, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '80mm', aperture: 'f/2.8', label: '80mm f/2.8', short: '80mm', recScene: 'everyday', recScenes: ['everyday', 'portrait'], recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'], tileSub: 'Standard · ~45mm eq', meta: '80mm f/2.8 (~45mm eq) · Classic 6×6 standard for everyday & half-body portraits (min 0.90m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.45, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.86, dofRadius: 0.34, shakeSens: 0.05, skinFlatter: 0.12, coatingWarmth: 1, coatingTint: 0, bloomBase: 18, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.010 },
+      { id: '120mm', mm: 120, minF: 4.0, maxF: 32, focusProfile: 'medium-format', isFormatLens: true, focalTag: '120mm', aperture: 'f/4', label: '120mm f/4', short: '120mm', recScene: 'portrait', recScenes: ['portrait', 'everyday'], recFilms: ['kodak-portra-160', 'kodak-portra-400', 'fuji-provia-100f', 'ilford-delta-100'], tileSub: 'Macro · ~66mm eq', meta: '120mm f/4 (~66mm eq) · Razor-sharp close-up macro & studio portrait lens (min 0.80m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.85, barrelDistort: 0, apertureEV: 0.04, dofStrength: 0.92, dofRadius: 0.28, shakeSens: 0.06, skinFlatter: 0.10, coatingWarmth: 0.5, coatingTint: 0, bloomBase: 15, vignetteBase: 14, chromaticAb: 0.06, edgeSoft: 0.008 },
+      { id: '150mm', mm: 150, minF: 4.0, maxF: 32, focusProfile: 'tele', isFormatLens: true, focalTag: '150mm', aperture: 'f/4', label: '150mm f/4', short: '150mm', recScene: 'portrait', recScenes: ['portrait'], recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-portra-800', 'ilford-hp5'], tileSub: 'Tele · ~82mm eq · Portrait', meta: '150mm f/4 (~82mm eq) · Classic 6×6 portrait telephoto with creamy background separation (min 1.40m)', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 2.25, barrelDistort: 0, apertureEV: 0.04, dofStrength: 0.97, dofRadius: 0.25, shakeSens: 0.08, skinFlatter: 0.16, coatingWarmth: 1.5, coatingTint: 0, bloomBase: 20, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.010 }
     ],
     'half-frame': [
       { id: '38mm', mm: 38, minF: 1.8, maxF: 16, focusProfile: 'standard', focalTag: '38mm', aperture: 'f/1.8', label: '38mm f/1.8', short: '38mm', recScene: 'everyday', recFilms: ['kodak-gold-200', 'kodak-ultramax-400', 'fuji-c200', 'ilford-hp5'], tileSub: 'Everyday · Must-have', meta: '38mm f/1.8 (~55mm eq) · Essential everyday standard prime', cropZoom: 1.38, barrelDistort: 0, apertureEV: 0.14, dofStrength: 0.70, dofRadius: 0.40, shakeSens: 0, skinFlatter: 0.05, coatingWarmth: 1, coatingTint: 0, bloomBase: 22, vignetteBase: 20, chromaticAb: 0.22, edgeSoft: 0.020 }
     ],
     instax: [
-      { id: '60mm', mm: 60, minF: 12.7, maxF: 12.7, isFixedAperture: true, focusProfile: 'pns', focalTag: '60mm', aperture: 'f/12.7', label: '60mm f/12.7', short: '60mm', recScene: 'everyday', recFilms: ['fuji-instax-mini', 'fuji-instax-square', 'fuji-instax-wide', 'fuji-instax-mono'], tileSub: 'Fixed · Instant Print', meta: 'Fujinon 60mm f/12.7 fixed instant lens · Automatic exposure & built-in flash', cropZoom: 1.18, barrelDistort: 0.008, apertureEV: 0, dofStrength: 0.22, dofRadius: 0.74, shakeSens: 0, skinFlatter: 0.08, coatingWarmth: 0, coatingTint: 1, bloomBase: 26, vignetteBase: 20, chromaticAb: 0.14, edgeSoft: 0.024, softFocus: 0.10 }
+      { id: '60mm', mm: 60, minF: 12.7, maxF: 12.7, isFixedAperture: true, focusProfile: 'pns', focalTag: '60mm', aperture: 'f/12.7', label: '60mm f/12.7', short: '60mm', recScene: 'everyday', recFilms: ['fuji-instax-mini', 'fuji-instax-square', 'fuji-instax-wide', 'fuji-instax-mono'], tileSub: 'Fixed · Instant Print', meta: '60mm f/12.7 fixed instant lens · Automatic exposure & built-in flash', cropZoom: 1.18, barrelDistort: 0.008, apertureEV: 0, dofStrength: 0.22, dofRadius: 0.74, shakeSens: 0, skinFlatter: 0.08, coatingWarmth: 0, coatingTint: 1, bloomBase: 26, vignetteBase: 20, chromaticAb: 0.14, edgeSoft: 0.024, softFocus: 0.10 }
     ]
   };
 
@@ -7065,7 +7065,7 @@
       scenes: ['night', 'everyday', 'portrait'],
       tip: 'Motion picture 200T tungsten stock (5213) — subtle jade-cyan shadow cast, fine grain & classic Hong Kong indie cinema feel.',
       vibeLabel: 'HK Wong Kar-wai Emerald',
-      vibeGear: 'Leica M6 · 35mm f/1.4',
+      vibeGear: 'Rangefinder · 35mm f/1.4',
       vibeNote: 'Ánh đèn huỳnh quang xanh ngọc hành lang cũ, quán ăn đêm & ánh sáng cửa sổ mưa.'
     },
     'kodak-vision3-250d': {
@@ -7087,7 +7087,7 @@
       scenes: ['portrait', 'everyday'],
       tip: 'Airy pastel teal for overcast portraits, weddings & minimal cafes.',
       vibeLabel: 'JP Pastel Airy',
-      vibeGear: 'Olympus OM-1 · 50mm f/1.4',
+      vibeGear: 'Classic SLR · 50mm f/1.4',
       vibeNote: 'Bầu trời râm mát, hoa anh đào & chân dung thanh thoát dịu mắt (nên chụp dư nhẹ +1 EV).'
     },
     'fuji-superia-premium-400': {
@@ -7101,21 +7101,21 @@
       scenes: ['everyday', 'landscape'],
       tip: 'Japan domestic業務用100 daylight roll with cool cyan-green cast, crisp shadows & classic film punch.',
       vibeLabel: 'JP Domestic Gyomu 100',
-      vibeGear: 'Nikon 35Ti · 35mm f/2.8',
+      vibeGear: 'PnS · 35mm f/2.8',
       vibeNote: 'Phố nhỏ ban trưa nắng, bảng hiệu & nhà ga vắng mang màu lục lam hoài cổ của Nhật.'
     },
     'fuji-venus-800': {
       scenes: ['night', 'everyday', 'portrait'],
       tip: 'Cult Japan-exclusive ISO 800 emulsion with 4th color layer, lively magenta dusk warmth & vibrant Japanese greens.',
       vibeLabel: 'JP Festival Dusk',
-      vibeGear: 'Nikon FM2 · 50mm f/1.4',
+      vibeGear: 'Classic SLR · 50mm f/1.4',
       vibeNote: 'Lễ hội tối, đèn lồng phố ăn uống & ánh sáng hoàng hôn rực rỡ không cần flash.'
     },
     'fuji-natura-1600': {
       scenes: ['night', 'portrait', 'everyday'],
       tip: 'Legendary discontinued Japanese ISO 1600 low-light stock — creamy pastel shadows, delicate skin tones & natural ambient grain.',
       vibeLabel: 'JP Ambient Low-Light',
-      vibeGear: 'Nikon 35Ti · 35mm f/2.8 (hoặc 50mm f/1.2)',
+      vibeGear: 'PnS · 35mm f/2.8 (hoặc 50mm f/1.2)',
       vibeNote: 'Ánh sáng trong nhà, tàu điện đêm & phố mờ không flash với sắc pastel dịu đặc trưng Nhật.'
     },
     'kodak-portra-800': {
@@ -7148,28 +7148,28 @@
       scenes: ['landscape', 'portrait', 'everyday'],
       tip: 'Daylight ISO 50 cinema emulsion (Vision3 50D, remjet removed) with microscopic grain, golden sunlight & subtle red halation.',
       vibeLabel: 'HK Sunlit Cinema',
-      vibeGear: 'Leica M6 · 50mm f/2',
+      vibeGear: 'Rangefinder · 50mm f/2',
       vibeNote: 'Nắng vàng gắt chiếu qua tòa nhà cao tầng, phản chiếu kính xe & biển hiệu sắc nét.'
     },
     'cinestill-800t': {
       scenes: ['night', 'everyday'],
       tip: '⭐ Đỉnh cao chụp đêm đặc trưng nhất: cân bằng đèn Tungsten (tông xanh lạnh), tạo quầng sáng đỏ (halation) quanh đèn neon & đèn đường.',
       vibeLabel: 'HK Neon Night',
-      vibeGear: 'Leica M6 · 35mm f/1.4',
+      vibeGear: 'Rangefinder · 35mm f/1.4',
       vibeNote: 'Biển hiệu neon xanh-đỏ Vượng Giác, xe tram đêm & quầng halation kiểu Vương Gia Vệ.'
     },
     'kodak-vision3-500t': {
       scenes: ['night', 'everyday'],
       tip: 'Motion picture 500T tungsten stock (5219) with remjet — wide dynamic range, cool night tones & clean highlights without heavy halation.',
       vibeLabel: 'HK Cinema Tungsten',
-      vibeGear: 'Nikon FM2 · 50mm f/1.4',
+      vibeGear: 'Classic SLR · 50mm f/1.4',
       vibeNote: 'Hành lang chung cư cũ ánh đèn huỳnh quang & phố đêm giữ highlight sạch.'
     },
     'lomo-800': {
       scenes: ['night', 'everyday'],
       tip: 'Warm saturated low-light color with bold grain — fun for night cafes & street.',
       vibeLabel: 'HK Amber Street',
-      vibeGear: 'Nikon 35Ti · 35mm f/2.8',
+      vibeGear: 'PnS · 35mm f/2.8',
       vibeNote: 'Taxi đỏ, ánh đèn đường natri vàng cam & nhịp phố đêm rực màu phóng khoáng.'
     },
     'ilford-hp5': {
@@ -7188,7 +7188,7 @@
       scenes: ['everyday', 'landscape'],
       tip: 'Tông mát, ngả xanh lá nhẹ đặc trưng của Fuji, da sáng — đời thường, du lịch & cây cối trong ánh sáng dịu.',
       vibeLabel: 'JP Everyday Green',
-      vibeGear: 'Nikon 35Ti · 35mm f/2.8',
+      vibeGear: 'PnS · 35mm f/2.8',
       vibeNote: 'Ga tàu ngoại ô, hàng cây xanh mướt & nắng nhẹ thanh lịch chuẩn vibe phim Nhật.'
     },
     'cinestill-400d': {
@@ -7278,14 +7278,14 @@
       scenes: ['everyday', 'landscape', 'portrait'],
       tip: 'Film Cine Kodak Vision3 50D (5203) có lớp than remjet — hạt siêu mịn, dải sáng rộng (kéo ISO thấp màu ấm hơn, đẩy cao màu lạnh hơn).',
       vibeLabel: 'HK Golden Cinema',
-      vibeGear: 'Leica M6 · 35mm f/2',
+      vibeGear: 'Rangefinder · 35mm f/2',
       vibeNote: 'Nắng trưa rực rỡ, dải highlight điện ảnh mượt & độ chi tiết cực cao.'
     },
     'fuji-cine-200': {
       scenes: ['everyday', 'portrait'],
       tip: 'Film Cine Fujifilm chiết từ bánh lớn (ISO 200) — ngược với Kodak: chụp ISO cao ảnh lạnh xanh hơn, hạ ISO ảnh ấm dịu lên.',
       vibeLabel: 'JP Spooled Cine',
-      vibeGear: 'Nikon FM2 · 50mm f/1.4',
+      vibeGear: 'Classic SLR · 50mm f/1.4',
       vibeNote: 'Bóng đổ xanh ngọc kiểu Nhật, chuyển màu điện ảnh mịn & tiết kiệm chi phí cuộn.'
     },
     'fuji-instax-mini': {
@@ -10302,7 +10302,7 @@
 
   function renderBodyArt(id, alt) {
     if (id === 'instax') {
-      return `<svg viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="${escapeHtml(alt || 'Fujifilm Instax')}">
+      return `<svg viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="${escapeHtml(alt || 'Instant Cam')}">
         <rect x="7" y="6" width="46" height="32" rx="7" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.3"/>
         <rect x="11" y="9" width="11" height="5" rx="1.5" fill="#1f2937"/>
         <circle cx="45" cy="11.5" r="2.2" fill="#0f172a" stroke="#64748b" stroke-width="0.9"/>
@@ -13008,7 +13008,7 @@
     if (forceVal === null) state.pnsPanorama = !state.pnsPanorama;
     else state.pnsPanorama = !!forceVal;
     playShutterDialClickSound('click');
-    showToast(state.pnsPanorama ? '📐 Nikon 35Ti Panorama 13×36mm' : '📷 Nikon 35Ti Standard 24×36mm');
+    showToast(state.pnsPanorama ? '📐 PnS Panorama 13×36mm' : '📷 PnS Standard 24×36mm');
     syncAllUI();
     scheduleCameraSettingsApply();
     scheduleSaveLocalAppState();
@@ -13021,7 +13021,7 @@
     else state.pnsIlluminator = !!forceVal;
     if (state.pnsIlluminator) {
       playLensClickSound(true, 'light');
-      showToast('💡 Nikon 35Ti Viewfinder Illuminator ON');
+      showToast('💡 PnS Viewfinder Illuminator ON');
       window.clearTimeout(pnsIllumTimer);
       pnsIllumTimer = window.setTimeout(() => {
         if (state.pnsIlluminator) {
@@ -13195,7 +13195,7 @@
     container.dataset.barrelInit = '1';
     container.innerHTML = `
       <div class="pns-mode-row" style="display:none;">
-        <span class="lens-ring-tag pns-mode-tag" title="Nikon 35Ti Mode Dial (P / A / T)">MODE</span>
+        <span class="lens-ring-tag pns-mode-tag" title="PnS Mode Dial (P / A / T)">MODE</span>
         <div class="pns-mode-controls">
           <div class="pns-mode-pills">
             <button type="button" class="pns-mode-btn" data-pns-mode="P" title="Program AE (turn DIAL for Flexible Program P*)">P</button>
@@ -13203,8 +13203,8 @@
             <button type="button" class="pns-mode-btn" data-pns-mode="T" title="Time Exposure (tap shutter to OPEN &amp; CLOSE up to 10m)">T</button>
           </div>
           <button type="button" class="pns-half-btn" title="Half-press AF/AE lock">½ AE/AF</button>
-          <button type="button" class="pns-pano-btn" id="btnPnsPano" title="Nikon 35Ti Panorama switch (13×36mm mechanical crop)">PANO</button>
-          <button type="button" class="pns-illum-btn" id="btnPnsIllum" title="Nikon 35Ti Illuminator (Amber Night Backlight)">💡 LIGHT</button>
+          <button type="button" class="pns-pano-btn" id="btnPnsPano" title="PnS Panorama switch (13×36mm mechanical crop)">PANO</button>
+          <button type="button" class="pns-illum-btn" id="btnPnsIllum" title="PnS Illuminator (Amber Night Backlight)">💡 LIGHT</button>
         </div>
         <span class="lens-ring-val pns-mode-val">P · f/2.8</span>
       </div>
