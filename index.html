@@ -3240,10 +3240,22 @@
       height: 26px;
     }
     .lens-barrel-picker .lens-barrel-ring {
-      height: 32px;
+      height: 30px;
     }
     .lens-barrel-picker .lens-barrel-ring[data-ring="focal"] {
-      height: 28px;
+      height: 26px;
+    }
+    .lens-barrel-picker:has(.lens-barrel-ring[data-ring="focal"]:not([style*="none"])) .lens-barrel-ring {
+      height: 25px;
+    }
+    .lens-barrel-picker:has(.lens-barrel-ring[data-ring="focal"]:not([style*="none"])) .lens-barrel-ring[data-ring="focal"] {
+      height: 23px;
+    }
+    .lens-barrel-vf:has(.lens-barrel-ring[data-ring="focal"]:not([style*="none"])) .lens-barrel-ring {
+      height: 26px;
+    }
+    .lens-barrel-vf:has(.lens-barrel-ring[data-ring="focal"]:not([style*="none"])) .lens-barrel-ring[data-ring="focal"] {
+      height: 23px;
     }
     @media (max-height: 760px) {
       .lens-barrel-vf:has(.lens-barrel-ring[data-ring="focal"]:not([style*="none"])) .lens-barrel-ring { height: 25px; }
@@ -14937,11 +14949,12 @@
     }
     const barrelPillVal = document.getElementById('camBarrelPillVal');
     if (barrelPillVal) {
+      const zoomTxt = lens.isZoom ? `${Math.round(state.zoomFocalMm || lens.mm || 35)}mm · ` : '';
       const apTxt = lens.aperture || `f/${Number((lens.activeF || state.lensAperture || lens.minF || 2.8).toFixed(1))}`;
       const focTxt = lens.focusLocked ? 'FF' : (lens.focusMode === 'af' ? `AF ${lens.focusDistanceLabel || ''}`.trim() : `MF ${lens.focusDistanceLabel || ''}`.trim());
       const shInfo = getEffectiveShutterInfo(lens, film);
       const shTxt = shInfo.isAuto ? `A·${formatShutterSpeedSec(shInfo.effectiveSpeed)}` : formatShutterSpeedSec(shInfo.effectiveSpeed);
-      barrelPillVal.textContent = `${apTxt} · ${focTxt} · ${shTxt}`;
+      barrelPillVal.textContent = `${zoomTxt}${apTxt} · ${focTxt} · ${shTxt}`;
     }
 
     syncVfZoomModeBtn(body, lens);
