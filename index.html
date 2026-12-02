@@ -6563,6 +6563,7 @@
           <button class="filter-chip" data-fbrand="everyday" type="button">Everyday</button>
           <button class="filter-chip" data-fbrand="landscape" type="button">Landscape</button>
           <button class="filter-chip" data-fbrand="night" type="button">Night</button>
+          <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (5)</button>
           <button class="filter-chip" data-fbrand="hk" id="btnFilmHkFilter" type="button">HK (8)</button>
           <button class="filter-chip" data-fbrand="jp" id="btnFilmJpFilter" type="button">JP (8)</button>
         </div>
@@ -7184,7 +7185,9 @@
     }
     const base = (filterKey === 'hk' || filterKey === 'jp')
       ? FILM_STOCKS.filter(f => f.vibe === filterKey)
-      : FILM_STOCKS.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey));
+      : (filterKey === 'bw'
+        ? FILM_STOCKS.filter(f => !!f.isBW)
+        : FILM_STOCKS.filter(f => (FILM_GUIDE_META[f.id]?.scenes || []).includes(filterKey)));
     return base.slice().sort((a, b) => {
       const aPop = POPULAR_BEST_FILM_SET.has(a.id) ? 0 : 1;
       const bPop = POPULAR_BEST_FILM_SET.has(b.id) ? 0 : 1;
@@ -11067,18 +11070,21 @@
     });
 
     // 3. Film Stocks Track (all rolls filtered by Vibe, scene, or ★ Best match)
-    const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
+    const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
     const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
     document.getElementById('pickerFilmCount').innerHTML = `<strong>${String(filmIdx).padStart(2, '0')}</strong>/${filteredFilms.length}`;
 
+    const bwCount = FILM_STOCKS.filter(f => !!f.isBW).length;
     const hkCount = FILM_STOCKS.filter(f => f.vibe === 'hk').length;
     const jpCount = FILM_STOCKS.filter(f => f.vibe === 'jp').length;
     const allChip = document.getElementById('btnFilmAllFilter');
     if (allChip) allChip.textContent = `All (${FILM_STOCKS.length})`;
     const recentChip = document.getElementById('btnFilmRecentFilter');
     if (recentChip) recentChip.textContent = `Recent (${filteredFilms.length && state.filmBrandFilter === 'recent' ? filteredFilms.length : 5})`;
+    const bwChip = document.getElementById('btnFilmBwFilter');
+    if (bwChip) bwChip.textContent = `B&W (${bwCount})`;
     const hkChip = document.getElementById('btnFilmHkFilter');
     if (hkChip) hkChip.textContent = `HK (${hkCount})`;
     const jpChip = document.getElementById('btnFilmJpFilter');
@@ -11347,7 +11353,7 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'recent', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
+      const validFilmFilters = new Set(['all', 'recent', 'bw', 'hk', 'jp', 'portrait', 'everyday', 'landscape', 'night']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = getFilmsByFilter(state.filmBrandFilter);
       const filmIdx = Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1;
@@ -11355,6 +11361,7 @@
       const rKey = `film|${body.id}|${lens.id}|${state.filmBrandFilter}${recentSig}`;
       if (dd.dataset.renderKey !== rKey) {
         dd.dataset.renderKey = rKey;
+        const bwCount = FILM_STOCKS.filter(f => !!f.isBW).length;
         const hkCount = FILM_STOCKS.filter(f => f.vibe === 'hk').length;
         const jpCount = FILM_STOCKS.filter(f => f.vibe === 'jp').length;
         dd.innerHTML = `
@@ -11369,6 +11376,7 @@
             <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday</button>
             <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape</button>
             <button class="filter-chip" data-lab-fbrand="night" type="button">Night</button>
+            <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
             <button class="filter-chip" data-lab-fbrand="hk" type="button">HK (${hkCount})</button>
             <button class="filter-chip" data-lab-fbrand="jp" type="button">JP (${jpCount})</button>
           </div>
