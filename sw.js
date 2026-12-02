@@ -1,6 +1,6 @@
-const CACHE_NAME = 'tees-lab-shell-v244';
+const CACHE_NAME = 'tees-lab-shell-v245';
 const CORE_FILES = [
-  './', './index.html', './pro.html', './about.html', './vietqr.html', './manifest.json', './logo.jpg', './version.json',
+  './', './index.html', './teelabfilm.html', './about.html', './vietqr.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
   './assets/fonts/Caveat-TeeLab.woff2'
 ];
