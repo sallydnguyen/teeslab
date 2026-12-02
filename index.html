@@ -1742,7 +1742,7 @@
     }
     .cam-wind-lever.needs-wind svg,
     .cam-wind-lever.needs-rewind svg {
-      animation: windLeverPulse 1.15s ease-in-out infinite;
+      animation: windLeverPulse 1.15s ease-in-out 3;
     }
     .cam-wind-lever.needs-wind .wind-StatusDot {
       fill: #fbbf24;
@@ -15424,7 +15424,7 @@
       if (hasLiveVideo) {
         const isCapturing = !!document.getElementById('btnShutter')?.disabled;
         const slowThrottle = !!(appShellEl?.classList.contains('picker-open') || state.camNeedsRewind);
-        const interval = isCapturing ? 200 : (slowThrottle ? 240 : (gpuReady ? 105 : 220));
+        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? 105 : 220));
         const elapsed = ts - last;
         const token = (state.camLoopToken = (state.camLoopToken || 0) + 1);
         window.clearTimeout(state.camLoopTimer);
@@ -15442,12 +15442,12 @@
           state.camLoopTimer = 0;
           if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
           state.camAnimId = requestAnimationFrame(loop);
-        }, slowThrottle ? 230 : (gpuReady ? 95 : 205));
+        }, slowThrottle ? 620 : (gpuReady ? 95 : 205));
         if (isCapturing || (!gpuReady && cameraJobInFlight)) return;
       }
 
       const { phone, body, lens, film } = getSelectedGear();
-      if (hasLiveVideo && (ts - lastLiveMeterTs) >= 550) {
+      if (hasLiveVideo && !state.camAELocked && (ts - lastLiveMeterTs) >= 950) {
         lastLiveMeterTs = ts;
         try {
           if (!liveLumCanvas) {
@@ -15645,7 +15645,7 @@
         pauseCameraWhenHidden();
         showToast('🔋 Camera paused (idle) — tap to resume');
       }
-    }, 22000);
+    }, 15000);
   }
   document.addEventListener('pointerdown', e => {
     if (document.getElementById('view-camera')?.classList.contains('active') && !isCameraObscuredByOverlay()) {
