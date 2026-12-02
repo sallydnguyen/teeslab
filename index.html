@@ -14554,9 +14554,9 @@
     const land = isCameraViewportLandscape();
     return {
       facingMode: state.camFacing,
-      width: { ideal: land ? (hiRes ? 3840 : 960) : (hiRes ? 2160 : 720) },
-      height: { ideal: land ? (hiRes ? 2160 : 720) : (hiRes ? 3840 : 960) },
-      frameRate: { ideal: 24, max: 30 }
+      width: { ideal: land ? (hiRes ? 3840 : 640) : (hiRes ? 2160 : 480) },
+      height: { ideal: land ? (hiRes ? 2160 : 480) : (hiRes ? 3840 : 640) },
+      frameRate: { ideal: hiRes ? 24 : 30, max: 30 }
     };
   }
 
@@ -15407,17 +15407,42 @@
   }
 
   function startCameraLoop() {
-    if (state.camAnimId) return;
+    if (state.camAnimId || state.camVfcId) return;
     const viewCamEl = document.getElementById('view-camera');
     const appShellEl = document.querySelector('.app-shell');
     let cpuTmp = null, cpuCtx = null;
     let vfCtx = null;
     let liveLumCanvas = null, liveLumCtx = null, lastLiveMeterTs = 0, lastMeterSyncLum = -1;
+    let prevLumGrid = null;
+    let lastMotionTs = performance.now();
     let last = 0;
     let lastVideoTime = -1;
     let lastLiveKey = '';
+    const hasVfc = typeof camVideo.requestVideoFrameCallback === 'function';
+    const scheduleNextVideoFrame = (gpuReady, slowThrottle, isCapturing, waitMs = 0) => {
+      const token = state.camLoopToken || 0;
+      if (gpuReady && !slowThrottle && !isCapturing && hasVfc) {
+        state.camVfcId = camVideo.requestVideoFrameCallback((now) => {
+          state.camVfcId = null;
+          if ((state.camLoopToken || 0) !== token) return;
+          loop(now);
+        });
+        return;
+      }
+      if (waitMs > 0) {
+        state.camAnimId = -1;
+        state.camLoopTimer = window.setTimeout(() => {
+          state.camLoopTimer = 0;
+          if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
+          state.camAnimId = requestAnimationFrame(loop);
+        }, waitMs);
+      } else {
+        state.camAnimId = requestAnimationFrame(loop);
+      }
+    };
     const loop = (ts) => {
       state.camAnimId = null;
+      state.camVfcId = null;
       if (viewCamEl && !viewCamEl.classList.contains('active')) return;
       if (document.hidden || isCameraObscuredByOverlay()) {
         if (isCameraObscuredByOverlay()) scheduleOverlayCameraSleep();
@@ -15430,40 +15455,29 @@
 
       const gpu = getGpuCameraRenderer();
       const gpuReady = !!(gpu && gpu.isSupported());
+      const nowTs = Number.isFinite(ts) ? ts : performance.now();
+      const isMoving = !hasLiveVideo || (nowTs - lastMotionTs) < 900;
 
       if (hasLiveVideo) {
         const isCapturing = !!document.getElementById('btnShutter')?.disabled;
         const slowThrottle = !!(appShellEl?.classList.contains('picker-open') || state.camNeedsRewind);
-        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? 38 : 180));
-        const elapsed = ts - last;
-        const token = (state.camLoopToken = (state.camLoopToken || 0) + 1);
+        const interval = isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? (isMoving ? 30 : 82) : 180));
+        const elapsed = nowTs - last;
+        state.camLoopToken = (state.camLoopToken || 0) + 1;
         window.clearTimeout(state.camLoopTimer);
         if (gpuReady && !slowThrottle && !isCapturing) {
-          state.camAnimId = requestAnimationFrame(loop);
+          scheduleNextVideoFrame(true, false, false, 0);
           if (elapsed < interval) return;
         } else {
-          state.camAnimId = -1;
-          if (elapsed < interval) {
-            const wait = Math.max(16, Math.round(interval - elapsed));
-            state.camLoopTimer = window.setTimeout(() => {
-              state.camLoopTimer = 0;
-              if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
-              state.camAnimId = requestAnimationFrame(loop);
-            }, wait);
-            return;
-          }
-          state.camLoopTimer = window.setTimeout(() => {
-            state.camLoopTimer = 0;
-            if (state.camAnimId !== -1 || state.camLoopToken !== token) return;
-            state.camAnimId = requestAnimationFrame(loop);
-          }, slowThrottle ? 620 : 170);
-          if (isCapturing || (!gpuReady && cameraJobInFlight)) return;
+          const wait = elapsed < interval ? Math.max(16, Math.round(interval - elapsed)) : (slowThrottle ? 620 : 170);
+          scheduleNextVideoFrame(false, slowThrottle, isCapturing, wait);
+          if (elapsed < interval || isCapturing || (!gpuReady && cameraJobInFlight)) return;
         }
       }
 
       const { phone, body, lens, film } = getSelectedGear();
-      if (hasLiveVideo && !state.camAELocked && (ts - lastLiveMeterTs) >= 950) {
-        lastLiveMeterTs = ts;
+      if (hasLiveVideo && (nowTs - lastLiveMeterTs) >= 480) {
+        lastLiveMeterTs = nowTs;
         try {
           if (!liveLumCanvas) {
             liveLumCanvas = document.createElement('canvas');
@@ -15473,18 +15487,28 @@
           liveLumCtx.drawImage(camVideo, 0, 0, 4, 4);
           const md = liveLumCtx.getImageData(0, 0, 4, 4).data;
           let sum = 0;
-          for (let i = 0; i < md.length; i += 4) sum += (0.299 * md[i] + 0.587 * md[i + 1] + 0.114 * md[i + 2]) / 255;
-          const measured = sum / 16;
-          if (Number.isFinite(measured)) {
-            liveSceneLum = liveSceneLum * 0.45 + measured * 0.55;
-            if (!state.camAELocked) sceneMeanLum = liveSceneLum;
-            if (lastMeterSyncLum < 0 || Math.abs(liveSceneLum - lastMeterSyncLum) >= 0.008) {
-              lastMeterSyncLum = liveSceneLum;
-              syncVfMeterNeedle(body, lens);
-              if (body.id === 'slr') syncSlrMeterLed(body, lens);
-              else if (body.id === 'rangefinder') syncRfMeterLed(body, lens);
-              else if (body.id === 'half-frame') syncHalfFrameMeter(body, lens);
-              else if (body.id === 'pns' || body.id === 'disposable') syncPnsLcdUI(body, lens);
+          let diffSum = 0;
+          if (!prevLumGrid) prevLumGrid = new Float32Array(16);
+          for (let i = 0, p = 0; i < 16; i++, p += 4) {
+            const lum = (0.299 * md[p] + 0.587 * md[p + 1] + 0.114 * md[p + 2]) / 255;
+            sum += lum;
+            diffSum += Math.abs(lum - prevLumGrid[i]);
+            prevLumGrid[i] = lum;
+          }
+          if ((diffSum / 16) >= 0.012) lastMotionTs = nowTs;
+          if (!state.camAELocked) {
+            const measured = sum / 16;
+            if (Number.isFinite(measured)) {
+              liveSceneLum = liveSceneLum * 0.45 + measured * 0.55;
+              sceneMeanLum = liveSceneLum;
+              if (lastMeterSyncLum < 0 || Math.abs(liveSceneLum - lastMeterSyncLum) >= 0.008) {
+                lastMeterSyncLum = liveSceneLum;
+                syncVfMeterNeedle(body, lens);
+                if (body.id === 'slr') syncSlrMeterLed(body, lens);
+                else if (body.id === 'rangefinder') syncRfMeterLed(body, lens);
+                else if (body.id === 'half-frame') syncHalfFrameMeter(body, lens);
+                else if (body.id === 'pns' || body.id === 'disposable') syncPnsLcdUI(body, lens);
+              }
             }
           }
         } catch (ignored) {}
@@ -15507,7 +15531,7 @@
         lastLiveKey = stateKey;
       }
 
-      last = ts;
+      last = nowTs;
 
       if (vfCanvas.width !== targetW || vfCanvas.height !== targetH) {
         vfCanvas.width = targetW;
@@ -15518,7 +15542,7 @@
       const vfZoom = body.id === 'rangefinder' ? 1.0 : (lens.cropZoom || 1.0);
       const vfConfig = {
         phone, body, lens, film, strength: 85, exposureEV: cameraExposureEV(), shutterShakeRisk: shutterInfo.shakeRisk, warmth: 0,
-        grainAmt: Math.round(getEffectiveCameraGrain(film) * 0.72),
+        grainAmt: (hasLiveVideo && isMoving) ? 0 : Math.round(getEffectiveCameraGrain(film) * 0.72),
         halationAmt: 0,
         bloomAmt: (lens.softFocus || 0) > 0.1 ? Math.round((lens.bloomBase || 0) * 0.55) : 0,
         ecoPreview: true,
@@ -15568,6 +15592,10 @@
   function stopCameraLoop() {
     state.camLoopToken = (state.camLoopToken || 0) + 1;
     if (state.camLoopTimer) { window.clearTimeout(state.camLoopTimer); state.camLoopTimer = 0; }
+    if (state.camVfcId && typeof camVideo.cancelVideoFrameCallback === 'function') {
+      try { camVideo.cancelVideoFrameCallback(state.camVfcId); } catch (ignored) {}
+    }
+    state.camVfcId = null;
     if (state.camAnimId && state.camAnimId !== -1) cancelAnimationFrame(state.camAnimId);
     state.camAnimId = null;
     cameraJobInFlight = false;
