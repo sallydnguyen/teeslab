@@ -935,6 +935,10 @@
     .lab-tab-panel.active {
       display: flex;
     }
+    #labPanelGear.active {
+      height: 100%;
+      min-height: 0;
+    }
 
     /* Gear Tab: 3 Compact Text Boxes + Inline Dropdown Selection List */
     .gear-compact-grid {
@@ -1011,6 +1015,13 @@
       border: 1px solid #202634;
       border-radius: 11px;
       padding: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.16) transparent;
     }
     .lab-gear-collapsed-card {
       display: flex;
@@ -5260,6 +5271,18 @@
       .picker-tile .combo-card-art img {
         height: 27px;
       }
+      .picker-grid-3 {
+        max-height: clamp(164px, 27dvh, 210px) !important;
+      }
+      #pickerBodyTrack.picker-grid-3,
+      #pickerLensTrack.picker-grid-3 {
+        max-height: clamp(142px, 23dvh, 176px) !important;
+      }
+    }
+    @media (max-width: 390px) {
+      .picker-topbar-hint {
+        display: none;
+      }
     }
 
     /* Tablet / Desktop 2-Column Split Studio */
@@ -6462,12 +6485,12 @@
     <div class="combo-dock-panel" id="comboSheetBackdrop">
       <div class="picker-topbar">
         <div class="picker-topbar-left">
-          <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.6px;color:var(--text-secondary);" id="clapperSceneLabel">SCENE 01 · ROLL 01</span>
+          <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.6px;color:var(--text-secondary);white-space:nowrap;" id="clapperSceneLabel">SCENE 01 · ROLL 01</span>
           <button class="filter-chip" id="btnTabSaved" type="button" style="padding:2px 8px;font-size:9.5px;">★ Saved</button>
           <button class="filter-chip" id="btnShareCombo" type="button" title="Copy shareable recipe link" style="padding:2px 7px;font-size:9.5px;">🔗</button>
         </div>
         <div class="picker-topbar-right">
-          <span style="font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:0.3px;">Double-tap to apply</span>
+          <span class="picker-topbar-hint" style="font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:0.3px;white-space:nowrap;">Double-tap to apply</span>
           <button class="filter-chip" id="btnCloseComboSheet" type="button" style="padding:2px 7px;font-size:10px;" aria-label="Close picker">✕</button>
         </div>
       </div>
