@@ -2575,7 +2575,8 @@
       display: none;
       pointer-events: none;
     }
-    .vf-stage[data-vf-mode="medium-format"] .vf-mf-overlay { display: block; }
+    .vf-stage[data-vf-mode="medium-format"] .vf-mf-overlay,
+    .vf-stage[data-vf-mode="hasselblad-500cm"] .vf-mf-overlay { display: block; }
     .vf-mf-frame {
       position: absolute;
       inset: 8px;
@@ -6808,6 +6809,25 @@
       disposableCast: false
     },
     {
+      id: 'hasselblad-500cm',
+      name: 'Hasselblad 500C/M',
+      formatLabel: '120 · 6×6 WLF',
+      aspect: 1,
+      meta: 'Hasselblad 500C/M mechanical 6×6 (1:1) Waist-Level Finder · Carl Zeiss Planar 80mm f/2.8',
+      defaultFocalId: '80mm',
+      recLenses: ['80mm'],
+      recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'],
+      blackLift: 0.011,
+      contrast: 1.05,
+      highlightRolloff: 0.31,
+      bodyWarmth: 0.5,
+      bodyTint: 0,
+      grainScale: 0.50,
+      softFocus: 0,
+      vignetteBoost: 0,
+      disposableCast: false
+    },
+    {
       id: 'half-frame',
       name: 'Olympus Pen FT',
       formatLabel: '35mm Half · 2-in-1',
@@ -6861,6 +6881,9 @@
     ],
     'medium-format': [
       { id: '140mm', mm: 140, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '140mm', aperture: 'f/2.8', label: '140mm f/2.8', short: '140mm', recScene: 'portrait', recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-portra-800', 'kodak-ektar-100'], tileSub: 'Portrait · Creamy bokeh', meta: '140mm f/2.8 · Flagship 6×4.5 portrait telephoto (~85mm eq) with buttery bokeh', formatAspect: 4 / 3, formatLabel: '120 · 6×4.5', cropZoom: 2.05, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.96, dofRadius: 0.28, shakeSens: 0.06, skinFlatter: 0.16, coatingWarmth: 1.5, coatingTint: 0, bloomBase: 20, vignetteBase: 14, chromaticAb: 0.10, edgeSoft: 0.01 }
+    ],
+    'hasselblad-500cm': [
+      { id: '80mm', mm: 80, minF: 2.8, maxF: 22, focusProfile: 'medium-format', isFormatLens: true, focalTag: '80mm', aperture: 'f/2.8', label: '80mm f/2.8', short: '80mm', recScene: 'portrait', recFilms: ['kodak-portra-400', 'kodak-portra-160', 'kodak-ektar-100', 'ilford-hp5'], tileSub: '6×6 · Zeiss Planar WLF', meta: 'Carl Zeiss Planar 80mm f/2.8 · Iconic 6×6 square (~44mm eq) with crisp micro-contrast & WLF ground glass', formatAspect: 1, formatLabel: '120 · 6×6 WLF', cropZoom: 1.45, barrelDistort: 0, apertureEV: 0.08, dofStrength: 0.92, dofRadius: 0.30, shakeSens: 0.05, skinFlatter: 0.14, coatingWarmth: 1, coatingTint: 0, bloomBase: 18, vignetteBase: 15, chromaticAb: 0.08, edgeSoft: 0.01 }
     ],
     'half-frame': [
       { id: '38mm', mm: 38, minF: 1.8, maxF: 16, focusProfile: 'standard', focalTag: '38mm', aperture: 'f/1.8', label: '38mm f/1.8', short: '38mm', recScene: 'everyday', recFilms: ['kodak-gold-200', 'kodak-ultramax-400', 'fuji-c200', 'ilford-hp5'], tileSub: 'Everyday · Must-have', meta: '38mm f/1.8 (~55mm eq) · Essential everyday standard prime', cropZoom: 1.38, barrelDistort: 0, apertureEV: 0.14, dofStrength: 0.70, dofRadius: 0.40, shakeSens: 0, skinFlatter: 0.05, coatingWarmth: 1, coatingTint: 0, bloomBase: 22, vignetteBase: 20, chromaticAb: 0.22, edgeSoft: 0.020 }
@@ -9095,7 +9118,7 @@
     if (oldId === 'leica-m6') return 'rangefinder';
     if (oldId === 'fuji-tx1') return 'slr';
     if (oldId === 'half-frame-single' || oldId === 'rollie-35' || oldId === 'contax-t2') return 'half-frame';
-    if (oldId === 'hasselblad-500') return 'medium-format';
+    if (oldId === 'hasselblad-500') return 'hasselblad-500cm';
     return 'slr';
   }
   function migrateFocalId(modeId, oldFocal) {
@@ -10177,6 +10200,10 @@
     return lens?.formatAspect || body?.aspect || (3 / 2);
   }
 
+  function isMediumFormatBody(bodyOrId) {
+    const id = typeof bodyOrId === 'string' ? bodyOrId : bodyOrId?.id;
+    return id === 'medium-format' || id === 'hasselblad-500cm';
+  }
   function getBodyFormatLabel(body, lens) {
     if (body?.id === 'pns' && state.pnsPanorama) return '35mm · 13×36 Panorama';
     return lens?.formatLabel || body?.formatLabel || '35mm · 3:2';
@@ -11129,7 +11156,7 @@
         : (lens.focusMode === 'af' ? `AF ${lens.focusDistanceLabel}` : `MF ${lens.focusDistanceLabel}`);
       const mainTxt = body.id === 'rangefinder'
         ? `Brightline ${Math.round(lens.brightlinePct || 78)}% (0.72×)`
-        : (body.id === 'medium-format' ? `${lens.formatLabel || '120'} · ${lens.cropZoom.toFixed(2)}x` : `${lens.cropZoom.toFixed(2)}x`);
+        : (isMediumFormatBody(body) ? `${lens.formatLabel || '120'} · ${lens.cropZoom.toFixed(2)}x` : `${lens.cropZoom.toFixed(2)}x`);
       statEl.textContent = `${apTxt}${focTxt} · ${mainTxt}`;
     }
 
@@ -11285,6 +11312,24 @@
     if (filmTrack.dataset.filterKey !== filterKey) {
       filmTrack.dataset.filterKey = filterKey;
       filmTrack.innerHTML = '';
+      if (state.filmBrandFilter === '120' && !isMediumFormatBody(body)) {
+        const notice = document.createElement('div');
+        notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
+        notice.innerHTML = `
+          <span>🎞️ <strong>120 film</strong> is only for Medium Format bodies</span>
+          <span style="display:inline-flex;gap:6px;">
+            <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
+            <button type="button" class="filter-chip" data-mf-switch="medium-format" style="padding:3px 9px;font-size:10px;">Contax 645</button>
+          </span>
+        `;
+        notice.querySelectorAll('[data-mf-switch]').forEach(b => {
+          b.addEventListener('click', () => {
+            selectViewfinderMode(b.dataset.mfSwitch);
+            showToast(`📷 Switched to ${b.textContent} (120 Medium Format)`);
+          });
+        });
+        filmTrack.appendChild(notice);
+      }
       if (filteredFilms.length === 0) {
         filmTrack.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
       }
@@ -11311,11 +11356,18 @@
           e.stopPropagation();
           openFilmInfoForStock(f.id);
         });
-        btn.addEventListener('click', () => selectFilmStock(f.id));
+        const pickFilm = () => {
+          if (state.filmBrandFilter === '120' && !isMediumFormatBody(state.bodyId)) {
+            selectViewfinderMode('hasselblad-500cm');
+            showToast('📷 Switched to Hasselblad 500C/M for 120 film');
+          }
+          selectFilmStock(f.id);
+        };
+        btn.addEventListener('click', pickFilm);
         btn.addEventListener('keydown', e => {
           if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
-            selectFilmStock(f.id);
+            pickFilm();
           }
         });
         filmTrack.appendChild(btn);
@@ -11585,6 +11637,24 @@
           });
         });
         const gridEl = dd.querySelector('#labGearFilmGrid');
+        if (state.filmBrandFilter === '120' && !isMediumFormatBody(body)) {
+          const notice = document.createElement('div');
+          notice.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);font-size:10.5px;color:var(--text-primary);';
+          notice.innerHTML = `
+            <span>🎞️ <strong>120 film</strong> is only for Medium Format bodies</span>
+            <span style="display:inline-flex;gap:6px;">
+              <button type="button" class="filter-chip" data-mf-switch="hasselblad-500cm" style="padding:3px 9px;font-size:10px;">Hasselblad 500C/M</button>
+              <button type="button" class="filter-chip" data-mf-switch="medium-format" style="padding:3px 9px;font-size:10px;">Contax 645</button>
+            </span>
+          `;
+          notice.querySelectorAll('[data-mf-switch]').forEach(b => {
+            b.addEventListener('click', () => {
+              selectViewfinderMode(b.dataset.mfSwitch);
+              showToast(`📷 Switched to ${b.textContent} (120 Medium Format)`);
+            });
+          });
+          gridEl.appendChild(notice);
+        }
         if (filteredFilms.length === 0) {
           gridEl.innerHTML = `<div style="grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--text-muted);font-size:11px;">No shot films yet — take a photo to add it here.</div>`;
         }
@@ -11608,11 +11678,18 @@
             e.stopPropagation();
             openFilmInfoForStock(f.id);
           });
-          btn.addEventListener('click', () => selectFilmStock(f.id));
+          const pickFilm = () => {
+            if (state.filmBrandFilter === '120' && !isMediumFormatBody(state.bodyId)) {
+              selectViewfinderMode('hasselblad-500cm');
+              showToast('📷 Switched to Hasselblad 500C/M for 120 film');
+            }
+            selectFilmStock(f.id);
+          };
+          btn.addEventListener('click', pickFilm);
           btn.addEventListener('keydown', e => {
             if (e.target === btn && (e.key === 'Enter' || e.key === ' ')) {
               e.preventDefault();
-              selectFilmStock(f.id);
+              pickFilm();
             }
           });
           gridEl.appendChild(btn);
@@ -12974,7 +13051,7 @@
     if (mfLoupe) mfLoupe.classList.toggle('in-focus', inFocus);
 
     const mfFmt = document.getElementById('vfMfFormatTag');
-    if (mfFmt && body?.id === 'medium-format') {
+    if (mfFmt && isMediumFormatBody(body)) {
       mfFmt.textContent = getBodyFormatLabel(body, lens);
     }
 
@@ -13778,6 +13855,16 @@
       closeDur: 0.028, closeFreq: 1840, closeLevel: 0.28,
       returnOffset: 0.048, returnFreq: 1160, returnLevel: 0.26, returnBodyF0: 112, returnBodyF1: 58, returnBodyLevel: 0.13
     },
+    // Hasselblad 500C/M — classic 6×6 mechanical mirror slap + Compur leaf shutter
+    'hasselblad-500cm': {
+      level: 1.42, hasMirror: true, hasEscapement: true,
+      clickFreq: 3150, clickLevel: 0.20,
+      mirrorDelay: 0.004, mirrorFreq: 420, mirrorLevel: 0.52, mirrorBodyF0: 78, mirrorBodyF1: 40, mirrorBodyLevel: 0.24,
+      curtainDelay: 0.018, curtainDur: 0.022, curtainFreq: 2650, curtainLevel: 0.32,
+      closeDur: 0.020, closeFreq: 2250, closeLevel: 0.26,
+      returnOffset: 0.046, returnFreq: 1080, returnLevel: 0.28, returnBodyF0: 105, returnBodyF1: 52, returnBodyLevel: 0.14,
+      escapementHz: 26, escapementFreq: 2900, escapementLevel: 0.045
+    },
     // Olympus Pen FT — snappy sideways porroprism mirror & rotary titanium sector shutter
     'half-frame': {
       level: 1.04, hasMirror: true, hasEscapement: true,
@@ -14022,7 +14109,7 @@
   function getCameraExposureControlCaps(body = getSelectedGear().body, info = null) {
     const id = body?.id || 'slr';
     // Fully mechanical cameras or waist-level finder cameras without electronic auto-exposure or in-viewfinder meters
-    if (id === 'half-frame' || id === 'rangefinder' || id === 'medium-format' || id === 'disposable') {
+    if (id === 'half-frame' || id === 'rangefinder' || isMediumFormatBody(id) || id === 'disposable') {
       return { isAuto: false, supportsEv: false, supportsAel: false };
     }
     const isAuto = info
@@ -17113,7 +17200,7 @@
     const focalMm = Math.round((lens.isZoom ? state.zoomFocalMm : lens.mm) || 50);
     const focal35mm = body.id === 'half-frame'
       ? Math.round(focalMm * 1.44)
-      : (body.id === 'medium-format' ? Math.round(focalMm * 0.55) : focalMm);
+      : (isMediumFormatBody(body) ? Math.round(focalMm * 0.55) : focalMm);
     const apertureNum = Number((lens.activeF || state.lensAperture || lens.minF || 3.5).toFixed(1));
     const isPnsBody = body.id === 'pns';
     const lensShort = isPnsBody ? '' : shortLensLabel(lens);
