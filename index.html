@@ -5905,6 +5905,31 @@
       .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-barrel-ring[data-ring="focal"] {
         height: 20px;
       }
+      .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-ring-tag {
+        width: 44px;
+        font-size: 7.5px;
+        padding: 0 3px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .lens-barrel-picker .lens-ring-val {
+        width: 56px;
+        font-size: 9px;
+        padding: 0 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-tile {
+        padding: 3px 3px;
+        gap: 1px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-tile .combo-card-art {
+        height: 22px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-tile .combo-card-art svg,
+      .app-shell[data-active-tab="camera"].picker-open .picker-tile .combo-card-art img {
+        height: 21px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerInlineLensBox {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
+      }
     }
   </style>
 </head>
@@ -18228,12 +18253,20 @@
     pickerDirty = false;
     renderComboPickerSheet();
     syncLensBarrelWidgets();
+    const pickerBarrelEl = document.getElementById('pickerLensBarrel');
+    if (pickerBarrelEl) {
+      pickerBarrelEl.style.display = (state.pickerTab === 'camera' || state.pickerTab === 'lens') ? '' : 'none';
+    }
     requestAnimationFrame(() => { layoutViewfinderStage(); syncLensBarrelWidgets(); });
     scrollActiveTileIntoView(state.pickerTab);
   }
   function setPickerTab(tab) {
     if (state.bodyId === 'pns' && tab === 'lens') tab = 'camera';
     state.pickerTab = tab;
+    const pickerBarrelEl = document.getElementById('pickerLensBarrel');
+    if (pickerBarrelEl) {
+      pickerBarrelEl.style.display = (tab === 'camera' || tab === 'lens') ? '' : 'none';
+    }
     if (tab === 'saved') renderSavedRecipesList();
     syncPickerActiveUI();
     if (tab === 'lens') {
