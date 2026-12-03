@@ -5376,6 +5376,220 @@
       }
     }
 
+    /* Mobile Portrait: Option A+B Clean Icon Picker + Persistent Bottom Shutter */
+    @media (orientation: portrait) and (max-width: 819px) {
+      .app-shell[data-active-tab="camera"].picker-open .bottom-nav {
+        display: grid !important;
+        order: 2;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #view-camera {
+        order: 0;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
+        order: 1;
+        width: calc(100% - 12px);
+        margin: 0 6px 4px;
+        height: auto !important;
+        max-height: clamp(234px, 34dvh, 278px) !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 32px;
+        grid-template-rows: 34px auto minmax(0, 1fr);
+        gap: 6px 5px;
+        border: 1px solid #2b303c;
+        border-radius: 12px;
+        padding: 6px 8px;
+        box-shadow: none;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        min-height: 0;
+        height: 34px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-left,
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-hint,
+      .app-shell[data-active-tab="camera"].picker-open #pickerSecCamera .picker-spec-bar,
+      .app-shell[data-active-tab="camera"].picker-open #pickerSecLens .picker-spec-bar,
+      .app-shell[data-active-tab="camera"].picker-open #pickerBodyMatchBar,
+      .app-shell[data-active-tab="camera"].picker-open #pickerInlineLensBox {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar-right {
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #btnCloseComboSheet {
+        width: 32px;
+        height: 34px;
+        padding: 0 !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px !important;
+        border-radius: 8px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-box {
+        grid-column: 1;
+        grid-row: 1;
+        height: 34px;
+        border-radius: 8px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-stripes {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        height: 100%;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+        min-height: 0;
+        height: 100%;
+        border-right: 1px solid #222630;
+        border-bottom: none;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col:last-child {
+        border-right: none;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col.active::after {
+        left: 20%;
+        right: 20%;
+        bottom: 0;
+        height: 2.5px;
+        border-radius: 2px 2px 0 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-head,
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-val {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-ico {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        color: #94a3b8;
+        transition: color 0.14s ease, transform 0.14s ease;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col-ico svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+        flex-shrink: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-col.active .clapper-col-ico {
+        color: var(--cyan-bright);
+        transform: scale(1.06);
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-bottom: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-section.active {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        min-height: 0;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        gap: 4px;
+        margin-bottom: 5px;
+        padding-bottom: 1px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap::-webkit-scrollbar {
+        display: none;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3,
+      .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
+      .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        padding: 2px 1px 4px;
+        max-height: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3 {
+        overflow-y: visible !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack.picker-grid-3 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        padding: 2px 1px 4px;
+        max-height: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        height: 52px;
+        padding: 4px;
+        border-radius: 10px;
+        text-align: center;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile.active {
+        background: rgba(34, 211, 238, 0.14);
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art {
+        width: 100%;
+        height: 36px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art svg,
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art img {
+        height: 34px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-name,
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-sub,
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-rec-badge {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile {
+        height: 54px;
+        padding: 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-info-btn {
+        top: 2px;
+        right: 2px;
+        left: auto;
+        width: 15px;
+        height: 15px;
+        font-size: 8.5px;
+        opacity: 0.72;
+      }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-vibe-badge {
+        top: 2px;
+        left: 2px;
+        font-size: 5.5px;
+        padding: 0 2px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .pro-lock-badge {
+        top: 2px;
+        left: 2px;
+        font-size: 6px;
+        padding: 0 3px;
+        line-height: 1.35;
+      }
+    }
+
     /* Tablet / Desktop 2-Column Split Studio */
     @media (min-width: 820px) and (min-height: 581px) {
       body {
@@ -20391,7 +20605,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261202-1548';
+  const APP_BUILD = '20261202-1602';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
