@@ -6523,7 +6523,8 @@
         grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
       }
     }
-  </style>
+  
+</style>
 </head>
 <body>
   <div class="ios-statusbar-shield" aria-hidden="true"></div>
@@ -11015,12 +11016,17 @@
     if (body?.id === 'pns' && state.pnsPanorama) {
       return 36 / 13;
     }
+    let base;
     if (body?.id === 'instax') {
       const activeFilm = FILM_STOCKS.find(f => f.id === state.filmId);
-      if (activeFilm?.instantAspect) return activeFilm.instantAspect;
-      return 3 / 4;
+      base = activeFilm?.instantAspect || (3 / 4);
+    } else {
+      base = lens?.formatAspect || body?.aspect || (3 / 2);
     }
-    return lens?.formatAspect || body?.aspect || (3 / 2);
+    // Turn the frame with the phone: tall when held upright, wide when held sideways.
+    if (base === 1 || body?.id === 'half-frame') return base;
+    const long = Math.max(base, 1 / base);
+    return isCameraViewportLandscape() ? long : 1 / long;
   }
 
   function isMediumFormatBody(bodyOrId) {
@@ -15494,6 +15500,12 @@
     if (!box || !stage) return;
     const { body, lens } = getSelectedGear();
     if (stage.dataset.vfMode !== body.id) stage.dataset.vfMode = body.id;
+    // Focusing-screen overlays are drawn for a 3:2 frame; keep their circles round when the frame is tall.
+    const ovPar = getBodyAspect(body, lens) < 1 ? 'xMidYMid meet' : 'none';
+    ['vfSlrF3Screen', 'vfPnsFrameSvg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getAttribute('preserveAspectRatio') !== ovPar) el.setAttribute('preserveAspectRatio', ovPar);
+    });
 
     const targetRatio = getCameraStageDimensions(body, lens).ratio;
     const bw = box.clientWidth;
@@ -21003,7 +21015,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261205-0757';
+  const APP_BUILD = '20261205-1040';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
