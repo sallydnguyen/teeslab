@@ -6713,6 +6713,87 @@
         box-sizing: border-box; border-width: 1px; border-radius: 10px; align-self: stretch;
       }
     }
+    .pwa-install-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: min(92vw, 420px);
+      padding: 8px 10px 8px 12px;
+      border-radius: 14px;
+      background: rgba(17, 21, 30, 0.94);
+      border: 1px solid rgba(212, 168, 83, 0.42);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-size: 12px;
+    }
+    .pwa-install-banner.visible { display: flex; }
+    .pwa-install-banner-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.3;
+    }
+    .pwa-install-banner-title {
+      font-weight: 700;
+      color: #f3d28a;
+      font-size: 12px;
+    }
+    .pwa-install-banner-sub {
+      color: #cbd5e1;
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+    @media (orientation: landscape) and (max-height: 580px) {
+      .pwa-install-banner {
+        bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+        padding: 5px 8px 5px 10px;
+        gap: 6px;
+        border-radius: 10px;
+        max-width: min(84vw, 370px);
+      }
+      .pwa-install-banner-title {
+        font-size: 11px;
+      }
+      .pwa-install-banner-sub {
+        font-size: 9.5px;
+      }
+    }
+    .pwa-step-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .pwa-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .pwa-step-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(212, 168, 83, 0.2);
+      border: 1px solid rgba(212, 168, 83, 0.5);
+      color: #f3d28a;
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 </style>
 </head>
 <body>
@@ -6743,6 +6824,9 @@
             </button>
             <button class="topbar-menu-item" id="btnLabDoubleExp" type="button" role="menuitem">
               <svg class="mx-layers-ico" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="9.5" height="9" rx="1.5"/><rect x="2" y="5" width="9.5" height="9" rx="1.5" fill="currentColor" fill-opacity="0.16"/></svg><span id="menuDoubleExpLabel">Double Exposure</span>
+            </button>
+            <button class="topbar-menu-item" id="btnMenuInstallPwa" type="button" role="menuitem">
+              <span>📲</span><span id="menuInstallPwaLabel">Cài App (PWA)</span>
             </button>
             <button class="topbar-menu-item" id="btnMenuResetTweaks" type="button" role="menuitem">
               <span>↺</span><span>Reset Lab Tweaks</span>
@@ -7715,6 +7799,43 @@
 
     <div class="toast-box" id="toastBox"></div>
   </div>
+
+    <!-- PWA INSTALL BANNER -->
+    <div class="pwa-install-banner" id="pwaInstallBanner" role="region" aria-label="Install T-Lab Film App">
+      <div class="pwa-install-banner-text">
+        <div class="pwa-install-banner-title">📲 Cài T-Lab Film lên màn hình chính</div>
+        <div class="pwa-install-banner-sub">Dùng toàn màn hình &amp; offline như app thật (0đ)</div>
+      </div>
+      <button class="btn-pill btn-brass" id="btnBannerInstallPwa" type="button" style="height:28px;font-size:11px;padding:0 10px;">Cài App</button>
+      <button class="btn-pill btn-ghost" id="btnDismissPwaBanner" type="button" aria-label="Dismiss" style="height:28px;width:28px;padding:0;font-size:12px;">✕</button>
+    </div>
+
+    <!-- BOTTOM SHEET: PWA INSTALL GUIDE -->
+    <div class="sheet-backdrop" id="pwaInstallSheetBackdrop">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span id="pwaSheetTitle">📲 Cài T-Lab Film (PWA)</span>
+          <button class="btn-pill btn-ghost" id="btnClosePwaSheet" type="button" style="height:26px;">✕</button>
+        </div>
+        <div id="pwaSheetIntro" style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+          Cài trực tiếp từ trình duyệt, không cần App Store — chạy toàn màn hình, mở camera nhanh và xử lý ảnh hoàn toàn offline.
+        </div>
+        <div class="pwa-step-list">
+          <div class="pwa-step-card">
+            <span class="pwa-step-num">1</span>
+            <div id="pwaStep1Text"><strong>iPhone / iPad (Safari):</strong> Bấm nút <strong>Share</strong> (ô vuông có mũi tên lên ⎋) ở thanh dưới cùng → cuộn xuống chọn <strong>Add to Home Screen (Thêm vào MH chính)</strong> → bấm <strong>Add</strong>.</div>
+          </div>
+          <div class="pwa-step-card">
+            <span class="pwa-step-num">2</span>
+            <div id="pwaStep2Text"><strong>Android (Chrome):</strong> Bấm biểu tượng menu <strong>⋮</strong> góc trên phải → chọn <strong>Install app (Cài đặt ứng dụng)</strong> hoặc <strong>Add to Home screen</strong>.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-pill btn-brass" id="btnNativePwaInstall" type="button" style="flex:1;height:36px;justify-content:center;font-size:12px;display:none;">📲 Cài đặt ngay</button>
+          <button class="btn-pill btn-ghost" id="btnPwaDone" type="button" style="flex:1;height:36px;justify-content:center;font-size:12px;">Đã hiểu</button>
+        </div>
+      </div>
+    </div>
 
 <script>
 (async () => {
@@ -21309,7 +21430,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261205-1932';
+  const APP_BUILD = '20261206-0018';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -21364,6 +21485,86 @@
   await loadSampleScenePhotos();
   loadSourceCanvas(SAMPLES[0].canvas, null, { sampleId: SAMPLES[0].id, forcePreviewRender: state.activeTab === 'darkroom' });
   if (hasUrlPreset) showToast('🔗 Applied shared film recipe');
+
+  // 1. PWA INSTALL BANNER & GUIDE SHEET
+  const PWA_DISMISS_KEY = 'tlab_pwa_dismissed_at';
+  let deferredInstallPrompt = null;
+  const pwaBanner = document.getElementById('pwaInstallBanner');
+  const pwaSheetBackdrop = document.getElementById('pwaInstallSheetBackdrop');
+  const btnNativePwaInstall = document.getElementById('btnNativePwaInstall');
+
+  function isAppInstalledStandalone() {
+    return window.matchMedia?.('(display-mode: standalone)')?.matches
+      || window.navigator.standalone === true
+      || Boolean(window.Capacitor?.isNativePlatform?.());
+  }
+
+  function closePwaInstallSheet() {
+    pwaSheetBackdrop?.classList.remove('open');
+  }
+
+  function openPwaInstallSheet() {
+    document.getElementById('labMenuPopover')?.classList.remove('open');
+    document.getElementById('btnLabMenu')?.setAttribute('aria-expanded', 'false');
+    if (btnNativePwaInstall) {
+      btnNativePwaInstall.style.display = deferredInstallPrompt ? 'inline-flex' : 'none';
+    }
+    pwaBanner?.classList.remove('visible');
+    pwaSheetBackdrop?.classList.add('open');
+  }
+
+  function maybeShowPwaBanner() {
+    if (!pwaBanner || isAppInstalledStandalone()) return;
+    try {
+      const dismissedAt = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0);
+      if (dismissedAt && (Date.now() - dismissedAt) < 7 * 24 * 60 * 60 * 1000) return;
+    } catch (_) {}
+    pwaBanner.classList.add('visible');
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnNativePwaInstall) btnNativePwaInstall.style.display = 'inline-flex';
+    maybeShowPwaBanner();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    pwaBanner?.classList.remove('visible');
+    closePwaInstallSheet();
+    showToast('📲 Đã cài T-Lab Film lên màn hình chính');
+  });
+
+  async function triggerPwaInstallOrGuide() {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          pwaBanner?.classList.remove('visible');
+        }
+        deferredInstallPrompt = null;
+        return;
+      } catch (_) {}
+    }
+    openPwaInstallSheet();
+  }
+
+  document.getElementById('btnBannerInstallPwa')?.addEventListener('click', triggerPwaInstallOrGuide);
+  document.getElementById('btnNativePwaInstall')?.addEventListener('click', triggerPwaInstallOrGuide);
+  document.getElementById('btnDismissPwaBanner')?.addEventListener('click', () => {
+    pwaBanner?.classList.remove('visible');
+    try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now())); } catch (_) {}
+  });
+  document.getElementById('btnClosePwaSheet')?.addEventListener('click', closePwaInstallSheet);
+  document.getElementById('btnPwaDone')?.addEventListener('click', closePwaInstallSheet);
+  pwaSheetBackdrop?.addEventListener('click', e => {
+    if (e.target === pwaSheetBackdrop) closePwaInstallSheet();
+  });
+  document.getElementById('btnMenuInstallPwa')?.addEventListener('click', openPwaInstallSheet);
+  setTimeout(maybeShowPwaBanner, 2200);
+
   window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, state };
 })();
 </script>
