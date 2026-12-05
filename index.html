@@ -6794,6 +6794,94 @@
       align-items: center;
       justify-content: center;
     }
+    .cam-settings-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(17, 21, 30, 0.85);
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cam-settings-btn:hover { color: #f8fafc; border-color: rgba(212, 168, 83, 0.5); }
+    .settings-section {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 10px;
+    }
+    .settings-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .settings-lang-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .settings-lang-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 21, 30, 0.8);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .settings-lang-btn.active {
+      background: rgba(212, 168, 83, 0.22);
+      border-color: rgba(243, 210, 138, 0.72);
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .settings-link-list {
+      display: grid;
+      gap: 6px;
+    }
+    .settings-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(17, 21, 30, 0.75);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+    .settings-link-row:hover { border-color: rgba(212, 168, 83, 0.45); }
+    .settings-meta-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .settings-link-row { text-decoration: none; }
+    .settings-lang-note { font-size: 11px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+    .pwa-install-banner { width: max-content; }
 </style>
 </head>
 <body>
@@ -6813,6 +6901,7 @@
         <input type="file" id="fileInput" accept="image/*" hidden />
         <button class="btn-topbar-plus" id="btnOpenSamples" type="button" title="Add or switch photo" aria-label="Add photo">＋</button>
         <button class="btn-topbar-save" id="btnExport" type="button" title="Save edited photo" aria-label="Save edited photo">💾</button>
+        <button class="btn-icon-top" id="btnTopSettings" type="button" title="Settings" aria-label="Settings">⚙</button>
         <div class="topbar-menu-wrap" id="topbarMenuWrap">
           <button class="btn-icon-top" id="btnLabMenu" type="button" title="More Lab options" aria-label="More options" aria-expanded="false" aria-haspopup="menu">⋯</button>
           <div class="topbar-menu-popover" id="labMenuPopover" role="menu">
@@ -6824,6 +6913,9 @@
             </button>
             <button class="topbar-menu-item" id="btnLabDoubleExp" type="button" role="menuitem">
               <svg class="mx-layers-ico" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="9.5" height="9" rx="1.5"/><rect x="2" y="5" width="9.5" height="9" rx="1.5" fill="currentColor" fill-opacity="0.16"/></svg><span id="menuDoubleExpLabel">Double Exposure</span>
+            </button>
+            <button class="topbar-menu-item" id="btnMenuSettings" type="button" role="menuitem">
+              <span>⚙</span><span id="menuSettingsLabel">Cài đặt</span>
             </button>
             <button class="topbar-menu-item" id="btnMenuInstallPwa" type="button" role="menuitem">
               <span>📲</span><span id="menuInstallPwaLabel">Cài App (PWA)</span>
@@ -7035,6 +7127,7 @@
         <div class="cam-top-plate">
           <div class="cam-plate-left">
             <div class="cam-mini-logo" title="T-Lab Film"><img src="./logo.jpg" alt="T-Lab Film" /></div>
+            <button class="cam-settings-btn" id="btnCamSettings" type="button" title="Settings" aria-label="Settings">⚙</button>
           </div>
           <div class="cam-top-right">
             <button class="cam-wind-lever is-cocked is-auto" id="btnWindFilm" type="button" title="Film advance lever — tap/swipe to wind, hold for Auto-Wind" aria-label="Wind film (hold for Auto-Wind)">
@@ -7794,6 +7887,33 @@
             <button class="btn-pill btn-save-icon" id="btnViewerSave" type="button" title="Save photo" aria-label="Save photo" style="width:34px;height:30px;padding:0;font-size:14px;">💾</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="sheet-backdrop" id="settingsSheetBackdrop">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span id="settingsSheetTitle">⚙ Cài đặt</span>
+          <button class="btn-pill btn-ghost" id="btnCloseSettingsSheet" type="button" style="height:26px;">✕</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title" id="settingsLangTitle">Ngôn ngữ / Language</div>
+          <div class="settings-lang-switch">
+            <button class="settings-lang-btn" id="btnLangVi" type="button" data-lang="vi">🇻🇳 Tiếng Việt</button>
+            <button class="settings-lang-btn" id="btnLangEn" type="button" data-lang="en">🇬🇧 English</button>
+          </div>
+          <div class="settings-lang-note" id="settingsLangNote">Áp dụng cho phần Cài đặt và hướng dẫn cài app.</div>
+        </div>
+        <div class="settings-section" style="margin-bottom:4px;">
+          <div class="settings-section-title" id="settingsInfoTitle">Ứng dụng</div>
+          <div class="settings-link-list">
+            <button class="settings-link-row" id="btnSettingsInstallPwa" type="button">
+              <span id="settingsPwaLabel">📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)</span>
+              <span>›</span>
+            </button>
+          </div>
+        </div>
+        <div class="settings-meta-note" id="settingsMetaNote">T-Lab Film · 35mm &amp; 120 Analog Camera · Xử lý ảnh 100% offline trên thiết bị</div>
       </div>
     </div>
 
@@ -21430,7 +21550,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-0033';
+  const APP_BUILD = '20261206-0445';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -21564,6 +21684,111 @@
   });
   document.getElementById('btnMenuInstallPwa')?.addEventListener('click', openPwaInstallSheet);
   setTimeout(maybeShowPwaBanner, 2200);
+
+  /* ---- Settings sheet: language + install guide ---- */
+  const LANG_STORAGE_KEY = 'tlab_lang_v1';
+  const settingsBackdrop = document.getElementById('settingsSheetBackdrop');
+  const btnLangVi = document.getElementById('btnLangVi');
+  const btnLangEn = document.getElementById('btnLangEn');
+  const I18N_UI = {
+    vi: {
+      settingsTitle: '⚙ Cài đặt',
+      langTitle: 'Ngôn ngữ / Language',
+      infoTitle: 'Ứng dụng',
+      pwaLabel: '📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)',
+      langNote: 'Áp dụng cho phần Cài đặt và hướng dẫn cài app.',
+      metaNote: 'T-Lab Film · 35mm & 120 Analog Camera · Xử lý ảnh 100% offline trên thiết bị',
+      bannerTitle: '📲 Cài T-Lab Film lên màn hình chính',
+      bannerSub: 'Dùng toàn màn hình & offline như app thật (0đ)',
+      bannerBtn: 'Cài App',
+      menuSettings: 'Cài đặt',
+      menuInstallPwa: 'Cài App (PWA)',
+      pwaSheetTitle: '📲 Cài T-Lab Film (PWA)',
+      pwaSheetIntro: 'Cài trực tiếp từ trình duyệt, không cần App Store — chạy toàn màn hình, mở camera nhanh và xử lý ảnh hoàn toàn offline.',
+      pwaStep1Html: '<strong>iPhone / iPad (Safari):</strong> Bấm nút <strong>Share</strong> (ô vuông có mũi tên lên ⎋) ở thanh dưới cùng → cuộn xuống chọn <strong>Add to Home Screen (Thêm vào MH chính)</strong> → bấm <strong>Add</strong>.',
+      pwaStep2Html: '<strong>Android (Chrome):</strong> Bấm biểu tượng menu <strong>⋮</strong> góc trên phải → chọn <strong>Install app (Cài đặt ứng dụng)</strong> hoặc <strong>Add to Home screen</strong>.',
+      pwaNativeBtn: '📲 Cài đặt ngay',
+      pwaDoneBtn: 'Đã hiểu',
+    },
+    en: {
+      settingsTitle: '⚙ Settings',
+      langTitle: 'Language / Ngôn ngữ',
+      infoTitle: 'App',
+      pwaLabel: '📲 How to install the App on your Home Screen (PWA)',
+      langNote: 'Applies to Settings and the install guide.',
+      metaNote: 'T-Lab Film · 35mm & 120 Analog Camera · 100% offline on-device processing',
+      bannerTitle: '📲 Install T-Lab Film App',
+      bannerSub: 'Full-screen & offline analog camera experience',
+      bannerBtn: 'Install',
+      menuSettings: 'Settings',
+      menuInstallPwa: 'Install App (PWA)',
+      pwaSheetTitle: '📲 Install T-Lab Film (PWA)',
+      pwaSheetIntro: 'Install straight from your browser — no App Store needed. Full-screen viewfinder, instant camera launch, and 100% offline processing.',
+      pwaStep1Html: '<strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button (square with up arrow ⎋) at the bottom bar → scroll down and choose <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.',
+      pwaStep2Html: '<strong>Android (Chrome):</strong> Tap the <strong>⋮</strong> menu icon in the top-right corner → choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
+      pwaNativeBtn: '📲 Install Now',
+      pwaDoneBtn: 'Got it',
+    }
+  };
+
+  function getAppLang() {
+    try { const v = localStorage.getItem(LANG_STORAGE_KEY); if (v === 'en' || v === 'vi') return v; } catch (_) {}
+    return 'vi';
+  }
+  function applyAppLang(lang) {
+    const code = lang === 'en' ? 'en' : 'vi';
+    const t = I18N_UI[code];
+    document.documentElement.lang = code;
+    btnLangVi?.classList.toggle('active', code === 'vi');
+    btnLangEn?.classList.toggle('active', code === 'en');
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.textContent = val; };
+    const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.innerHTML = val; };
+    setText('settingsSheetTitle', t.settingsTitle);
+    setText('settingsLangTitle', t.langTitle);
+    setText('settingsLangNote', t.langNote);
+    setText('settingsInfoTitle', t.infoTitle);
+    setText('settingsPwaLabel', t.pwaLabel);
+    setText('settingsMetaNote', t.metaNote);
+    setText('menuSettingsLabel', t.menuSettings);
+    setText('menuInstallPwaLabel', t.menuInstallPwa);
+    setText('pwaSheetTitle', t.pwaSheetTitle);
+    setText('pwaSheetIntro', t.pwaSheetIntro);
+    setHtml('pwaStep1Text', t.pwaStep1Html);
+    setHtml('pwaStep2Text', t.pwaStep2Html);
+    setText('btnNativePwaInstall', t.pwaNativeBtn);
+    setText('btnPwaDone', t.pwaDoneBtn);
+    const bt = document.querySelector('.pwa-install-banner-title'), bs = document.querySelector('.pwa-install-banner-sub'), bb = document.getElementById('btnBannerInstallPwa');
+    if (bt) bt.textContent = t.bannerTitle;
+    if (bs) bs.textContent = t.bannerSub;
+    if (bb) bb.textContent = t.bannerBtn;
+  }
+  function setAppLang(lang) {
+    const code = lang === 'en' ? 'en' : 'vi';
+    try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (_) {}
+    applyAppLang(code);
+    showToast(code === 'en' ? '🌐 Language: English' : '🌐 Ngôn ngữ: Tiếng Việt');
+  }
+  function openSettingsSheet() {
+    document.getElementById('labMenuPopover')?.classList.remove('open');
+    document.getElementById('btnLabMenu')?.setAttribute('aria-expanded', 'false');
+    applyAppLang(getAppLang());
+    document.getElementById('pwaInstallBanner')?.classList.remove('visible');
+    settingsBackdrop?.classList.add('open');
+  }
+  function closeSettingsSheet() { settingsBackdrop?.classList.remove('open'); }
+  document.getElementById('btnCamSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnTopSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnMenuSettings')?.addEventListener('click', openSettingsSheet);
+  document.getElementById('btnCloseSettingsSheet')?.addEventListener('click', closeSettingsSheet);
+  settingsBackdrop?.addEventListener('click', e => { if (e.target === settingsBackdrop) closeSettingsSheet(); });
+  document.getElementById('btnSettingsInstallPwa')?.addEventListener('click', () => {
+    closeSettingsSheet();
+    if (typeof triggerPwaInstallOrGuide === 'function') triggerPwaInstallOrGuide();
+  });
+  btnLangVi?.addEventListener('click', () => setAppLang('vi'));
+  btnLangEn?.addEventListener('click', () => setAppLang('en'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && settingsBackdrop?.classList.contains('open')) closeSettingsSheet(); });
+  applyAppLang(getAppLang());
 
   window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, state };
 })();
