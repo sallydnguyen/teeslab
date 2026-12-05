@@ -7416,7 +7416,8 @@
     <div class="sheet-backdrop" id="contactSheetBackdrop">
       <div class="sheet-card">
         <div class="sheet-head">
-          <span>🎞️ Film Roll</span>
+          <div style="display:flex;align-items:center;gap:8px;"><span>🎞️ Film Roll</span>
+            <button class="btn-pill btn-ghost" id="btnClearRollShots" type="button" style="height:26px;font-size:11px;" title="Reset the latest film roll">🔄 Reset Roll</button></div>
           <div style="display:flex;gap:6px;">
             <button class="btn-pill btn-brass" id="btnSaveAllRollShots" type="button" style="height:26px;font-size:11px;display:none;">💾 Save All</button>
             <button class="btn-pill btn-ghost" id="btnCloseContactSheet" type="button" style="height:26px;">✕</button>
@@ -7424,9 +7425,6 @@
         </div>
         <div id="clipSection" style="display:none"></div>
         <div class="contact-grid-2" id="contactSheetGrid"></div>
-        <div class="sheet-foot" style="display:flex;align-items:center;justify-content:flex-start;margin-top:12px;padding-top:10px;border-top:1px solid #222630;">
-          <button class="btn-pill btn-ghost" id="btnClearRollShots" type="button" style="height:28px;font-size:11px;" title="Reset the latest film roll">🔄 Reset Roll</button>
-        </div>
       </div>
     </div>
 
@@ -21005,7 +21003,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261204-2108';
+  const APP_BUILD = '20261205-0757';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
