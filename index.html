@@ -6882,6 +6882,14 @@
     .settings-link-row { text-decoration: none; }
     .settings-lang-note { font-size: 11px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
     .pwa-install-banner { width: max-content; }
+    /* Settings gear: one fixed spot on every tab */
+    .app-shell .cam-settings-btn, .app-shell #btnTopSettings {
+      position: fixed !important; left: 52px; top: calc(env(safe-area-inset-top, 0px) + 10px);
+      width: 24px; height: 24px; min-width: 24px; padding: 0; margin: 0; z-index: 60; font-size: 13px;
+    }
+    .app-shell .cam-settings-btn { display: inline-flex; }
+    .app-shell[data-active-tab="camera"] #btnTopSettings, .app-shell:not([data-active-tab="camera"]) .cam-settings-btn { display: none !important; }
+    .app-shell:not([data-active-tab="camera"]) .brand-info { margin-left: 34px; }
 </style>
 </head>
 <body>
@@ -21550,7 +21558,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-0445';
+  const APP_BUILD = '20261206-0451';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -21766,6 +21774,7 @@
     const code = lang === 'en' ? 'en' : 'vi';
     try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (_) {}
     applyAppLang(code);
+    viApplyAll();
     showToast(code === 'en' ? '🌐 Language: English' : '🌐 Ngôn ngữ: Tiếng Việt');
   }
   function openSettingsSheet() {
@@ -21788,7 +21797,68 @@
   btnLangVi?.addEventListener('click', () => setAppLang('vi'));
   btnLangEn?.addEventListener('click', () => setAppLang('en'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && settingsBackdrop?.classList.contains('open')) closeSettingsSheet(); });
+  /* ---- Vietnamese UI layer (English is the source language) ---- */
+  const VI_UI = {"Add": "Thêm", "All": "Tất cả", "Auto": "Tự động", "Border": "Viền", "Coffee": "Cà phê", "Custom": "Tùy chỉnh", "Everyday": "Đời thường", "Exposure": "Phơi sáng", "Gear": "Thiết bị", "Grain": "Hạt film", "Landscape": "Phong cảnh", "Light Leak": "Rò sáng", "Mix": "Hòa trộn", "Night": "Ban đêm", "Off": "Tắt", "OFF": "TẮT", "ORIGINAL": "GỐC", "Portrait": "Chân dung", "Recent": "Gần đây", "Roll": "Cuộn", "Saved": "Đã lưu", "Share": "Chia sẻ", "Tune": "Chỉnh", "Video": "Video", "Photo": "Ảnh", "Lab": "Phòng tối", "Film Strength": "Độ đậm film", "Frame & Date": "Khung & Ngày", "Film Sample": "Ảnh mẫu film", "Film Info": "Thông tin film", "Film Roll": "Cuộn film", "Samples": "Ảnh mẫu", "Double Exp.": "Phơi kép", "Double Exposure": "Phơi sáng kép", "Half Frame Layout": "Bố cục Half Frame", "Quartz Date Imprint": "In ngày kiểu quartz", "Custom stamp date": "Ngày in tùy chỉnh", "Pick date": "Chọn ngày", "Photo 2": "Ảnh 2", "Clean corner": "Góc sạch", "+ Save current combo": "+ Lưu combo hiện tại", "Copy Recipe Link": "Sao chép link công thức", "Reset Lab Tweaks": "Đặt lại chỉnh sửa", "Saved Combos": "Combo đã lưu", "SAVED COMBOS": "COMBO ĐÃ LƯU", "Double-tap to apply": "Chạm đúp để áp dụng", "SAMPLE PHOTOS · SWIPE OR TAP": "ẢNH MẪU · VUỐT HOẶC CHẠM", "Best for SLR:": "Hợp nhất với SLR:", "Lenses for SLR": "Lens cho SLR", "Pair two vertical 3:4 exposures or single frame": "Ghép hai khung dọc 3:4 hoặc một khung đơn", "Select film print border & sprocket style": "Chọn kiểu viền in & lỗ răng cưa film", "Stamps bottom-right corner on exported & previewed film": "In ngày ở góc dưới bên phải ảnh xuất và ảnh xem trước", "Standard · Half-body portrait & all genres": "Tiêu chuẩn · Chân dung nửa người & mọi thể loại", "Type K split-image + LCD shutter & ADR": "Type K split-image + màn LCD tốc độ & ADR", "EXIF: Camera, Lens, ISO & Film tags embedded": "EXIF: nhúng thẻ Camera, Lens, ISO & Film", "EXIF / Today": "EXIF / Hôm nay", "Photo Caption / Title (optional)": "Chú thích / Tiêu đề ảnh (tùy chọn)", "↺ Reset": "↺ Đặt lại", "↺ Rewind": "↺ Tua lại", "⇄ Swap": "⇄ Đổi", "✕ Remove": "✕ Xóa", "✦ Apply": "✦ Áp dụng", "◐ Histogram": "◐ Histogram", "◧ Split": "◧ Chia đôi", "⚡ FLASH": "⚡ ĐÈN FLASH", "➕ Choose Photo from Library": "➕ Chọn ảnh từ thư viện", "🎞️ Change Layer 2": "🎞️ Đổi lớp 2", "🎞️ Film Info": "🎞️ Thông tin film", "🎞️ Film Roll": "🎞️ Cuộn film", "🎞️ Roll": "🎞️ Cuộn", "💾 Save All": "💾 Lưu tất cả", "💾 Save Photo": "💾 Lưu ảnh", "💾 Save Photo & Film Info": "💾 Lưu ảnh & thông tin film", "📋 Copy Info": "📋 Chép thông tin", "🔄 Reset Roll": "🔄 Reset cuộn", "🖼️ Add Photo": "🖼️ Thêm ảnh", "🗑 Delete": "🗑 Xóa", "WIND ↻": "LÊN CÒ ↻", "ZOOM": "ZOOM", "Add a caption or name for Photos…": "Thêm chú thích hoặc tên cho ảnh…", "Add or replace Half Frame 2/2 (Right)": "Thêm hoặc thay khung Half Frame 2/2 (Phải)", "Add or switch photo": "Thêm hoặc đổi ảnh", "Add photo": "Thêm ảnh", "Adjust ISO (Push / Pull film)": "Chỉnh ISO (Push / Pull film)", "Adjust Layer 2 exposure mix": "Chỉnh độ hòa trộn lớp 2", "Apply recommended Lens & Film for this body": "Áp dụng Lens & Film đề xuất cho máy này", "Auto Focus — tap to return to AF": "Lấy nét tự động — chạm để về AF", "Clear search": "Xóa tìm kiếm", "Close picker": "Đóng bảng chọn", "Close preview": "Đóng xem trước", "Close viewer": "Đóng trình xem", "Copy shareable recipe link": "Sao chép link công thức", "Cycle film border": "Đổi viền film", "Delete photo from Film Roll": "Xóa ảnh khỏi cuộn film", "Delete photo from roll": "Xóa ảnh khỏi cuộn", "Delete this photo from Film Roll": "Xóa ảnh này khỏi cuộn film", "Discard Double Exposure 1/2": "Bỏ phơi kép 1/2", "Discard first half": "Bỏ nửa đầu", "Dismiss": "Bỏ qua", "Double Exposure — blend two photos": "Phơi kép — trộn hai ảnh", "Double Exposure — expose twice on one frame": "Phơi kép — chụp hai lần trên một khung", "Double exposure mix": "Độ trộn phơi kép", "Double-tap to clear Light Leak": "Chạm đúp để xóa rò sáng", "Double-tap to reset Exposure": "Chạm đúp để đặt lại phơi sáng", "Double-tap to reset Grain": "Chạm đúp để đặt lại hạt", "Double-tap to reset Strength": "Chạm đúp để đặt lại độ đậm", "Edit in Lab": "Chỉnh trong Phòng tối", "Exposure compensation": "Bù sáng", "Film advance lever — tap/swipe to wind, hold for Auto-Wind": "Cần lên film — chạm/vuốt để lên, giữ để tự động", "Film grain": "Hạt film", "Film sample photo preview": "Xem trước ảnh mẫu film", "Film strength": "Độ đậm film", "Frame counter": "Bộ đếm khung", "Front / rear camera": "Camera trước / sau", "Hide camera, lens and film controls": "Ẩn điều khiển camera, lens và film", "Show camera, lens and film controls": "Hiện điều khiển camera, lens và film", "Hold photo to view Original": "Giữ ảnh để xem bản gốc", "Jump to Lens options": "Tới lựa chọn Lens", "Jump to matching Films": "Tới các Film phù hợp", "Lab tools": "Công cụ Phòng tối", "Lens focal length and aperture rings": "Vòng tiêu cự và khẩu độ", "Lens focal, manual focus and aperture rings": "Vòng tiêu cự, lấy nét tay và khẩu độ", "Light leak intensity": "Cường độ rò sáng", "Loaded film stock — tap to change": "Film đang nạp — chạm để đổi", "More Lab options": "Thêm tùy chọn", "More options": "Thêm tùy chọn", "Next body": "Máy tiếp", "Next film": "Film tiếp", "Next lens": "Lens tiếp", "Next photo": "Ảnh tiếp", "Next sample": "Mẫu tiếp", "Open Lab darkroom": "Mở Phòng tối", "Open film roll": "Mở cuộn film", "Photo source": "Nguồn ảnh", "Pick a Film Roll shot as base frame 1/2": "Chọn ảnh trong cuộn làm khung nền 1/2", "Previous body": "Máy trước", "Previous film": "Film trước", "Previous lens": "Lens trước", "Previous photo": "Ảnh trước", "Previous sample": "Mẫu trước", "Remove Double Exposure Layer 2": "Xóa lớp 2 phơi kép", "Replace Double Exposure Layer 2": "Thay lớp 2 phơi kép", "Replace Half Frame 1/2 (Left)": "Thay khung Half Frame 1/2 (Trái)", "Reset Lab adjustments to default": "Đặt lại chỉnh sửa về mặc định", "Reset the latest film roll": "Reset cuộn film mới nhất", "Rewind and load next roll": "Tua lại và nạp cuộn mới", "Rotate 90° clockwise": "Xoay 90° theo chiều kim đồng hồ", "Rotate 90° counter-clockwise": "Xoay 90° ngược chiều kim đồng hồ", "Save edited photo": "Lưu ảnh đã chỉnh", "Save photo": "Lưu ảnh", "Search film: name, ISO, brand…": "Tìm film: tên, ISO, hãng…", "Search films": "Tìm film", "Settings": "Cài đặt", "Swap Double Exposure layers": "Đổi chỗ các lớp phơi kép", "Swap Layer 1 & Layer 2": "Đổi lớp 1 & lớp 2", "Swap Left & Right frames": "Đổi khung Trái & Phải", "Swap Left and Right frames": "Đổi khung Trái & Phải", "Switch between 1-frame and paired 2-frame diptych": "Chuyển giữa 1 khung và cặp 2 khung", "Switch between Prime & Pro Zoom lenses": "Chuyển giữa lens Prime & Zoom", "Switch front or rear camera": "Đổi camera trước/sau", "Take photo": "Chụp ảnh", "Tap to expand Aperture / Focus / Shutter dials": "Chạm để mở các vòng Khẩu độ / Lấy nét / Tốc độ", "Tap to open Body list · Swipe to cycle": "Chạm để mở danh sách Máy · Vuốt để đổi", "Tap to open Film list · Swipe to cycle": "Chạm để mở danh sách Film · Vuốt để đổi", "Tap to open Gear tab": "Chạm để mở tab Thiết bị", "Tap to open Lens list · Swipe to cycle": "Chạm để mở danh sách Lens · Vuốt để đổi", "Tap to reset EV": "Chạm để đặt lại EV", "Tap to toggle all 12 · Swipe left/right to switch sample": "Chạm để bật/tắt cả 12 · Vuốt trái/phải để đổi mẫu", "Toggle 2-in-1 Half Frame diptych or single frame": "Bật/tắt Half Frame 2-in-1 hoặc khung đơn", "Toggle AE Lock": "Bật/tắt khóa AE", "Toggle Exposure Compensation slider": "Bật/tắt thanh bù sáng", "Toggle Flash": "Bật/tắt flash", "Video mode": "Chế độ video", "Wind film (hold for Auto-Wind)": "Lên film (giữ để tự động)", "Install T-Lab Film App": "Cài app T-Lab Film"};
+  const VI_TOAST = {"Could not load photo from Film Roll": "Không tải được ảnh từ cuộn film", "Camera is not ready yet": "Camera chưa sẵn sàng", "Video recording is not supported in this browser": "Trình duyệt này không hỗ trợ quay video", "Mic unavailable — recording without sound": "Không có mic — quay không có tiếng", "Could not start recording": "Không bắt đầu quay được", "Recording failed — no video was captured": "Quay thất bại — không có video", "Storage is full — clip not saved": "Bộ nhớ đầy — chưa lưu clip", "Could not save this clip": "Không lưu được clip này", "Save cancelled": "Đã hủy lưu", "✅ Clip ready — tap Save again to save to Photos": "✅ Clip sẵn sàng — chạm Lưu lần nữa để lưu vào Ảnh", "Clip downloaded": "Đã tải clip", "Clip deleted": "Đã xóa clip", "Could not delete this clip": "Không xóa được clip này", "🎬 Video mode — shutter starts/stops recording": "🎬 Chế độ video — nút chụp bắt đầu/dừng quay", "📷 Photo mode": "📷 Chế độ ảnh", "Controls hidden — tap the gap again to show": "Đã ẩn điều khiển — chạm khoảng trống để hiện", "Controls shown": "Đã hiện điều khiển", "🔋 Camera paused (idle) — tap to resume": "🔋 Camera tạm dừng (không dùng) — chạm để tiếp tục", "🌙 Shutter OPEN (Time) — Tap shutter again to close & capture": "🌙 Cửa trập MỞ (Time) — chạm nút chụp lần nữa để đóng & chụp", "🎞️ 1/2 saved — Ready for frame 2/2": "🎞️ Đã lưu 1/2 — sẵn sàng khung 2/2", "Double Exp. · Shot 1/2 captured — Compose shot 2/2": "Phơi kép · Đã chụp 1/2 — hãy chụp 2/2", "Could not process this shot": "Không xử lý được ảnh này", "Could not open the original photo": "Không mở được ảnh gốc", "Could not delete this photo": "Không xóa được ảnh này", "✅ Photo ready — tap Save again to save to Photos": "✅ Ảnh sẵn sàng — chạm Lưu lần nữa để lưu vào Ảnh", "Image downloaded": "Đã tải ảnh", "Could not save this photo": "Không lưu được ảnh này", "No completed roll photos to save": "Chưa có ảnh nào của cuộn đã hoàn thành để lưu", "Could not save roll photos": "Không lưu được ảnh của cuộn", "🎞️ Base 1/2 loaded — Take shot 2/2": "🎞️ Đã nạp khung nền 1/2 — chụp 2/2", "Double Exp. · Layer 2 loaded": "Phơi kép · Đã nạp lớp 2", "🎞️ Photo 2/2 loaded into Half Frame": "🎞️ Đã nạp ảnh 2/2 vào Half Frame", "Photo loaded": "Đã nạp ảnh", "❌ Unsupported image format": "❌ Định dạng ảnh không được hỗ trợ", "❌ Could not read the image file": "❌ Không đọc được tệp ảnh", "Could not save to Photos album": "Không lưu được vào album Ảnh", "✅ Photo ready — tap “Save to Photos”": "✅ Ảnh sẵn sàng — chạm “Lưu vào Ảnh”", "⏳ Preparing photo with film info...": "⏳ Đang chuẩn bị ảnh kèm thông tin film...", "❌ Could not process this image": "❌ Không xử lý được ảnh này", "❌ Could not create image file": "❌ Không tạo được tệp ảnh", "📋 Film info copied": "📋 Đã chép thông tin film", "🔗 Recipe link copied!": "🔗 Đã chép link công thức!", "🔗 Recipe link updated in URL": "🔗 Đã cập nhật link công thức trên URL", "⇄ Swapped Double Exposure layers": "⇄ Đã đổi chỗ các lớp phơi kép", "🎞️ Removed Double Exposure layer": "🎞️ Đã xóa lớp phơi kép", "↺ Returned to initial settings": "↺ Đã về cài đặt ban đầu", "⇄ Swapped Half Frame 1/2 & 2/2": "⇄ Đã đổi Half Frame 1/2 & 2/2", "Half frame #1 discarded": "Đã bỏ khung #1", "🎞️ Roll full — Save All or Rewind first": "🎞️ Cuộn đã đầy — hãy Lưu tất cả hoặc Tua lại", "Double Exposure ON — Take 2 shots or pick from Roll": "Phơi kép BẬT — chụp 2 ảnh hoặc chọn từ cuộn", "Double Exposure OFF": "Phơi kép TẮT", "Double exposure shot 1/2 discarded": "Đã bỏ ảnh phơi kép 1/2", "EV reset to 0.0": "Đã đặt EV về 0.0", "🎞️ Simulated sample viewfinder": "🎞️ Kính ngắm mô phỏng (ảnh mẫu)", "Stop recording before switching camera": "Hãy dừng quay trước khi đổi camera", "Could not reset roll photos": "Không reset được ảnh trong cuộn", "🔗 Applied shared film recipe": "🔗 Đã áp dụng công thức được chia sẻ", "⚡ Flash: OFF": "⚡ Flash: TẮT", "⚡ Flash: ON (Direct fill burst)": "⚡ Flash: BẬT", "⚡ Auto-Wind: ON": "⚡ Tự động lên film: BẬT", "🖐️ Manual Film Wind: ON": "🖐️ Lên film bằng tay: BẬT", "🖐️ Manual Focus (MF) — drag focus ring": "🖐️ Lấy nét tay (MF) — kéo vòng lấy nét", "📷 Fixed Focus (1.5m–∞)": "📷 Lấy nét cố định (1.5m–∞)", "💡 Illuminator OFF": "💡 Đèn kính ngắm TẮT", "💡 PnS Viewfinder Illuminator ON": "💡 Đèn kính ngắm PnS BẬT", "⏱️ Shutter: Auto (A)": "⏱️ Tốc độ: Tự động (A)"};
+  const VI_BASE = { Portrait:'Chân dung', Everyday:'Đời thường', Landscape:'Phong cảnh', Night:'Ban đêm', Recent:'Gần đây', All:'Tất cả', Instax:'Instax', 'Film Roll':'Cuộn film', Samples:'Ảnh mẫu' };
+  const viKeyCache = new Map();
+  function viTr(str) {
+    if (!str) return null;
+    const core = str.replace(/\s+/g, ' ').trim();
+    if (!core) return null;
+    let out = VI_UI[core];
+    if (!out) {
+      let m = core.match(/^(.+?) \((\d+)\)$/) || core.match(/^(.+?) \((\d+)$/);
+      if (m && VI_BASE[m[1]]) out = VI_BASE[m[1]] + ' (' + m[2] + (core.endsWith(')') ? ')' : '');
+      else if ((m = core.match(/^Roll #(\d+) full$/))) out = 'Cuộn #' + m[1] + ' đã đầy';
+      else if ((m = core.match(/^Strength (\d+)%$/))) out = 'Độ đậm ' + m[1] + '%';
+    }
+    if (!out) return null;
+    const lead = str.match(/^\s*/)[0], trail = str.match(/\s*$/)[0];
+    return lead + out + trail;
+  }
+  const viOrig = new WeakMap();
+  function viApplyNode(node, vi) {
+    if (node.nodeType === 3) {
+      const rec = viOrig.get(node);
+      const cur = node.nodeValue;
+      if (vi) {
+        if (rec && rec.vi === cur) return;
+        const out = viTr(cur);
+        if (out && out !== cur) { viOrig.set(node, { en: cur, vi: out }); node.nodeValue = out; }
+      } else if (rec && rec.vi === cur) { node.nodeValue = rec.en; viOrig.delete(node); }
+    } else if (node.nodeType === 1) {
+      if (/^(SCRIPT|STYLE|SVG|CANVAS|TEXTAREA|INPUT)$/i.test(node.tagName) && node.tagName.toUpperCase() !== 'INPUT') return;
+      ['title', 'aria-label', 'placeholder'].forEach(a => {
+        const key = 'data-en-' + a;
+        const val = node.getAttribute && node.getAttribute(a);
+        if (val == null) return;
+        if (vi) {
+          const out = viTr(val);
+          if (out && out !== val) { if (!node.hasAttribute(key)) node.setAttribute(key, val); node.setAttribute(a, out); }
+        } else if (node.hasAttribute(key)) { node.setAttribute(a, node.getAttribute(key)); node.removeAttribute(key); }
+      });
+      node.childNodes.forEach(ch => viApplyNode(ch, vi));
+    }
+  }
+  let viBusy = false;
+  function viApplyAll() {
+    viBusy = true;
+    try { viApplyNode(document.body, getAppLang() === 'vi'); } finally { viBusy = false; }
+  }
+  let viTimer = 0;
+  new MutationObserver(muts => {
+    if (viBusy || getAppLang() !== 'vi') return;
+    clearTimeout(viTimer);
+    viTimer = setTimeout(viApplyAll, 250);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'placeholder'] });
+  const _showToastBase = showToast;
+  showToast = function (msg) {
+    if (getAppLang() === 'vi' && typeof msg === 'string' && VI_TOAST[msg]) msg = VI_TOAST[msg];
+    return _showToastBase(msg);
+  };
   applyAppLang(getAppLang());
+  viApplyAll();
 
   window.__TEES_LAB = { FILM_STOCKS, POPULAR_BEST_FILM_IDS, FILM_GUIDE_META, FILM_SAMPLE_PHOTOS, describeFilmProcess, openFilmInfoForStock, closeFilmInfoSheet, openComboPicker, renderComboPickerSheet, renderContactSheet, openPhotoViewer, closePhotoViewer, state };
 })();
