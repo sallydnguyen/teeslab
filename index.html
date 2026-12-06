@@ -7049,7 +7049,6 @@
           <div class="stage-tools-left">
             <button class="stage-tool-pill stage-tool-icon" id="btnLabUndo" type="button" title="Undo" aria-label="Undo" disabled>↶</button>
             <button class="stage-tool-pill stage-tool-icon" id="btnLabRedo" type="button" title="Redo" aria-label="Redo" disabled>↷</button>
-            <button class="stage-tool-pill" id="btnLabBefore" type="button" title="Hold to see the original (Before)" aria-label="Hold to see the original">👁 Before</button>
             <button class="stage-tool-pill" id="btnToggleSplit" type="button">◧ Split</button>
             <button class="stage-tool-pill" id="btnToggleHistogram" type="button" aria-expanded="false">◐ Histogram</button>
           </div>
@@ -22197,7 +22196,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-0655';
+  const APP_BUILD = '20261207-0710';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
