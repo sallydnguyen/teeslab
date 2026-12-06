@@ -12898,7 +12898,10 @@
     // 3. Film Stocks Track (auto-filtered by body format 135/120, then by scene/use-case, B&W, Instax, or Recent)
     const validFilmFilters = new Set(['all', 'fav', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'bw', 'instax']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
-    const filteredFilms = favFirst(applyFilmSearch(getFilmsByFilter(state.filmBrandFilter, body.id)));
+    // The scene/fav/recent chips are hidden in the compact camera picker, so a filter left over from the Lab tab must not silently hide films here.
+    const pkPills = document.getElementById('filmBrandPills');
+    const pkFilter = (pkPills && pkPills.offsetHeight > 0) ? state.filmBrandFilter : 'all';
+    const filteredFilms = favFirst(applyFilmSearch(getFilmsByFilter(pkFilter, body.id)));
     const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
     document.getElementById('pickerFilmCount').innerHTML = `<strong>${String(filmIdx).padStart(2, '0')}</strong>/${filteredFilms.length}`;
 
@@ -12933,7 +12936,7 @@
 
     const filmTrack = document.getElementById('pickerFilmTrack');
     const recentSig = state.filmBrandFilter === 'recent' ? `|${(state.recentFilmIds || []).join(',')}` : '';
-    const filterKey = `${state.filmBrandFilter}|${body.id}|${lens.id}${recentSig}|q:${filmSearchQuery}|f:${favFilmSig()}`;
+    const filterKey = `${pkFilter}|${body.id}|${lens.id}${recentSig}|q:${filmSearchQuery}|f:${favFilmSig()}`;
     if (filmTrack.dataset.filterKey !== filterKey) {
       filmTrack.dataset.filterKey = filterKey;
       filmTrack.innerHTML = '';
@@ -21968,7 +21971,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-1622';
+  const APP_BUILD = '20261206-2203';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
