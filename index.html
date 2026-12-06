@@ -17920,31 +17920,28 @@
     clearTimeout(ctlIdleTimer);
     ctlIdleTimer = setTimeout(() => {
       const shell = document.querySelector('.app-shell');
-      if (shell && !shell.classList.contains('picker-open')) v.classList.add('ctl-idle');
-    }, 3500);
+      if (shell && !shell.classList.contains('picker-open')) {
+        v.classList.add('ctl-idle');
+        // Landscape: also fold the camera / lens / film cards away (same as the arrow); the arrow brings them back.
+        if (window.matchMedia('(orientation: landscape) and (max-height: 580px)').matches && shell.dataset.activeTab === 'camera') window.__tlabSetGearCollapsed?.(true, false);
+      }
+    }, 5000);
   }
   ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, pokeCamControls, { capture: true, passive: true }));
   pokeCamControls();
   // Landscape: tap the empty black gap of the right-hand bar (between Roll, shutter, Video) to hide / show the floating groups.
-  document.querySelector('.bottom-nav')?.addEventListener('click', e => {
-    if (e.target !== e.currentTarget) return;
-    if (!window.matchMedia('(orientation: landscape) and (max-height: 580px)').matches) return;
-    const v = document.getElementById('view-camera');
-    if (!v || document.querySelector('.app-shell')?.dataset.activeTab !== 'camera') return;
-    const hidden = v.classList.toggle('ctl-hidden');
-    showToast(hidden ? 'Controls hidden — tap the gap again to show' : 'Controls shown');
-  });
+  // (Tap-the-gap hide was replaced by the arrow button + 5 s auto-hide below.)
 
   (function wireGearCollapse() {
     const btn = document.getElementById('btnGearCollapse');
     const v = document.getElementById('view-camera');
     if (!btn || !v) return;
     const KEY = 'tlab_gear_collapsed';
-    const apply = c => {
+    const apply = (c, persist = true) => {
       v.classList.toggle('gear-collapsed', c);
       btn.setAttribute('aria-expanded', c ? 'false' : 'true');
       btn.setAttribute('aria-label', c ? 'Show camera, lens and film controls' : 'Hide camera, lens and film controls');
-      try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) {}
+      if (persist) try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) {}
       try { if (typeof layoutViewfinderStage === 'function') layoutViewfinderStage(); } catch (e) {}
     };
     let init = false;
@@ -17955,6 +17952,7 @@
       if (c && typeof closeComboPicker === 'function') { try { closeComboPicker(); } catch (e) {} }
       apply(c);
     });
+    window.__tlabSetGearCollapsed = apply;
   })();
 
   function resetCameraIdleTimer() {
@@ -21918,7 +21916,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-1509';
+  const APP_BUILD = '20261206-1552';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
