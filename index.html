@@ -8237,6 +8237,21 @@
   };
 
 
+  // Live-view crop = real focal length (35mm-equivalent) / native phone camera (~26mm equiv).
+  // 28mm -> 1.08x, 35mm -> 1.35x, 50mm -> 1.92x, 85mm -> 3.27x. Format factors: half-frame 1.44, 6x6 0.55, instax 0.56.
+  const PHONE_BASE_EQ_MM = 26;
+  window.__tlabFocal = FOCAL_OPTIONS_BY_MODE;
+  const MODE_EQ_FACTOR = { 'half-frame': 1.44, 'hasselblad-500cm': 0.55, instax: 0.56 };
+  function tlabCropZoomFor(mm, factor) { return Math.max(1, Math.round((Number(mm) || 50) * (factor || 1) / PHONE_BASE_EQ_MM * 100) / 100); }
+  Object.keys(FOCAL_OPTIONS_BY_MODE).forEach(modeId => {
+    (FOCAL_OPTIONS_BY_MODE[modeId] || []).forEach(l => {
+      const f = l.isFormatLens ? 0.55 : (MODE_EQ_FACTOR[modeId] || 1);
+      l.eqFactor = f;
+      l.cropZoom = tlabCropZoomFor(l.mm, f);
+      if (Array.isArray(l.zoomAnchors)) l.zoomAnchors.forEach(a => { if (a && a.mm) a.cropZoom = tlabCropZoomFor(a.mm, f); });
+    });
+  });
+
   const FILM_STOCKS = [
     // Kodak (alphabetical)
     { id: 'kodak-colorplus-200', vibe: null, brand: 'kodak', brandLabel: 'KODAK', name: 'ColorPlus 200', subtitle: 'Soft vintage sand · Crisp contrast', iso: 200, edgeCode: 'KODAK 200 VR PLUS  09', matrix: [1.02,0.02,-0.01,0.01,1.00,-0.01,-0.02,0.01,0.96], shadowTint: [2,3,-2], midTint: [7,5,-5], highlightTint: [11,8,-5], foliageShift: {gBoost:-3,bShift:-5,rShift:8,satScale:0.88}, skyShift: {cyanBoost:10,bDepth:1}, redHueShift: -5, skinWarmth: 5, vibrance: -0.07, skinProtect: 0.84, saturation: 0.91, contrast: 1.09, blackLift: 0.027, grainBase: 24, grainSize: 1.00, halationBase: 14, isBW: false },
@@ -11276,9 +11291,9 @@
       const zMax = lens.zoomMax || 70;
       const zMid = Math.round((zMin + zMax) * 0.5);
       const defaultAnchors = [
-        { mm: zMin, cropZoom: 1.0, minF: lens.minF || 2.8, apertureEV: 0.04, dofStrength: 0.52, dofRadius: 0.48, barrelDistort: 0.010, bloomBase: 17, vignetteBase: 18, chromaticAb: 0.16, edgeSoft: 0.015, skinFlatter: lens.skinFlatter ?? 0.02 },
-        { mm: zMid, cropZoom: 1.6, minF: ((lens.minF || 2.8) + (lens.zoomMaxMinF ?? (lens.minF || 2.8))) * 0.5, apertureEV: 0.02, dofStrength: 0.68, dofRadius: 0.38, barrelDistort: 0.003, bloomBase: 18, vignetteBase: 18, chromaticAb: 0.14, edgeSoft: 0.014, skinFlatter: lens.skinFlatter ?? 0.05 },
-        { mm: zMax, cropZoom: 2.2, minF: lens.zoomMaxMinF ?? (lens.minF || 2.8), apertureEV: 0.00, dofStrength: 0.80, dofRadius: 0.32, barrelDistort: 0.000, bloomBase: 20, vignetteBase: 19, chromaticAb: 0.14, edgeSoft: 0.014, skinFlatter: lens.skinFlatter ?? 0.08 }
+        { mm: zMin, cropZoom: tlabCropZoomFor(zMin, lens.eqFactor), minF: lens.minF || 2.8, apertureEV: 0.04, dofStrength: 0.52, dofRadius: 0.48, barrelDistort: 0.010, bloomBase: 17, vignetteBase: 18, chromaticAb: 0.16, edgeSoft: 0.015, skinFlatter: lens.skinFlatter ?? 0.02 },
+        { mm: zMid, cropZoom: tlabCropZoomFor(zMid, lens.eqFactor), minF: ((lens.minF || 2.8) + (lens.zoomMaxMinF ?? (lens.minF || 2.8))) * 0.5, apertureEV: 0.02, dofStrength: 0.68, dofRadius: 0.38, barrelDistort: 0.003, bloomBase: 18, vignetteBase: 18, chromaticAb: 0.14, edgeSoft: 0.014, skinFlatter: lens.skinFlatter ?? 0.05 },
+        { mm: zMax, cropZoom: tlabCropZoomFor(zMax, lens.eqFactor), minF: lens.zoomMaxMinF ?? (lens.minF || 2.8), apertureEV: 0.00, dofStrength: 0.80, dofRadius: 0.32, barrelDistort: 0.000, bloomBase: 20, vignetteBase: 19, chromaticAb: 0.14, edgeSoft: 0.014, skinFlatter: lens.skinFlatter ?? 0.08 }
       ];
       const anchors = Array.isArray(lens.zoomAnchors) && lens.zoomAnchors.length >= 2 ? lens.zoomAnchors : defaultAnchors;
       const zMm = Math.max(zMin, Math.min(zMax, Number(state.zoomFocalMm) || lens.mm || zMid));
@@ -21916,7 +21931,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-1552';
+  const APP_BUILD = '20261206-1602';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
