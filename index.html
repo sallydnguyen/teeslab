@@ -6931,6 +6931,7 @@
     .cam-vf-box.vf-fill .vf-bottom-hud { bottom: calc(var(--vf-bezel, 0px) + 6px); }
     .vf-dial-arrow { display: none; }
     .cam-vf-box.vf-max .vf-bottom-hud { display: none; }
+    .app-shell.picker-open .vf-dial-arrow, .app-shell.picker-open .gear-collapse-btn { display: none !important; }
     @media (orientation: portrait) and (max-width: 819px) {
       .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex; position: absolute; right: 8px; bottom: calc(var(--vf-bezel, 0px) + 44px); z-index: 6; width: 56px; height: 22px; align-items: center; justify-content: center; padding: 0; border-radius: 11px; cursor: pointer; background: rgba(8,10,14,0.6); color: var(--cyan, #22d3ee); border: 1px solid rgba(34,211,238,0.45); font-size: 20px; line-height: 1; -webkit-tap-highlight-color: transparent; }
       .cam-vf-box.vf-max .vf-dial-arrow { bottom: calc(var(--vf-bezel, 0px) + 8px); }
@@ -21971,7 +21972,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-2203';
+  const APP_BUILD = '20261206-2225';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
