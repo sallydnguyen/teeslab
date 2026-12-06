@@ -21771,6 +21771,23 @@
       syncLensBarrelWidgets();
     });
   });
+  // Auto-hide the DIAL bar after 3s without touching it (portrait + landscape)
+  (function wireBarrelAutoHide() {
+    const barrel = document.getElementById('camLensBarrel');
+    const pill = document.getElementById('camBarrelTogglePill');
+    if (!barrel || !pill) return;
+    let t = null;
+    const stop = () => { if (t) { clearTimeout(t); t = null; } };
+    const arm = () => {
+      stop();
+      if (!barrel.classList.contains('is-expanded')) return;
+      t = setTimeout(() => { t = null; if (barrel.classList.contains('is-expanded')) pill.click(); }, 3000);
+    };
+    new MutationObserver(arm).observe(barrel, { attributes: true, attributeFilter: ['class'] });
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'input', 'keydown'].forEach(ev =>
+      barrel.addEventListener(ev, arm, { passive: true, capture: true }));
+    document.getElementById('btnDialArrow')?.addEventListener('click', arm);
+  })();
   document.getElementById('btnVfZoomModeToggle')?.addEventListener('click', () => {
     const focals = getModeFocals(state.bodyId);
     const zooms = focals.filter(f => f.isZoom);
@@ -22180,7 +22197,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-0640';
+  const APP_BUILD = '20261207-0655';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
