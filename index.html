@@ -5057,12 +5057,14 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 54px;
-      background: rgba(16, 20, 28, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e5e7eb;
-      font-size: 28px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50% !important;
+      background: rgba(16, 20, 28, 0.55);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      font-size: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5088,9 +5090,9 @@
       pointer-events: none;
     }
     .lab-photo-nav {
-      width: 28px;
-      height: 40px;
-      font-size: 22px;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
       opacity: 0.68;
       z-index: 6;
     }
@@ -6936,7 +6938,8 @@
     .settings-opt-label { font-size: 12px; color: #e2e8f0; }
     .settings-opt-switch { width: 100%; }
     .settings-opt-switch .settings-lang-btn { padding-left: 10px; padding-right: 10px; }
-    .stage-tool-icon { min-width: 34px; padding-left: 8px; padding-right: 8px; font-size: 15px; line-height: 1; }
+    .stage-tool-icon { min-width: 34px; padding-left: 8px; padding-right: 8px; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .stage-tool-icon svg { display: block; }
     .stage-tool-pill:disabled { opacity: 0.35; pointer-events: none; }
     #btnLabBefore { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     #btnLabBefore.holding { background: rgba(212,168,83,0.22); border-color: var(--cyan, #d4a853); color: var(--cyan-bright, #f3d28a); }
@@ -7028,7 +7031,7 @@
     <main id="view-darkroom" class="view-section">
       <div class="stage-area" id="previewDropZone">
         <div class="stage-photo-slot" id="stagePhotoSlot">
-          <button class="photo-viewer-nav lab-photo-nav btn-prev" id="btnLabPhotoPrev" type="button" title="Previous photo" aria-label="Previous photo">‹</button>
+          <button class="photo-viewer-nav lab-photo-nav btn-prev" id="btnLabPhotoPrev" type="button" title="Previous photo" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
           <div class="stage-photo-wrap" id="stagePhotoWrap">
             <div class="canvas-stack" id="canvasStack" title="Hold photo to view Original">
               <canvas id="previewCanvas"></canvas>
@@ -7041,14 +7044,14 @@
               <div class="hold-badge" id="holdCompareBadge">ORIGINAL</div>
             </div>
           </div>
-          <button class="photo-viewer-nav lab-photo-nav btn-next" id="btnLabPhotoNext" type="button" title="Next photo" aria-label="Next photo">›</button>
+          <button class="photo-viewer-nav lab-photo-nav btn-next" id="btnLabPhotoNext" type="button" title="Next photo" aria-label="Next photo"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
 
         <!-- Under-photo action bar (below photo, zero overlap) -->
         <div class="stage-tools-bar" id="stageToolsBar">
           <div class="stage-tools-left">
-            <button class="stage-tool-pill stage-tool-icon" id="btnLabUndo" type="button" title="Undo" aria-label="Undo" disabled>↶</button>
-            <button class="stage-tool-pill stage-tool-icon" id="btnLabRedo" type="button" title="Redo" aria-label="Redo" disabled>↷</button>
+            <button class="stage-tool-pill stage-tool-icon" id="btnLabUndo" type="button" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+            <button class="stage-tool-pill stage-tool-icon" id="btnLabRedo" type="button" title="Redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
             <button class="stage-tool-pill" id="btnToggleSplit" type="button">◧ Split</button>
             <button class="stage-tool-pill" id="btnToggleHistogram" type="button" aria-expanded="false">◐ Histogram</button>
           </div>
@@ -7947,9 +7950,9 @@
         <button class="photo-viewer-close" id="btnCloseFilmSampleLb" type="button" title="Close preview">✕</button>
       </div>
       <div class="film-sample-lb-stage" id="filmSampleLbStage">
-        <button class="photo-viewer-nav btn-prev" id="btnFilmSamplePrev" type="button" aria-label="Previous sample">‹</button>
+        <button class="photo-viewer-nav btn-prev" id="btnFilmSamplePrev" type="button" aria-label="Previous sample"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
         <img id="filmSampleLbImg" alt="Real film sample photo" />
-        <button class="photo-viewer-nav btn-next" id="btnFilmSampleNext" type="button" aria-label="Next sample">›</button>
+        <button class="photo-viewer-nav btn-next" id="btnFilmSampleNext" type="button" aria-label="Next sample"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
       </div>
       <div class="film-sample-lb-bot">
         <div style="min-width:0;">
@@ -7996,11 +7999,11 @@
           <button class="photo-viewer-close" id="btnClosePhotoViewer" type="button" title="Close viewer">✕</button>
         </div>
         <div class="photo-viewer-stage" id="photoViewerStage">
-          <button class="photo-viewer-nav btn-prev" id="btnViewerPrev" type="button" aria-label="Previous photo">‹</button>
+          <button class="photo-viewer-nav btn-prev" id="btnViewerPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
           <div class="photo-viewer-img-wrap" id="photoViewerImgWrap">
             <img id="photoViewerImg" class="photo-viewer-img" alt="Film roll photo" />
           </div>
-          <button class="photo-viewer-nav btn-next" id="btnViewerNext" type="button" aria-label="Next photo">›</button>
+          <button class="photo-viewer-nav btn-next" id="btnViewerNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
         <div class="photo-viewer-exif" id="photoViewerExifBar"></div>
         <div class="photo-viewer-botbar">
@@ -22196,7 +22199,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-0710';
+  const APP_BUILD = '20261207-0725';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
