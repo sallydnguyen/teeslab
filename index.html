@@ -7997,6 +7997,17 @@
             </div>
           </div>
           <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsPhoneEqLabel">Tiêu cự camera điện thoại</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-phoneeq="23">23</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="24">24</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="25">25</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="26">26</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="28">28</button>
+            </div>
+            <div class="settings-lang-note" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
+          </div>
+          <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsGridLabel">Lưới ngắm (1/3)</span>
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-grid="off" id="btnGridOff">Off</button>
@@ -8244,19 +8255,29 @@
 
 
   // Live-view crop = real focal length (35mm-equivalent) / native phone camera (~26mm equiv).
-  // 28mm -> 1.08x, 35mm -> 1.35x, 50mm -> 1.92x, 85mm -> 3.27x. Format factors: half-frame 1.44, 6x6 0.55, instax 0.56.
-  const PHONE_BASE_EQ_MM = 26;
+  // e.g. with a 24mm phone: 50mm -> 2.08x. Format factors: half-frame 1.44, 6x6 0.55, instax 0.56.
+  // Native FOV of THIS phone's main camera (35mm-equiv mm). User-selectable in Settings so a 50mm lens is a true 50mm field of view.
+  let PHONE_BASE_EQ_MM = 24;
+  try { const pe = parseFloat(localStorage.getItem('tlab_phone_eq')); if (pe >= 20 && pe <= 32) PHONE_BASE_EQ_MM = pe; } catch (_) {}
   window.__tlabFocal = FOCAL_OPTIONS_BY_MODE;
   const MODE_EQ_FACTOR = { 'half-frame': 1.44, 'hasselblad-500cm': 0.55, instax: 0.56 };
   function tlabCropZoomFor(mm, factor) { return Math.max(1, Math.round((Number(mm) || 50) * (factor || 1) / PHONE_BASE_EQ_MM * 100) / 100); }
-  Object.keys(FOCAL_OPTIONS_BY_MODE).forEach(modeId => {
-    (FOCAL_OPTIONS_BY_MODE[modeId] || []).forEach(l => {
-      const f = l.isFormatLens ? 0.55 : (MODE_EQ_FACTOR[modeId] || 1);
-      l.eqFactor = f;
-      l.cropZoom = tlabCropZoomFor(l.mm, f);
-      if (Array.isArray(l.zoomAnchors)) l.zoomAnchors.forEach(a => { if (a && a.mm) a.cropZoom = tlabCropZoomFor(a.mm, f); });
+  function tlabRecomputeCrops() {
+    Object.keys(FOCAL_OPTIONS_BY_MODE).forEach(modeId => {
+      (FOCAL_OPTIONS_BY_MODE[modeId] || []).forEach(l => {
+        const f = l.isFormatLens ? 0.55 : (MODE_EQ_FACTOR[modeId] || 1);
+        l.eqFactor = f;
+        l.cropZoom = tlabCropZoomFor(l.mm, f);
+        if (Array.isArray(l.zoomAnchors)) l.zoomAnchors.forEach(a => { if (a && a.mm) a.cropZoom = tlabCropZoomFor(a.mm, f); });
+      });
     });
-  });
+  }
+  tlabRecomputeCrops();
+  window.__tlabSetPhoneEq = mm => {
+    PHONE_BASE_EQ_MM = mm;
+    try { localStorage.setItem('tlab_phone_eq', String(mm)); } catch (_) {}
+    tlabRecomputeCrops();
+  };
 
   const FILM_STOCKS = [
     // Kodak (alphabetical)
@@ -18260,6 +18281,17 @@
     try { layoutViewfinderStage(); window.dispatchEvent(new Event('resize')); } catch (_) {}
   });
   setTimeout(syncVfFillUI, 0);
+  function syncPhoneEqUI() {
+    document.querySelectorAll('[data-phoneeq]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.phoneeq) === PHONE_BASE_EQ_MM));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-phoneeq]');
+    if (!b) return;
+    window.__tlabSetPhoneEq(parseFloat(b.dataset.phoneeq));
+    syncPhoneEqUI();
+    try { layoutViewfinderStage(); window.dispatchEvent(new Event('resize')); } catch (_) {}
+  });
+  setTimeout(syncPhoneEqUI, 0);
   (function wireVfGestures() {
     const stage = document.getElementById('vfStage');
     const box = document.getElementById('camVfBox');
@@ -21936,7 +21968,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-1613';
+  const APP_BUILD = '20261206-1622';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22083,6 +22115,8 @@
       camTitle: 'Máy ảnh',
       gridLabel: 'Lưới ngắm (1/3)',
       fillLabel: 'Khung ngắm',
+      phoneEqLabel: 'Tiêu cự camera điện thoại',
+      phoneEqNote: 'mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.',
       fillOff: 'Chuẩn',
       fillOn: 'Lấp đầy',
       fillMax: 'Tối đa',
@@ -22109,6 +22143,8 @@
       camTitle: 'Camera',
       gridLabel: 'Viewfinder grid (thirds)',
       fillLabel: 'Viewfinder frame',
+      phoneEqLabel: 'Phone camera focal length',
+      phoneEqNote: '35mm-equivalent of the main camera. See Photos → photo info (e.g. "Main Camera 24 mm"). Set it right so a 50mm lens gives a true 50mm field of view.',
       fillOff: 'Standard',
       fillOn: 'Fill screen',
       fillMax: 'Max',
@@ -22149,6 +22185,8 @@
     setText('settingsCamTitle', t.camTitle);
     setText('settingsGridLabel', t.gridLabel);
     setText('settingsFillLabel', t.fillLabel);
+    setText('settingsPhoneEqLabel', t.phoneEqLabel);
+    setText('settingsPhoneEqNote', t.phoneEqNote);
     setText('btnVfFillOff', t.fillOff);
     setText('btnVfFillOn', t.fillOn);
     setText('btnVfFillMax', t.fillMax);
