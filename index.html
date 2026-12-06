@@ -6930,8 +6930,10 @@
     }
     .cam-vf-box.vf-fill .vf-bottom-hud { bottom: calc(var(--vf-bezel, 0px) + 6px); }
     .vf-dial-arrow { display: none; }
+    .cam-vf-box.vf-max .vf-bottom-hud { display: none; }
     @media (orientation: portrait) and (max-width: 819px) {
       .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex; position: absolute; right: 8px; bottom: calc(var(--vf-bezel, 0px) + 36px); z-index: 6; width: 56px; height: 22px; align-items: center; justify-content: center; padding: 0; border-radius: 11px; cursor: pointer; background: rgba(8,10,14,0.6); color: var(--cyan, #22d3ee); border: 1px solid rgba(34,211,238,0.45); font-size: 20px; line-height: 1; -webkit-tap-highlight-color: transparent; }
+      .cam-vf-box.vf-max .vf-dial-arrow { bottom: calc(var(--vf-bezel, 0px) + 8px); }
       .vf-dial-arrow::after { content: ''; position: absolute; inset: -10px -8px; }
       .vf-dial-arrow .vda-caret { display: block; transition: transform .2s; transform: rotate(90deg); }
       .vf-dial-arrow.is-open .vda-caret { transform: rotate(-90deg); }
@@ -7561,7 +7563,6 @@
             </div>
             <div class="vf-top-right">
               <div class="vf-rec-badge" id="vfRecBadge" hidden><span class="vf-rec-dot"></span><span id="vfRecTime">0:00</span></div>
-              <button class="vf-badge-btn vf-flip-btn" id="btnVfFlip" type="button" title="Front / rear camera" aria-label="Switch front or rear camera" style="padding:4px 6px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" style="display:block"><path d="M18.5 9.5A7 7 0 0 0 6.2 7.2M5.5 4.8v2.8h2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 14.5a7 7 0 0 0 12.3 2.3M18.5 19.2v-2.8h-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
           </div>
 
@@ -7988,6 +7989,7 @@
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-vffill="0" id="btnVfFillOff">Chuẩn</button>
               <button class="settings-lang-btn" type="button" data-vffill="1" id="btnVfFillOn">Lấp đầy</button>
+              <button class="settings-lang-btn" type="button" data-vffill="2" id="btnVfFillMax">Tối đa</button>
             </div>
           </div>
           <div class="settings-opt-row">
@@ -11587,8 +11589,8 @@
     return window.innerWidth > window.innerHeight;
   }
 
-  var vfFillOn = true;
-  try { vfFillOn = localStorage.getItem('tlab_vf_fill') !== '0'; } catch (_) {}
+  var vfFillOn = true, vfMax = false;
+  try { const m = localStorage.getItem('tlab_vf_fill'); vfFillOn = m !== '0'; vfMax = m === '2'; } catch (_) {}
   function vfFillActive() { return !!window.matchMedia?.('(orientation: portrait) and (max-width: 819px)')?.matches; }
   function getBodyAspect(body, lens) {
     if (body?.id === 'half-frame' && !state.hfDiptychMode && isCameraViewportLandscape()) {
@@ -16150,6 +16152,7 @@
     const fillOn = vfFillOn && vfFillActive() && !isMobileLandscape && baseRatio < 1 && bw > 20 && bh > 120;
     if (fillOn) state._vfFillRatio = Math.min(baseRatio, Math.max(0.5, bw / Math.max(80, bh - bezelForFill)));
     box.classList.toggle('vf-fill', fillOn);
+    box.classList.toggle('vf-max', fillOn && vfMax);
     box.style.setProperty('--vf-bezel', `${bezelForFill}px`);
     const targetRatio = getCameraStageDimensions(body, lens).ratio;
     if (bw > 20 && bh > 20) {
@@ -16506,14 +16509,14 @@
     // Keep one steady 4:3 stream (what you see = what you get) and never "boost" for the shot.
     if (isAppleTouchDevice()) {
       return {
-        facingMode: state.camFacing,
+        facingMode: 'environment',
         width: { ideal: land ? 1440 : 1080 },
         height: { ideal: land ? 1080 : 1440 },
         frameRate: { ideal: 30, max: 30 }
       };
     }
     return {
-      facingMode: state.camFacing,
+      facingMode: 'environment',
       width: { ideal: land ? (hiRes ? 3840 : 640) : (hiRes ? 2160 : 480) },
       height: { ideal: land ? (hiRes ? 2160 : 480) : (hiRes ? 3840 : 640) },
       frameRate: { ideal: hiRes ? 24 : 30, max: 30 }
@@ -16549,7 +16552,7 @@
         } catch (hiResErr) {
           const canRetryLoRes = hiResErr?.name === 'OverconstrainedError' || hiResErr?.name === 'ConstraintNotSatisfiedError';
           if (!canRetryLoRes) throw hiResErr;
-          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.camFacing }, audio: false });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
         }
         if (!document.getElementById('view-camera').classList.contains('active') || !state.camLiveEnabled) {
           stream.getTracks().forEach(track => track.stop());
@@ -18240,13 +18243,15 @@
   let camPhotoCaps = null;
   /* ---- Viewfinder: Fill/Standard frame, tap readout for dials, swipe film, double-tap flip ---- */
   function syncVfFillUI() {
-    document.querySelectorAll('[data-vffill]').forEach(b => b.classList.toggle('active', (b.dataset.vffill === '1') === vfFillOn));
+    const cur = !vfFillOn ? '0' : (vfMax ? '2' : '1');
+    document.querySelectorAll('[data-vffill]').forEach(b => b.classList.toggle('active', b.dataset.vffill === cur));
   }
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-vffill]');
     if (!f) return;
-    vfFillOn = f.dataset.vffill === '1';
-    try { localStorage.setItem('tlab_vf_fill', vfFillOn ? '1' : '0'); } catch (_) {}
+    const mv = f.dataset.vffill;
+    vfFillOn = mv !== '0'; vfMax = mv === '2';
+    try { localStorage.setItem('tlab_vf_fill', mv); } catch (_) {}
     syncVfFillUI();
     try { layoutViewfinderStage(); window.dispatchEvent(new Event('resize')); } catch (_) {}
   });
@@ -18255,6 +18260,7 @@
     const stage = document.getElementById('vfStage');
     const box = document.getElementById('camVfBox');
     if (!stage || !box) return;
+    state.camFacing = 'environment'; // film cameras have no front camera
     // Arrow button on the frame opens/closes the Aperture / Focus / Shutter dials.
     const arrow = document.createElement('button');
     arrow.type = 'button'; arrow.className = 'vf-dial-arrow'; arrow.id = 'btnDialArrow';
@@ -18269,8 +18275,8 @@
         setTimeout(() => { if (vfFillActive()) showToast('Tap the arrow on the frame to open the dials'); }, 4000);
       }
     } catch (_) {}
-    // Swipe left/right on the live view to change film; double-tap to flip the camera.
-    let g = null, lastTap = 0;
+    // Swipe left/right on the live view to change film (film cameras have no front camera, so no flip).
+    let g = null;
     stage.addEventListener('pointerdown', e => {
       if (e.target.closest('button, input')) { g = null; return; }
       g = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
@@ -18284,11 +18290,6 @@
         const btn = document.querySelector(`.card-step-btn[data-step-gear="film"][data-step-dir="${dx < 0 ? 1 : -1}"]`);
         if (btn) { btn.click(); const nm = document.getElementById('camCardFilmName')?.textContent; if (nm) showToast('🎞️ ' + nm); }
         return;
-      }
-      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 300) {
-        const now = Date.now();
-        if (now - lastTap < 320) { lastTap = 0; document.getElementById('btnVfFlip')?.click(); }
-        else lastTap = now;
       }
     });
     stage.addEventListener('pointercancel', () => { g = null; });
@@ -21931,7 +21932,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-1602';
+  const APP_BUILD = '20261206-1606';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22080,6 +22081,7 @@
       fillLabel: 'Khung ngắm',
       fillOff: 'Chuẩn',
       fillOn: 'Lấp đầy',
+      fillMax: 'Tối đa',
       timerLabel: 'Hẹn giờ chụp',
       infoTitle: 'Ứng dụng',
       pwaLabel: '📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)',
@@ -22105,6 +22107,7 @@
       fillLabel: 'Viewfinder frame',
       fillOff: 'Standard',
       fillOn: 'Fill screen',
+      fillMax: 'Max',
       timerLabel: 'Self-timer',
       infoTitle: 'App',
       pwaLabel: '📲 How to install the App on your Home Screen (PWA)',
@@ -22144,6 +22147,7 @@
     setText('settingsFillLabel', t.fillLabel);
     setText('btnVfFillOff', t.fillOff);
     setText('btnVfFillOn', t.fillOn);
+    setText('btnVfFillMax', t.fillMax);
     setText('settingsTimerLabel', t.timerLabel);
     setText('settingsInfoTitle', t.infoTitle);
     setText('settingsPwaLabel', t.pwaLabel);
