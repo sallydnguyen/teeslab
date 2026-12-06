@@ -4647,6 +4647,12 @@
     }
 
     /* Film Info Sheet & Real Sample Photos */
+    .film-info-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
+    .film-info-ba .fiba-col { position: relative; border-radius: 10px; overflow: hidden; background: #0b0d12; border: 1px solid rgba(255,255,255,0.12); aspect-ratio: 3 / 2; }
+    .film-info-ba canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .film-info-ba .fiba-lbl { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 8px; font-size: 10px; letter-spacing: .04em; color: #fff; background: rgba(6,8,12,0.62); }
+    .film-info-ba .fiba-col.after .fiba-lbl { color: #67e8f9; }
+    .film-info-ba .fiba-note { grid-column: 1 / -1; font-size: 10.5px; opacity: .7; }
     .film-info-hero {
       display: flex;
       align-items: center;
@@ -20464,6 +20470,46 @@
     }
   }
 
+  // Before / after preview: the app's own film engine applied to a fitting sample scene.
+  const FILM_BA_SOURCES = { night: './assets/samples/neon-street.jpg', portrait: './assets/samples/portrait.jpg', landscape: './assets/samples/mountains.jpg', everyday: './assets/samples/tokyo-alley.jpg' };
+  const filmBaImgCache = {};
+  function loadFilmBaImage(src) {
+    if (filmBaImgCache[src]) return filmBaImgCache[src];
+    filmBaImgCache[src] = new Promise((res, rej) => { const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = rej; im.src = src; });
+    return filmBaImgCache[src];
+  }
+  async function renderFilmInfoBeforeAfter(f, scenes) {
+    const before = document.getElementById('fibaBefore');
+    const after = document.getElementById('fibaAfter');
+    const note = document.getElementById('fibaNote');
+    if (!before || !after) return;
+    try {
+      const key = (f.isBW ? 'everyday' : (['night', 'portrait', 'landscape'].find(k => scenes.includes(k)) || 'everyday'));
+      const src = FILM_BA_SOURCES[key];
+      const im = await loadFilmBaImage(src);
+      if (activeFilmInfoId !== f.id) return;
+      const W = 480, H = 320;
+      const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      const sw = W / sc, sh = H / sc;
+      const raw = document.createElement('canvas'); raw.width = W; raw.height = H;
+      raw.getContext('2d').drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, W, H);
+      before.width = W; before.height = H; before.getContext('2d').drawImage(raw, 0, 0);
+      const { phone, body, lens } = getSelectedGear();
+      const cfgLens = { ...lens, dofStrength: 0, mfDefocus: 0 };
+      const data = raw.getContext('2d').getImageData(0, 0, W, H);
+      const out = await processFilmImage(data, W, H, {
+        phone, body, lens: cfgLens, film: f,
+        strength: 100, exposureEV: 0, warmth: 0,
+        grainAmt: state.grain, halationAmt: f.halationBase, bloomAmt: cfgLens.bloomBase, vignetteAmt: cfgLens.vignetteBase,
+        leakType: 'none', leakAmt: 0, frameType: 'none', frameSeed: 1, dateStampText: '', frameNumberStr: '', isDiptych: false, meteredCamera: false, flashBurst: false
+      }, { output: 'bitmap', coalesceKey: 'film-info' });
+      if (!out || activeFilmInfoId !== f.id) { out?.bitmap?.close(); return; }
+      const img = out.bitmap || out.canvas;
+      after.width = img.width; after.height = img.height; after.getContext('2d').drawImage(img, 0, 0);
+      out.bitmap?.close();
+      if (note) note.textContent = `Sample scene: ${({ night: 'Night street', portrait: 'Portrait', landscape: 'Landscape', everyday: 'Everyday street' })[key]} · same engine as the camera, default strength`;
+    } catch (e) { if (note) note.textContent = 'Preview unavailable'; console.warn('Film before/after failed', e); }
+  }
   function openFilmInfoForStock(filmId) {
     const f = FILM_STOCKS.find(x => x.id === filmId) || FILM_STOCKS.find(x => x.id === state.filmId) || FILM_STOCKS[0];
     if (!f || !filmInfoBackdrop) return;
@@ -20485,7 +20531,10 @@
 
     const bodyEl = document.getElementById('filmInfoBody');
     if (bodyEl) {
-      const tagsHtml = scenes.map(s => `<span class="film-info-tag">${escapeHtml(sceneNames[s] || s)}</span>`).join('');
+      const moodNames = { street: 'Street', indoor: 'Indoor', vintage: 'Vintage', pastel: 'Soft & Pastel', contrast: 'High Contrast' };
+      const moodTags = Object.keys(moodNames).filter(k => (MOOD_FILM_IDS[k] || []).includes(f.id));
+      const tagsHtml = scenes.map(s => `<span class="film-info-tag">${escapeHtml(sceneNames[s] || s)}</span>`).join('')
+        + moodTags.map(k => `<span class="film-info-tag">${escapeHtml(moodNames[k])}</span>`).join('');
       const vibeCardHtml = (vibeMeta && (meta.vibeGear || meta.vibeNote))
         ? `<div class="film-info-vibe-card ${vibeMeta.className}">
             <div class="film-info-vibe-head">
@@ -20522,6 +20571,11 @@
             ${tagsHtml ? `<div class="film-info-tags">${tagsHtml}</div>` : ''}
           </div>
         </div>
+        <div class="film-info-ba" id="filmInfoBA">
+          <div class="fiba-col"><canvas id="fibaBefore"></canvas><span class="fiba-lbl">Original</span></div>
+          <div class="fiba-col after"><canvas id="fibaAfter"></canvas><span class="fiba-lbl">${escapeHtml(f.name)}</span></div>
+          <div class="fiba-note" id="fibaNote">Rendering preview…</div>
+        </div>
         ${meta.tip ? `<div class="film-info-tip">${escapeHtml(meta.tip)}</div>` : ''}
         ${vibeCardHtml}
         <div class="film-info-specs">
@@ -20551,6 +20605,8 @@
           ${isLoaded ? `✓ ${escapeHtml(f.name)} Loaded` : `🎞️ Load ${escapeHtml(f.name)}`}
         </button>
       `;
+
+      renderFilmInfoBeforeAfter(f, scenes);
 
       bodyEl.querySelectorAll('.film-sample-card[data-sample-idx]').forEach(card => {
         card.addEventListener('click', () => {
@@ -21997,7 +22053,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-2228';
+  const APP_BUILD = '20261206-2233';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
