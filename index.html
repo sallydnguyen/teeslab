@@ -6552,7 +6552,7 @@
       .app-shell[data-active-tab="camera"].picker-open .clapper-box { grid-column: 1; grid-row: 1; height: 26px; }
       .app-shell[data-active-tab="camera"].picker-open .picker-section.active { grid-column: 1 / -1; grid-row: 2; min-height: 0; overflow: hidden; }
       .app-shell[data-active-tab="camera"].picker-open #pickerLensBarrel,
-      .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap { display: none !important; }
+      .app-shell[data-active-tab="camera"].picker-open .filter-pills-wrap:not(#filmBrandPills) { display: none !important; }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3,
@@ -7813,6 +7813,11 @@
           <button class="filter-chip" data-fbrand="everyday" id="btnFilmEverydayFilter" type="button">Everyday (0)</button>
           <button class="filter-chip" data-fbrand="landscape" id="btnFilmLandscapeFilter" type="button">Landscape (0)</button>
           <button class="filter-chip" data-fbrand="night" id="btnFilmNightFilter" type="button">Night (0)</button>
+          <button class="filter-chip" data-fbrand="street" id="btnFilmStreetFilter" type="button">Street (0)</button>
+          <button class="filter-chip" data-fbrand="indoor" id="btnFilmIndoorFilter" type="button">Indoor (0)</button>
+          <button class="filter-chip" data-fbrand="vintage" id="btnFilmVintageFilter" type="button">Vintage (0)</button>
+          <button class="filter-chip" data-fbrand="pastel" id="btnFilmPastelFilter" type="button">Pastel (0)</button>
+          <button class="filter-chip" data-fbrand="contrast" id="btnFilmContrastFilter" type="button">Contrast (0)</button>
           <button class="filter-chip" data-fbrand="bw" id="btnFilmBwFilter" type="button">B&W (0)</button>
           <button class="filter-chip" data-fbrand="instax" id="btnFilmInstaxFilter" type="button">Instax (3)</button>
         </div>
@@ -8747,6 +8752,14 @@
   function wireFavStar(btn, f) {
     btn.querySelector('.picker-fav-btn')?.addEventListener('click', e => { e.stopPropagation(); toggleFavFilm(f.id); });
   }
+  // Mood filters: people know the look they want, not the film name.
+  const MOOD_FILM_IDS = {
+    street: ['kodak-tri-x-400','ilford-hp5','agfa-apx-400','fuji-industrial-100','fuji-superia-400','kodak-ultramax-400','lomo-400','orwo-nc400','lomochrome-metropolis','ilford-delta-3200','kodak-colorplus-200','fuji-c200','agfa-vista-200','cinestill-400d','fuji-classic-chrome','fuji-natura-1600'],
+    indoor: ['fuji-natura-1600','kodak-portra-800','kodak-portra-400','cinestill-800t','kodak-vision3-500t','amber-t800','lomo-800','fuji-venus-800','ilford-delta-3200','kodak-vision3-200t','ilford-hp5','fuji-superia-premium-400'],
+    vintage: ['kodak-colorplus-200','kodak-gold-200','fuji-classic-chrome','lucky-color-200','agfa-vista-200','lomo-400','lomo-100','orwo-nc400','orwo-nc500','fuji-c200','fuji-venus-800','harman-red-125','adox-color-mission','kodak-ultramax-400'],
+    pastel: ['kodak-portra-160','kodak-portra-400','fuji-pro-400h','fuji-natura-1600','fuji-superia-premium-400','fuji-instax-wide','adox-color-mission','kodak-vision3-250d','kodak-vision3-50d','popho-luminar-100'],
+    contrast: ['fuji-velvia-50','kodak-ektar-100','harman-phoenix-200','kodak-tri-x-400','agfa-vista-200','lomochrome-metropolis','ilford-delta-3200','lomo-100','kodak-ektachrome-e100','kodak-ultramax-400','orwo-nc500']
+  };
   function getFilmsByFilter(filterKey, bodyOrId = state?.bodyId) {
     const compatible = getCompatibleFilmsForBody(bodyOrId);
     if (filterKey === 'all') return compatible;
@@ -8761,6 +8774,7 @@
       return POPULAR_BEST_FILM_IDS.filter(id => compatSet.has(id)).map(id => compatible.find(f => f.id === id)).filter(Boolean);
     }
     let base;
+    if (MOOD_FILM_IDS[filterKey]) { const order = MOOD_FILM_IDS[filterKey]; return compatible.filter(f => order.includes(f.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); }
     if (filterKey === 'instax') base = FILM_STOCKS.filter(f => !f.archived && INSTAX_FILM_SET.has(f.id));
     else if (filterKey === 'cine') base = compatible.filter(f => CINE_FILM_SET.has(f.id));
     else if (filterKey === 'hk' || filterKey === 'jp') base = compatible.filter(f => f.vibe === filterKey);
@@ -12897,7 +12911,7 @@
     });
 
     // 3. Film Stocks Track (auto-filtered by body format 135/120, then by scene/use-case, B&W, Instax, or Recent)
-    const validFilmFilters = new Set(['all', 'fav', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'bw', 'instax']);
+    const validFilmFilters = new Set(['all', 'fav', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'street', 'indoor', 'vintage', 'pastel', 'contrast', 'bw', 'instax']);
     if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
     // The scene/fav/recent chips are hidden in the compact camera picker, so a filter left over from the Lab tab must not silently hide films here.
     const pkPills = document.getElementById('filmBrandPills');
@@ -12924,6 +12938,12 @@
       btnFilmLandscapeFilter: `Landscape (${landscapeCount})`,
       btnFilmNightFilter: `Night (${nightCount})`,
       btnFilmBwFilter: `B&W (${bwCount})`,
+      btnFilmStreetFilter: `Street (${getFilmsByFilter('street', body.id).length})`,
+      btnFilmIndoorFilter: `Indoor (${getFilmsByFilter('indoor', body.id).length})`,
+      btnFilmVintageFilter: `Vintage (${getFilmsByFilter('vintage', body.id).length})`,
+      btnFilmPastelFilter: `Pastel (${getFilmsByFilter('pastel', body.id).length})`,
+      btnFilmContrastFilter: `Contrast (${getFilmsByFilter('contrast', body.id).length})`,
+
       btnFilmInstaxFilter: `Instax (${instaxCount})`
     };
     Object.entries(tabLabels).forEach(([elId, label]) => {
@@ -13243,7 +13263,7 @@
         btn.classList.toggle('active', btn.dataset.id === lens.id);
       });
     } else {
-      const validFilmFilters = new Set(['all', 'fav', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'bw', 'instax']);
+      const validFilmFilters = new Set(['all', 'fav', 'recent', 'portrait', 'everyday', 'landscape', 'night', 'street', 'indoor', 'vintage', 'pastel', 'contrast', 'bw', 'instax']);
       if (!validFilmFilters.has(state.filmBrandFilter)) state.filmBrandFilter = 'all';
       const filteredFilms = favFirst(getFilmsByFilter(state.filmBrandFilter, body.id));
       const filmIdx = filteredFilms.length ? (Math.max(0, filteredFilms.findIndex(f => f.id === state.filmId)) + 1) : 0;
@@ -13272,6 +13292,11 @@
             <button class="filter-chip" data-lab-fbrand="everyday" type="button">Everyday (${everydayCount})</button>
             <button class="filter-chip" data-lab-fbrand="landscape" type="button">Landscape (${landscapeCount})</button>
             <button class="filter-chip" data-lab-fbrand="night" type="button">Night (${nightCount})</button>
+            <button class="filter-chip" data-lab-fbrand="street" type="button">Street (${getFilmsByFilter('street', body.id).length})</button>
+            <button class="filter-chip" data-lab-fbrand="indoor" type="button">Indoor (${getFilmsByFilter('indoor', body.id).length})</button>
+            <button class="filter-chip" data-lab-fbrand="vintage" type="button">Vintage (${getFilmsByFilter('vintage', body.id).length})</button>
+            <button class="filter-chip" data-lab-fbrand="pastel" type="button">Pastel (${getFilmsByFilter('pastel', body.id).length})</button>
+            <button class="filter-chip" data-lab-fbrand="contrast" type="button">Contrast (${getFilmsByFilter('contrast', body.id).length})</button>
             <button class="filter-chip" data-lab-fbrand="bw" type="button">B&W (${bwCount})</button>
             <button class="filter-chip" data-lab-fbrand="instax" type="button">Instax (${instaxCount})</button>
           </div>
@@ -20036,7 +20061,7 @@
         const nav = document.querySelector('.bottom-nav')?.getBoundingClientRect();
         if (vfb && nav && nav.height) {
           const bottom = Math.max(0, window.innerHeight - nav.top + 3);
-          const top = Math.min(vfb.bottom + 3, nav.top - 98);
+          const top = Math.min(vfb.bottom + 3, nav.top - 128);
           appShell.style.setProperty('--pk-top', Math.round(top) + 'px');
           appShell.style.setProperty('--pk-bottom', Math.round(bottom) + 'px');
         }
@@ -21972,7 +21997,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-2225';
+  const APP_BUILD = '20261206-2228';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
