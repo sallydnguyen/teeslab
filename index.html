@@ -6915,6 +6915,15 @@
     .settings-opt-label { font-size: 12px; color: #e2e8f0; }
     .settings-opt-switch { width: 100%; }
     .settings-opt-switch .settings-lang-btn { padding-left: 10px; padding-right: 10px; }
+    .stage-tool-icon { min-width: 34px; padding-left: 8px; padding-right: 8px; font-size: 15px; line-height: 1; }
+    .stage-tool-pill:disabled { opacity: 0.35; pointer-events: none; }
+    #btnLabBefore { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #btnLabBefore.holding { background: rgba(212,168,83,0.22); border-color: var(--cyan, #d4a853); color: var(--cyan-bright, #f3d28a); }
+    .tune-slider-head { align-items: center; }
+    .tune-mini-reset { margin-left: auto; margin-right: 8px; width: 22px; height: 22px; padding: 0; border-radius: 999px; border: 1px solid rgba(148,163,184,0.35); background: transparent; color: #94a3b8; font-size: 12px; line-height: 1; cursor: pointer; position: relative; }
+    .tune-mini-reset::after { content: ''; position: absolute; inset: -11px; }
+    .tune-mini-reset:active { color: var(--cyan-bright, #f3d28a); border-color: var(--cyan, #d4a853); }
+    @media (max-width: 420px) { .stage-tools-left { gap: 4px; } .stage-tools-left .stage-tool-pill { padding-left: 8px; padding-right: 8px; font-size: 11px; } .stage-tools-left .stage-tool-icon { min-width: 30px; font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -6978,6 +6987,9 @@
         <!-- Under-photo action bar (below photo, zero overlap) -->
         <div class="stage-tools-bar" id="stageToolsBar">
           <div class="stage-tools-left">
+            <button class="stage-tool-pill stage-tool-icon" id="btnLabUndo" type="button" title="Undo" aria-label="Undo" disabled>↶</button>
+            <button class="stage-tool-pill stage-tool-icon" id="btnLabRedo" type="button" title="Redo" aria-label="Redo" disabled>↷</button>
+            <button class="stage-tool-pill" id="btnLabBefore" type="button" title="Hold to see the original (Before)" aria-label="Hold to see the original">👁 Before</button>
             <button class="stage-tool-pill" id="btnToggleSplit" type="button">◧ Split</button>
             <button class="stage-tool-pill" id="btnToggleHistogram" type="button" aria-expanded="false">◐ Histogram</button>
           </div>
@@ -7056,6 +7068,7 @@
             <div class="tune-slider-card">
               <div class="tune-slider-head" data-reset-tweak="strength" title="Double-tap to reset Strength">
                 <span>Film Strength</span>
+                <button class="tune-mini-reset" type="button" data-reset-btn="strength" title="Reset" aria-label="Reset">↺</button>
                 <span class="tune-slider-val" id="tuneValStrength">85%</span>
               </div>
               <input type="range" id="tuneSliderStrength" min="0" max="100" value="85" aria-label="Film strength" />
@@ -7064,6 +7077,7 @@
             <div class="tune-slider-card">
               <div class="tune-slider-head" data-reset-tweak="exposure" title="Double-tap to reset Exposure">
                 <span>Exposure</span>
+                <button class="tune-mini-reset" type="button" data-reset-btn="exposure" title="Reset" aria-label="Reset">↺</button>
                 <span class="tune-slider-val" id="tuneValExposure">+0.0</span>
               </div>
               <input type="range" id="tuneSliderExposure" min="-150" max="150" value="0" aria-label="Exposure compensation" />
@@ -7072,6 +7086,7 @@
             <div class="tune-slider-card">
               <div class="tune-slider-head" data-reset-tweak="grain" title="Double-tap to reset Grain">
                 <span>Grain</span>
+                <button class="tune-mini-reset" type="button" data-reset-btn="grain" title="Reset" aria-label="Reset">↺</button>
                 <span class="tune-slider-val" id="tuneValGrain">18%</span>
               </div>
               <input type="range" id="tuneSliderGrain" min="0" max="100" value="18" aria-label="Film grain" />
@@ -7080,6 +7095,7 @@
             <div class="tune-slider-card">
               <div class="tune-slider-head" data-reset-tweak="leakAmt" title="Double-tap to clear Light Leak">
                 <span>Light Leak</span>
+                <button class="tune-mini-reset" type="button" data-reset-btn="leakAmt" title="Reset" aria-label="Reset">↺</button>
                 <span class="tune-slider-val" id="tuneValLeak">0%</span>
               </div>
               <input type="range" id="tuneSliderLeak" min="0" max="100" value="0" aria-label="Light leak intensity" />
@@ -7102,6 +7118,7 @@
 
           <!-- TAB 3: FRAME & DATE -->
           <div class="lab-tab-panel" id="labPanelFrame" role="tabpanel">
+            <div class="tune-action-row" style="margin-bottom:6px;"><button class="tune-action-btn reset-btn" id="btnResetFrameGroup" type="button" title="Reset frame and date">↺ Reset frame &amp; date</button></div>
             <div class="lab-gear-subhead">
               <span class="lab-gear-subnote">Select film print border &amp; sprocket style</span>
               <span class="lab-gear-substat" id="labFrameActiveStat">Border</span>
@@ -12211,6 +12228,7 @@
   }
 
   function loadSourceCanvas(srcCanvas, exifData = null, opts = {}) {
+    if (draftBooted && !opts.draft && (opts.sampleId !== undefined || opts.fromCameraRoll)) { try { localStorage.removeItem(DRAFT_FLAG); } catch (_) {} }
     state.fullSourceCanvas = srcCanvas;
     state.exportCaption = '';
     state.sourceIsDiptych = !!opts.isDiptych || !!opts.preserveAspect;
@@ -19134,6 +19152,7 @@
         state.activeSampleId = null;
         renderSampleStrip();
         loadSourceCanvas(c, exif);
+        draftSave(c);
         switchMainTab('darkroom');
         showToast('Photo loaded');
       };
@@ -20409,6 +20428,122 @@
     }
   });
 
+  // ---- Lab: Undo / Redo history, per-group reset, hold-to-see-Before ----
+  const HIST_KEYS = ['strength','exposure','warmth','grain','halation','bloom','vignette','leakType','leakAmt','frameType','dateStamp','customDate','labDoubleExpMix','filmId'];
+  let histStack = [], histIdx = -1, histApplying = false, histSrc = null, histPending = null;
+  const histSnap = () => { const o = {}; HIST_KEYS.forEach(k => { o[k] = state[k]; }); return JSON.stringify(o); };
+  function histSync() {
+    const u = document.getElementById('btnLabUndo'), r = document.getElementById('btnLabRedo');
+    if (u) u.disabled = histIdx <= 0;
+    if (r) r.disabled = histIdx >= histStack.length - 1;
+  }
+  function histTick() {
+    if (histApplying || !state.fullSourceCanvas) return;
+    if (histSrc !== state.fullSourceCanvas) { histSrc = state.fullSourceCanvas; histStack = [histSnap()]; histIdx = 0; histPending = null; histSync(); return; }
+    const snap = histSnap();
+    if (snap === histStack[histIdx]) { histPending = null; return; }
+    if (snap !== histPending) { histPending = snap; return; }   // wait until the value settles (slider drag)
+    histStack = histStack.slice(0, histIdx + 1);
+    histStack.push(snap);
+    if (histStack.length > 60) histStack.shift();
+    histIdx = histStack.length - 1;
+    histPending = null;
+    histSync();
+  }
+  function histApply(i) {
+    if (i < 0 || i >= histStack.length) return;
+    const o = JSON.parse(histStack[i]);
+    histApplying = true;
+    try {
+      HIST_KEYS.forEach(k => { state[k] = o[k]; });
+      histIdx = i; histPending = null;
+      syncAllUI();
+      renderPreview(true);
+    } finally { histApplying = false; }
+    scheduleSaveLocalAppState();
+    histSync();
+  }
+  setInterval(histTick, 350);
+  document.getElementById('btnLabUndo')?.addEventListener('click', () => { histTick(); if (histIdx > 0) { histApply(histIdx - 1); showToast('↶ Undo'); } });
+  document.getElementById('btnLabRedo')?.addEventListener('click', () => { if (histIdx < histStack.length - 1) { histApply(histIdx + 1); showToast('↷ Redo'); } });
+  document.querySelectorAll('[data-reset-btn]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const key = b.dataset.resetBtn;
+    const def = TWEAK_DEFS.find(d => d.key === key);
+    resetSingleTweak(key);
+    scheduleSaveLocalAppState();
+    if (def) showToast(`↺ Reset ${def.label}`);
+  }));
+  document.getElementById('btnResetFrameGroup')?.addEventListener('click', () => {
+    state.customDate = '';
+    resetSingleTweak('frameType');
+    resetSingleTweak('dateStamp');
+    scheduleSaveLocalAppState();
+    showToast('↺ Reset Frame & Date');
+  });
+  (function wireBeforeHold() {
+    const b = document.getElementById('btnLabBefore');
+    if (!b) return;
+    const on = e => { e.preventDefault(); b.classList.add('holding'); try { b.setPointerCapture(e.pointerId); } catch (_) {} setHold(true); };
+    const off = () => { if (!b.classList.contains('holding')) return; b.classList.remove('holding'); setHold(false); };
+    b.addEventListener('pointerdown', on);
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => b.addEventListener(t, off));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  })();
+
+  // ---- Auto-save draft: the imported photo survives a reload (settings are already auto-saved) ----
+  const DRAFT_DB = 'tlab-draft-v1', DRAFT_FLAG = 'tlab_draft_active';
+  var draftBooted = false;
+  function draftDb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(DRAFT_DB, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('d');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function draftSave(canvas) {
+    try {
+      const sc = Math.min(1, 2000 / Math.max(canvas.width, canvas.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(canvas.width * sc)); c.height = Math.max(1, Math.round(canvas.height * sc));
+      c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+      if (!blob) return;
+      const db = await draftDb();
+      await new Promise((res, rej) => { const tx = db.transaction('d', 'readwrite'); tx.objectStore('d').put({ blob, exif: state.exif || null, t: Date.now() }, 'photo'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      localStorage.setItem(DRAFT_FLAG, '1');
+    } catch (_) {}
+  }
+  async function draftRestore() {
+    try {
+      if (localStorage.getItem(DRAFT_FLAG) !== '1') return;
+      const db = await draftDb();
+      const rec = await new Promise((res, rej) => { const rq = db.transaction('d').objectStore('d').get('photo'); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); });
+      if (!rec || !rec.blob || state.sourceFromCameraRoll) return;
+      const bmp = await createImageBitmap(rec.blob);
+      const c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      const keep = {}; HIST_KEYS.forEach(k => { keep[k] = state[k]; });
+      loadSourceCanvas(c, rec.exif || null, { draft: true });
+      HIST_KEYS.forEach(k => { state[k] = keep[k]; });
+      syncAllUI(); renderPreview(true);
+      showToast('📝 Draft restored');
+    } catch (_) {}
+  }
+  (function bootDraft() {
+    let tries = 0;
+    const t = setInterval(async () => {
+      tries += 1;
+      if (state.fullSourceCanvas || tries > 25) {
+        clearInterval(t);
+        await draftRestore();
+        draftBooted = true;
+      }
+    }, 300);
+  })();
+
   // Under-photo Histogram toggle
   document.getElementById('btnToggleHistogram')?.addEventListener('click', () => {
     state.histogramOpen = !state.histogramOpen;
@@ -21677,7 +21812,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261206-0514';
+  const APP_BUILD = '20261206-1006';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
