@@ -11691,7 +11691,7 @@
   try { if (!localStorage.getItem('tlab_vf_v2')) { localStorage.setItem('tlab_vf_v2', '1'); localStorage.setItem('tlab_vf_fill', '0'); } const m = localStorage.getItem('tlab_vf_fill'); vfFillOn = m === '1' || m === '2'; vfMax = m === '2'; } catch (_) {}
   function vfFillActive() { return !!window.matchMedia?.('(orientation: portrait) and (max-width: 819px)')?.matches; }
   function getBodyAspect(body, lens) {
-    if (body?.id === 'half-frame' && !state.hfDiptychMode && isCameraViewportLandscape()) {
+    if (body?.id === 'half-frame' && !state.hfDiptychMode) {
       return 4 / 3;
     }
     if (body?.id === 'pns' && state.pnsPanorama) {
@@ -11709,8 +11709,8 @@
     const long = Math.max(base, 1 / base);
     if (!isCameraViewportLandscape() && vfFillOn && vfFillActive() && state._vfFillRatio) return state._vfFillRatio;
     // 35mm film frame is always 3:2 landscape, whichever way the phone is held.
-    if (Math.abs(long - 1.5) < 0.01) return long;
-    return isCameraViewportLandscape() ? long : 1 / long;
+    // Every body keeps its own film format (3:2, 6x6 square, 4:3 ...) laid out landscape; it never turns with the phone.
+    return long;
   }
 
   function isMediumFormatBody(bodyOrId) {
@@ -16026,10 +16026,8 @@
     return state.camAppliedHardware?.exposureCompensation ? (info.rawStops - evBias) : info.rawStops;
   }
 
-  // The live view is always a 3:2 landscape frame (like a film camera's finder): it never changes with body, lens, film or phone orientation.
-  const VF_LIVE_RATIO = 3 / 2;
   function getCameraStageDimensions(body, lens) {
-    const ratio = VF_LIVE_RATIO;
+    const ratio = getBodyAspect(body, lens);
     const isLive = !!(state.camStream && camVideo.readyState >= 2);
     const recBoost = !!(isLive && videoRec && videoRec.active);
     if (ratio >= 1) {
@@ -22295,7 +22293,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-0010';
+  const APP_BUILD = '20261208-0520';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
