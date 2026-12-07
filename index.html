@@ -1897,7 +1897,10 @@
       }
       #camLensBarrel.is-expanded {
         display: flex;
+        /* Float over the lower black strip so opening the DIAL never resizes or moves the 3:2 frame */
+        position: absolute; left: 6px; right: 6px; width: auto; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; bottom: 72px; margin: 0; z-index: 12;
       }
+      .cam-wrap { position: relative; }
     }
     @media (min-width: 820px), (orientation: landscape) {
       .cam-barrel-pill {
@@ -16023,8 +16026,10 @@
     return state.camAppliedHardware?.exposureCompensation ? (info.rawStops - evBias) : info.rawStops;
   }
 
+  // The live view is always a 3:2 landscape frame (like a film camera's finder): it never changes with body, lens, film or phone orientation.
+  const VF_LIVE_RATIO = 3 / 2;
   function getCameraStageDimensions(body, lens) {
-    const ratio = getBodyAspect(body, lens);
+    const ratio = VF_LIVE_RATIO;
     const isLive = !!(state.camStream && camVideo.readyState >= 2);
     const recBoost = !!(isLive && videoRec && videoRec.active);
     if (ratio >= 1) {
@@ -16345,11 +16350,12 @@
       const topHud = box.querySelector('.vf-top-hud');
       const botHud = box.querySelector('.vf-bottom-hud');
       const topReserve = (isMobileLandscape || fillOn) ? 0 : (topHud ? (topHud.offsetHeight + 12) : 8);
-      const rawBotReserve = botHud ? (botHud.offsetHeight + (isMobileLandscape ? 6 : 10)) : (isMobileLandscape ? 34 : 82);
+      // Fixed reserves: the frame must not jump when the DIAL bar opens or the HUD changes.
+      const rawBotReserve = isMobileLandscape ? 34 : 44;
       const botReserve = (isMobileLandscape || fillOn) ? 0 : Math.max(rawBotReserve, 34);
       const availH = Math.max(72, bh - topReserve - botReserve);
       const bezelW = 0;
-      const bezelH = isSlrF2 ? 28 : (isPns35Ti ? 32 : 0);
+      const bezelH = 28; // same strip for every body, so switching camera never resizes the frame
       const steadyMaxW = bw;
       let w = steadyMaxW;
       let photoW = Math.max(80, w - bezelW);
@@ -22289,7 +22295,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1810';
+  const APP_BUILD = '20261208-0010';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
