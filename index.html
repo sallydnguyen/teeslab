@@ -15561,7 +15561,19 @@
     try {
       const el = document.getElementById('tlabStreamInfo');
       const w = camVideo.videoWidth, h = camVideo.videoHeight;
-      if (el) el.textContent = w && h ? `Luồng camera: ${w}×${h} (${(w / h).toFixed(2)}) · cần 1.33 hoặc 0.75` : '';
+      let fov = '';
+      try {
+        const { body, lens } = getSelectedGear();
+        const ratio = getBodyAspect(body, lens);
+        const z0 = Math.max(1, lens.cropZoom || 1);
+        const z = tlabNormZoom(w, h, ratio, z0);
+        const sw = (w / h) > ratio ? h * ratio : w;
+        const frac = (sw / z) / Math.max(w, h);
+        const hf = 2 * Math.atan(frac * (0.8 * 43.27) / (2 * PHONE_BASE_EQ_MM)) * 180 / Math.PI;
+        const exp = Math.abs(ratio - 1.5) < 0.01 ? 2 * Math.atan(18 / ((lens.mm || 50) * (lens.eqFactor || 1))) * 180 / Math.PI : 0;
+        fov = ` · zoom ${z.toFixed(2)}× · góc ngang ${hf.toFixed(1)}°` + (exp ? ` (film thật ${exp.toFixed(1)}°)` : '');
+      } catch (_) {}
+      if (el) el.textContent = w && h ? `Luồng camera: ${w}×${h} (${(w / h).toFixed(2)})${fov}` : '';
     } catch (_) {}
   }
   let tlabRotFixTimer = 0;
@@ -15583,6 +15595,8 @@
   camVideo.addEventListener('loadedmetadata', tlabUpdateStreamInfo);
   camVideo.addEventListener('resize', () => { tlabUpdateStreamInfo(); });
   window.addEventListener('orientationchange', tlabFixStreamAspect);
+  window.__tlabStreamInfo = tlabUpdateStreamInfo;
+  setInterval(() => { if (document.getElementById('tlabStreamInfo')?.offsetParent) tlabUpdateStreamInfo(); }, 1200);
   window.addEventListener('resize', tlabFixStreamAspect);
 
   const SHUTTER_SOUND_PROFILES = {
@@ -22248,7 +22262,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1715';
+  const APP_BUILD = '20261207-1735';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
