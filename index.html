@@ -11676,7 +11676,7 @@
   }
 
   var vfFillOn = true, vfMax = false;
-  try { const m = localStorage.getItem('tlab_vf_fill'); vfFillOn = m !== '0'; vfMax = m === '2'; } catch (_) {}
+  try { if (!localStorage.getItem('tlab_vf_v2')) { localStorage.setItem('tlab_vf_v2', '1'); localStorage.setItem('tlab_vf_fill', '0'); } const m = localStorage.getItem('tlab_vf_fill'); vfFillOn = m === '1' || m === '2'; vfMax = m === '2'; } catch (_) {}
   function vfFillActive() { return !!window.matchMedia?.('(orientation: portrait) and (max-width: 819px)')?.matches; }
   function getBodyAspect(body, lens) {
     if (body?.id === 'half-frame' && !state.hfDiptychMode && isCameraViewportLandscape()) {
@@ -22205,7 +22205,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1605';
+  const APP_BUILD = '20261207-1620';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
