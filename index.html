@@ -8310,7 +8310,10 @@
   try { const pe = parseFloat(localStorage.getItem('tlab_phone_eq')); if (pe >= 20 && pe <= 32) PHONE_BASE_EQ_MM = pe; } catch (_) {}
   window.__tlabFocal = FOCAL_OPTIONS_BY_MODE;
   const MODE_EQ_FACTOR = { 'half-frame': 1.44, 'hasselblad-500cm': 0.55, instax: 0.56 };
-  function tlabCropZoomFor(mm, factor) { return Math.max(1, Math.round((Number(mm) || 50) * (factor || 1) / PHONE_BASE_EQ_MM * 100) / 100); }
+  // Phone '24mm' is quoted on the diagonal of its 4:3 frame; film focal length is judged on the 36mm long side of a 3:2 frame.
+  // Long side of a 4:3 frame = 0.8 x diagonal (34.6mm eq) vs 36mm, so the crop needs a x0.962 correction to give a true field of view.
+  const TLAB_LONG_SIDE_NORM = (0.8 * 43.27) / 36;
+  function tlabCropZoomFor(mm, factor) { return Math.max(1, Math.round((Number(mm) || 50) * (factor || 1) / PHONE_BASE_EQ_MM * TLAB_LONG_SIDE_NORM * 100) / 100); }
   function tlabRecomputeCrops() {
     Object.keys(FOCAL_OPTIONS_BY_MODE).forEach(modeId => {
       (FOCAL_OPTIONS_BY_MODE[modeId] || []).forEach(l => {
@@ -22202,7 +22205,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1545';
+  const APP_BUILD = '20261207-1605';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
