@@ -6993,6 +6993,39 @@
       .app-shell[data-active-tab="camera"] #view-camera.gear-collapsed #camComboTrio,
       .app-shell[data-active-tab="camera"] #view-camera.gear-collapsed #camLensBarrel { display: none !important; }
     }
+
+    /* Portrait picker: roomy, finger-sized tiles (3 per row, names visible), scrolling vertically */
+    @media (orientation: portrait) and (max-width: 819px) {
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3,
+      .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
+      .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3,
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack.picker-grid-3 {
+        grid-auto-flow: row !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: 92px !important;
+        gap: 8px !important;
+        padding: 4px 2px 10px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        max-height: none !important;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile,
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile {
+        width: 100% !important; height: 92px !important; min-width: 0 !important;
+        display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 6px 4px !important; border-radius: 12px !important; text-align: center; scroll-snap-align: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art { height: 48px !important; width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art svg,
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art img { height: 46px !important; max-width: 100%; object-fit: contain; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-name {
+        display: block !important; font-size: 11px; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile-sub { display: none !important; }
+    }
 </style>
 </head>
 <body>
@@ -20211,7 +20244,9 @@
         const nav = document.querySelector('.bottom-nav')?.getBoundingClientRect();
         if (vfb && nav && nav.height) {
           const bottom = Math.max(0, window.innerHeight - nav.top + 3);
-          const top = Math.min(vfb.bottom + 3, nav.top - 128);
+          // Start right under the 3:2 frame (not under the whole black box) so the picker gets all the free height.
+          const stageB = document.getElementById('vfStage')?.getBoundingClientRect().bottom || vfb.bottom;
+          const top = Math.min(Math.min(vfb.bottom, stageB + 6) + 3, nav.top - 128);
           appShell.style.setProperty('--pk-top', Math.round(top) + 'px');
           appShell.style.setProperty('--pk-bottom', Math.round(bottom) + 'px');
         }
@@ -22293,7 +22328,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-0520';
+  const APP_BUILD = '20261208-0545';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
