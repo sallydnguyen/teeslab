@@ -8054,6 +8054,7 @@
               <button class="settings-lang-btn" type="button" data-phoneeq="26">26</button>
               <button class="settings-lang-btn" type="button" data-phoneeq="28">28</button>
             </div>
+            <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
             <div class="settings-lang-note" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
           </div>
           <div class="settings-opt-row">
@@ -15543,6 +15544,34 @@
 
   const vfCanvas = document.getElementById('cameraViewfinderCanvas');
   const camVideo = document.getElementById('camVideo');
+  // Keep the delivered camera stream 4:3 in BOTH orientations so a lens has the same field of view held upright or sideways.
+  function tlabUpdateStreamInfo() {
+    try {
+      const el = document.getElementById('tlabStreamInfo');
+      const w = camVideo.videoWidth, h = camVideo.videoHeight;
+      if (el) el.textContent = w && h ? `Luồng camera: ${w}×${h} (${(w / h).toFixed(2)}) · cần 1.33 hoặc 0.75` : '';
+    } catch (_) {}
+  }
+  let tlabRotFixTimer = 0;
+  function tlabFixStreamAspect() {
+    clearTimeout(tlabRotFixTimer);
+    tlabRotFixTimer = setTimeout(async () => {
+      try {
+        const track = state.camStream?.getVideoTracks?.()[0];
+        if (!track || track.readyState !== 'live') return;
+        const land = window.innerWidth > window.innerHeight;
+        const w = camVideo.videoWidth, h = camVideo.videoHeight;
+        if (w && h && Math.abs(Math.max(w, h) / Math.min(w, h) - 4 / 3) > 0.04 || (w && h && (w > h) !== land)) {
+          await track.applyConstraints(getRealCameraVideoConstraints(false));
+        }
+      } catch (_) {}
+      tlabUpdateStreamInfo();
+    }, 450);
+  }
+  camVideo.addEventListener('loadedmetadata', tlabUpdateStreamInfo);
+  camVideo.addEventListener('resize', () => { tlabUpdateStreamInfo(); });
+  window.addEventListener('orientationchange', tlabFixStreamAspect);
+  window.addEventListener('resize', tlabFixStreamAspect);
 
   const SHUTTER_SOUND_PROFILES = {
     // Nikon F2 Photomic (DP-1) — titanium quilted curtain, damped mirror slap & mechanical clockwork escapement
@@ -16628,11 +16657,13 @@
         facingMode: 'environment',
         width: { ideal: land ? 1440 : 1080 },
         height: { ideal: land ? 1080 : 1440 },
+        aspectRatio: { ideal: land ? 4 / 3 : 3 / 4 },
         frameRate: { ideal: 30, max: 30 }
       };
     }
     return {
       facingMode: 'environment',
+      aspectRatio: { ideal: land ? 4 / 3 : 3 / 4 },
       width: { ideal: land ? (hiRes ? 3840 : 640) : (hiRes ? 2160 : 480) },
       height: { ideal: land ? (hiRes ? 2160 : 480) : (hiRes ? 3840 : 640) },
       frameRate: { ideal: hiRes ? 24 : 30, max: 30 }
@@ -22205,7 +22236,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1620';
+  const APP_BUILD = '20261207-1650';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
