@@ -11697,6 +11697,8 @@
     if (base === 1 || body?.id === 'half-frame') return base;
     const long = Math.max(base, 1 / base);
     if (!isCameraViewportLandscape() && vfFillOn && vfFillActive() && state._vfFillRatio) return state._vfFillRatio;
+    // 35mm film frame is always 3:2 landscape, whichever way the phone is held.
+    if (Math.abs(long - 1.5) < 0.01) return long;
     return isCameraViewportLandscape() ? long : 1 / long;
   }
 
@@ -11974,9 +11976,19 @@
   }
 
   // Scale and center the sensor image to cover the target frame canvas
+  // Field of view along the frame's long side must be the lens's, whatever the frame/stream orientation: a landscape frame cut from an
+  // upright 3:4 stream only spans the sensor's SHORT side, so the nominal zoom is reduced (never below 1x, the widest the stream can give).
+  function tlabNormZoom(srcW, srcH, outRatio, z0) {
+    const z = Math.max(1, z0 || 1);
+    if (z <= 1) return 1;
+    const sw = (srcW / srcH) > outRatio ? srcH * outRatio : srcW;
+    const sh = (srcW / srcH) > outRatio ? srcH : srcW / outRatio;
+    return Math.max(1, z * Math.max(sw, sh) / Math.max(srcW, srcH));
+  }
   function drawCameraFrameSource(targetCtx, source, outW, outH, zoomFactor = 1.0) {
     const srcW = source.videoWidth || source.width || outW;
     const srcH = source.videoHeight || source.height || outH;
+    zoomFactor = tlabNormZoom(srcW, srcH, outW / outH, zoomFactor);
     const scale = Math.max(outW / srcW, outH / srcH) * Math.max(1, zoomFactor || 1);
     targetCtx.save();
     targetCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -17609,7 +17621,7 @@
         let sw = srcW, sh = srcH;
         if (srcRatio > targetRatio) sw = srcH * targetRatio;
         else sh = srcW / targetRatio;
-        const z = Math.max(1.0, zoomFactor || 1.0);
+        const z = tlabNormZoom(srcW, srcH, targetRatio, zoomFactor);
         sw /= z; sh /= z;
         const cropScaleX = sw / srcW, cropScaleY = sh / srcH;
 
@@ -22236,7 +22248,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261207-1650';
+  const APP_BUILD = '20261207-1715';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
