@@ -6903,6 +6903,15 @@
       line-height: 1.4;
     }
     .settings-link-row { text-decoration: none; }
+    .settings-adv { margin-top: 10px; border-top: 1px solid rgba(148,163,184,0.18); padding-top: 8px; }
+    .settings-adv > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #cbd5e1; padding: 6px 0; list-style: none; }
+    .settings-adv > summary::-webkit-details-marker { display: none; }
+    .settings-adv > summary::after { content: ' ▾'; color: #94a3b8; }
+    .settings-adv[open] > summary::after { content: ' ▴'; }
+    .settings-adv .settings-opt-row { position: relative; }
+    .settings-info-btn { position: absolute; right: 0; top: -4px; background: none; border: 0; color: #94a3b8; font-size: 17px; padding: 4px 8px; cursor: pointer; }
+    .settings-note-long { display: none; }
+    .settings-note-long.show { display: block; }
     .settings-lang-note { font-size: 11px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
     .pwa-install-banner { width: max-content; }
     /* Settings gear: one fixed spot on every tab */
@@ -8105,26 +8114,6 @@
         <div class="settings-section">
           <div class="settings-section-title" id="settingsCamTitle">Máy ảnh</div>
           <div class="settings-opt-row">
-            <span class="settings-opt-label" id="settingsPhoneEqLabel">Tiêu cự camera điện thoại</span>
-            <div class="settings-lang-switch settings-opt-switch">
-              <button class="settings-lang-btn" type="button" data-phoneeq="23">23</button>
-              <button class="settings-lang-btn" type="button" data-phoneeq="24">24</button>
-              <button class="settings-lang-btn" type="button" data-phoneeq="25">25</button>
-              <button class="settings-lang-btn" type="button" data-phoneeq="26">26</button>
-              <button class="settings-lang-btn" type="button" data-phoneeq="28">28</button>
-            </div>
-            <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
-            <div class="settings-lang-note" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
-          </div>
-          <div class="settings-opt-row">
-            <span class="settings-opt-label" id="settingsOrientSyncLabel">Góc nhìn dọc = ngang</span>
-            <div class="settings-lang-switch settings-opt-switch">
-              <button class="settings-lang-btn" type="button" data-orientsync="1">On</button>
-              <button class="settings-lang-btn" type="button" data-orientsync="0">Off</button>
-            </div>
-            <div class="settings-lang-note" id="settingsOrientSyncNote">On: cầm dọc hay ngang đều ra cùng một góc nhìn (góc rộng nhất ≈ 32mm). Off: đúng từng lens, nhưng lens 24–32mm cầm dọc sẽ gần hơn.</div>
-          </div>
-          <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsGridLabel">Lưới ngắm (1/3)</span>
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-grid="off" id="btnGridOff">Off</button>
@@ -8139,6 +8128,29 @@
               <button class="settings-lang-btn" type="button" data-timer="10" id="btnTimer10">10s</button>
             </div>
           </div>
+          <details class="settings-adv" id="settingsAdv">
+            <summary id="settingsAdvTitle">Nâng cao</summary>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsPhoneEqLabel">Tiêu cự camera điện thoại</span><button class="settings-info-btn" type="button" data-note="settingsPhoneEqNote" aria-label="Info">ⓘ</button>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-phoneeq="23">23</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="24">24</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="25">25</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="26">26</button>
+              <button class="settings-lang-btn" type="button" data-phoneeq="28">28</button>
+            </div>
+            <div class="settings-lang-note settings-note-long" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
+          </div>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsOrientSyncLabel">Góc nhìn dọc = ngang</span><button class="settings-info-btn" type="button" data-note="settingsOrientSyncNote" aria-label="Info">ⓘ</button>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-orientsync="1">On</button>
+              <button class="settings-lang-btn" type="button" data-orientsync="0">Off</button>
+            </div>
+            <div class="settings-lang-note settings-note-long" id="settingsOrientSyncNote">On: cầm dọc hay ngang đều ra cùng một góc nhìn (góc rộng nhất ≈ 32mm). Off: đúng từng lens, nhưng lens 24–32mm cầm dọc sẽ gần hơn.</div>
+          </div>
+            <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
+          </details>
         </div>
 
         <div class="settings-section" style="margin-bottom:4px;">
@@ -18435,6 +18447,10 @@
   let camPhotoCapsTrackId = '';
   let camPhotoCaps = null;
   /* ---- Viewfinder: Fill/Standard frame, tap readout for dials, swipe film, double-tap flip ---- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('.settings-info-btn');
+    if (b) document.getElementById(b.dataset.note)?.classList.toggle('show');
+  });
   function syncPhoneEqUI() {
     document.querySelectorAll('[data-phoneeq]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.phoneeq) === PHONE_BASE_EQ_MM));
   }
@@ -22282,7 +22298,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-2230';
+  const APP_BUILD = '20261209-0610';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22429,6 +22445,7 @@
       camTitle: 'Máy ảnh',
       gridLabel: 'Lưới ngắm (1/3)',
       phoneEqLabel: 'Tiêu cự camera điện thoại',
+      advTitle: 'Nâng cao',
       phoneEqNote: 'mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.',
       timerLabel: 'Hẹn giờ chụp',
       infoTitle: 'Ứng dụng',
@@ -22453,6 +22470,7 @@
       camTitle: 'Camera',
       gridLabel: 'Viewfinder grid (thirds)',
       phoneEqLabel: 'Phone camera focal length',
+      advTitle: 'Advanced',
       phoneEqNote: '35mm-equivalent of the main camera. See Photos → photo info (e.g. "Main Camera 24 mm"). Set it right so a 50mm lens gives a true 50mm field of view.',
       timerLabel: 'Self-timer',
       infoTitle: 'App',
@@ -22491,6 +22509,7 @@
     setText('settingsCamTitle', t.camTitle);
     setText('settingsGridLabel', t.gridLabel);
     setText('settingsPhoneEqLabel', t.phoneEqLabel);
+    setText('settingsAdvTitle', t.advTitle);
     setText('settingsPhoneEqNote', t.phoneEqNote);
     setText('settingsTimerLabel', t.timerLabel);
     setText('settingsInfoTitle', t.infoTitle);
