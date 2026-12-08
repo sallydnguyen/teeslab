@@ -7457,9 +7457,9 @@
                       <g class="vf-dp1-sign" id="vfSlrMeterMinus">
                         <line x1="71.2" y1="6.3" x2="77.2" y2="6.3"/>
                       </g>
-                      <!-- Moving vertical black DP-1 galvanometer needle inside center notch (left=+, 0=matched, right=−) -->
+                      <!-- Moving vertical red DP-1 galvanometer needle inside center notch (left=+, 0=matched, right=−) -->
                       <g class="vf-dp1-needle" id="vfSlrDp1Needle" style="transform: translateX(0px);">
-                        <rect x="44.7" y="1.8" width="2.6" height="21.0" rx="0.9" fill="#020305" stroke="rgba(255,255,255,0.22)" stroke-width="0.35"/>
+                        <rect x="44.7" y="1.8" width="2.6" height="21.0" rx="0.9" fill="#ef2b2b" stroke="rgba(255,255,255,0.55)" stroke-width="0.35"/>
                       </g>
                     </svg>
                     <span class="vf-dp1-spd-wrap"><span class="vf-slr-shutter" id="vfSlrShutterVal">250</span></span>
@@ -22320,7 +22320,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-1540';
+  const APP_BUILD = '20261208-2100';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
