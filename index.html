@@ -6705,9 +6705,7 @@
       .app-shell[data-active-tab="camera"] #view-camera .cam-top-plate,
       .app-shell[data-active-tab="camera"] #view-camera #camLensBarrel,
       .app-shell[data-active-tab="camera"] #view-camera #camComboTrio { transition: opacity .25s ease; }
-      .app-shell[data-active-tab="camera"] #view-camera.ctl-idle .cam-top-plate,
-      .app-shell[data-active-tab="camera"] #view-camera.ctl-idle #camLensBarrel,
-      .app-shell[data-active-tab="camera"] #view-camera.ctl-idle #camComboTrio { opacity: 0; pointer-events: none; }
+      .app-shell[data-active-tab="camera"] #view-camera.ctl-idle .cam-top-plate-NOHIDE { opacity: 0; pointer-events: none; }
       .app-shell[data-active-tab="camera"].picker-open #view-camera #camLensBarrel { display: none !important; }
       .app-shell[data-active-tab="camera"].picker-open .bottom-nav {
         display: grid !important; order: 2; width: 70px !important; height: 100% !important;
@@ -7031,7 +7029,7 @@
     @media (orientation: landscape) and (max-height: 580px) {
       .app-shell[data-active-tab="camera"] .cam-wrap { display: block !important; position: relative; padding: 0 !important; height: 100% !important; max-height: 100% !important; overflow: hidden; }
       .app-shell[data-active-tab="camera"] .cam-vf-box { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
-      .app-shell[data-active-tab="camera"] .vf-bottom-hud { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+      .app-shell[data-active-tab="camera"] .vf-bottom-hud { bottom: 66px !important; }
       .app-shell[data-active-tab="camera"] #btnGearCollapse { display: none !important; }
       /* combo dock */
       .app-shell[data-active-tab="camera"] #camComboTrio {
@@ -7051,7 +7049,7 @@
       .app-shell[data-active-tab="camera"] #camComboTrio .combo-card-art img { height: 32px; max-width: 100%; }
       .app-shell[data-active-tab="camera"] #camComboTrio .card-step-btn { width: 26px; height: 40px; }
       /* DIAL arrow in the bezel strip, centre; sliders float above the dock, horizontal */
-      .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex !important; bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+      .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex !important; bottom: 66px !important; }
       .app-shell[data-active-tab="camera"].picker-open .vf-dial-arrow { display: none !important; }
       /* chips sit in the bezel strip under the frame, split left / right around the DIAL arrow; readout + RF meter float into the frame */
       .app-shell[data-active-tab="camera"] .vf-bottom-hud { left: 50% !important; right: auto !important; width: var(--vf-stage-w, 454px); transform: translateX(-50%); justify-content: center; }
@@ -18229,7 +18227,7 @@
       if (shell && !shell.classList.contains('picker-open')) {
         v.classList.add('ctl-idle');
         // Landscape: also fold the camera / lens / film cards away (same as the arrow); the arrow brings them back.
-        if (window.matchMedia('(orientation: landscape) and (max-height: 580px)').matches && shell.dataset.activeTab === 'camera') window.__tlabSetGearCollapsed?.(true, false);
+        /* camera / lens / film cards and logo stay visible */
       }
     }, 5000);
   }
@@ -18251,7 +18249,7 @@
       try { if (typeof layoutViewfinderStage === 'function') layoutViewfinderStage(); } catch (e) {}
     };
     let init = false;
-    try { init = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    init = false; try { localStorage.setItem(KEY, '0'); } catch (e) {}
     apply(init);
     btn.addEventListener('click', () => {
       const c = !v.classList.contains('gear-collapsed');
@@ -22391,7 +22389,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-0640';
+  const APP_BUILD = '20261208-1300';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
