@@ -1898,7 +1898,7 @@
       #camLensBarrel.is-expanded {
         display: flex;
         /* Float over the lower black strip so opening the DIAL never resizes or moves the 3:2 frame */
-        position: absolute; left: 6px; right: 6px; width: auto; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; bottom: 72px; margin: 0; z-index: 12;
+        position: absolute; left: 6px; right: 6px; width: auto; max-width: calc(100% - 12px); box-sizing: border-box; overflow: hidden; bottom: 100px; margin: 0; z-index: 12;
       }
       .cam-wrap { position: relative; }
     }
@@ -6956,7 +6956,7 @@
     .cam-vf-box.vf-max .vf-bottom-hud { display: none; }
     .app-shell.picker-open .vf-dial-arrow { display: none !important; }
     @media (orientation: portrait) and (max-width: 819px) {
-      .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex; position: absolute; left: 50%; transform: translateX(-50%); bottom: 5px; z-index: 6; width: 56px; height: 22px; align-items: center; justify-content: center; padding: 0; border-radius: 11px; cursor: pointer; background: rgba(8,10,14,0.6); color: var(--cyan, #22d3ee); border: 1px solid rgba(34,211,238,0.45); font-size: 20px; line-height: 1; -webkit-tap-highlight-color: transparent; }
+      .app-shell[data-active-tab="camera"] .vf-dial-arrow { display: flex; position: absolute; left: 50%; transform: translateX(-50%); bottom: 5px; z-index: 14; width: 56px; height: 22px; align-items: center; justify-content: center; padding: 0; border-radius: 11px; cursor: pointer; background: rgba(8,10,14,0.6); color: var(--cyan, #22d3ee); border: 1px solid rgba(34,211,238,0.45); font-size: 20px; line-height: 1; -webkit-tap-highlight-color: transparent; }
       /* Arrow sits in the black bezel strip; the light meters move up onto the live view (chip-row level, centre gap) */
       .cam-vf-box .vf-rf-meter { bottom: 40px; }
       .cam-vf-box.vf-fill .vf-bottom-hud, .cam-vf-box .vf-bottom-hud { bottom: 3px; }
@@ -22320,7 +22320,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261208-1450';
+  const APP_BUILD = '20261208-1540';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
