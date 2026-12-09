@@ -7,7 +7,7 @@ const OUT = path.join(ROOT, 'www');
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-const FILES = ['index.html', 'manifest.json', 'logo.jpg', 'version.json', 'sw.js'];
+const FILES = ['index.html', 'content-manager.js', 'manifest.json', 'logo.jpg', 'version.json', 'sw.js'];
 for (const f of FILES) {
   const src = path.join(ROOT, f);
   if (fs.existsSync(src)) {

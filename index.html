@@ -7068,6 +7068,7 @@
       .app-shell[data-active-tab="camera"].picker-open #filmBrandPills { display: none !important; }
     }
 </style>
+<script src="./content-manager.js"></script>
 </head>
 <body>
   <div class="ios-statusbar-shield" aria-hidden="true"></div>
@@ -8542,6 +8543,8 @@
     film.subtitle = FILM_SUBTITLES_EN[film.id];
     film.isPopular = POPULAR_BEST_FILM_SET.has(film.id);
   });
+  // Apply device-local catalogue changes before the interface renders.
+  window.TLabContentManager?.apply?.(FILM_STOCKS);
 
   const FILM_VIBE_META = {
     hk: { label: 'HK Style', badge: 'HK', shortLabel: 'HK', className: 'is-hk', infoClass: 'vibe-hk' },
