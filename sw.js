@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const CACHE_NAME = 'tees-lab-shell-v303';
+=======
+const CACHE_NAME = 'tees-lab-shell-v300';
+>>>>>>> parent of 007c8f0 (Settings: manual portrait viewfinder rotation override (Auto/0/90/180/-90))
 const CORE_FILES = [
   './', './index.html', './manifest.json', './logo.jpg', './version.json',
   './assets/samples/coffee.jpg',
