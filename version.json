@@ -1,10 +1,5 @@
 {
   "name": "T-Lab Film",
-<<<<<<< HEAD
-  "version": "2.4.215",
-  "build": "20261209-2035"
-=======
-  "version": "2.4.212",
-  "build": "20261209-1250"
->>>>>>> parent of 007c8f0 (Settings: manual portrait viewfinder rotation override (Auto/0/90/180/-90))
+  "version": "2.4.216",
+  "build": "20261209-2050"
 }

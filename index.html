@@ -8142,6 +8142,16 @@
             </div>
             <div class="settings-lang-note settings-note-long" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
           </div>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label">Xoay khung dọc / Portrait rotation</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-vfrot="auto">Auto</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="0">0°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="90">90°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="180">180°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="-90">-90°</button>
+            </div>
+          </div>
             <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
           </details>
         </div>
@@ -15629,17 +15639,26 @@
   const camVideo = document.getElementById('camVideo');
   // If the phone is upright but the camera still delivers landscape frames (orientation not yet swapped), turn them upright in software.
   let tlabUprightCv = null, tlabUprightCtx = null;
+  let TLAB_VF_ROT = 'auto';
+  try { TLAB_VF_ROT = localStorage.getItem('tlab_vf_rot') || 'auto'; } catch (_) {}
+  window.__tlabSetVfRot = v => { TLAB_VF_ROT = String(v); try { localStorage.setItem('tlab_vf_rot', TLAB_VF_ROT); } catch (_) {} cameraLastStaticKey = ''; };
+  window.__tlabGetVfRot = () => TLAB_VF_ROT;
   function tlabUpright(v) {
     try {
       if (!v || v.tagName !== 'VIDEO') return v;
       const w = v.videoWidth, h = v.videoHeight;
-      if (!w || !h || !(window.innerHeight > window.innerWidth) || w <= h) return v;
+      if (!w || !h || !(window.innerHeight > window.innerWidth)) return v;
+      let deg = null;
+      if (TLAB_VF_ROT !== 'auto') deg = parseInt(TLAB_VF_ROT, 10) || 0;
+      else if (w > h) deg = (screen.orientation && screen.orientation.angle === 180) ? 90 : -90;
+      if (!deg) return v;
       if (!tlabUprightCv) { tlabUprightCv = document.createElement('canvas'); tlabUprightCtx = tlabUprightCv.getContext('2d'); }
-      if (tlabUprightCv.width !== h || tlabUprightCv.height !== w) { tlabUprightCv.width = h; tlabUprightCv.height = w; }
-      const ang = (screen.orientation && screen.orientation.angle === 180) ? Math.PI / 2 : -Math.PI / 2;
+      const swap = Math.abs(deg) % 180 === 90;
+      const cw = swap ? h : w, ch = swap ? w : h;
+      if (tlabUprightCv.width !== cw || tlabUprightCv.height !== ch) { tlabUprightCv.width = cw; tlabUprightCv.height = ch; }
       tlabUprightCtx.setTransform(1, 0, 0, 1, 0, 0);
-      tlabUprightCtx.translate(h / 2, w / 2);
-      tlabUprightCtx.rotate(ang);
+      tlabUprightCtx.translate(cw / 2, ch / 2);
+      tlabUprightCtx.rotate(deg * Math.PI / 180);
       tlabUprightCtx.drawImage(v, -w / 2, -h / 2);
       return tlabUprightCv;
     } catch (_) { return v; }
@@ -18455,6 +18474,17 @@
     const b = e.target.closest?.('.settings-info-btn');
     if (b) document.getElementById(b.dataset.note)?.classList.toggle('show');
   });
+  function syncVfRotUI() {
+    const cur = window.__tlabGetVfRot?.();
+    document.querySelectorAll('[data-vfrot]').forEach(b => b.classList.toggle('active', b.dataset.vfrot === cur));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-vfrot]');
+    if (!b) return;
+    window.__tlabSetVfRot(b.dataset.vfrot);
+    syncVfRotUI();
+  });
+  setTimeout(syncVfRotUI, 0);
   function syncPhoneEqUI() {
     document.querySelectorAll('[data-phoneeq]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.phoneeq) === PHONE_BASE_EQ_MM));
   }
@@ -22290,11 +22320,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-<<<<<<< HEAD
-  const APP_BUILD = '20261209-2035';
-=======
-  const APP_BUILD = '20261209-1250';
->>>>>>> parent of 007c8f0 (Settings: manual portrait viewfinder rotation override (Auto/0/90/180/-90))
+  const APP_BUILD = '20261209-2050';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
