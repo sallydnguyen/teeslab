@@ -7559,9 +7559,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.217 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.217 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.217 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -12054,7 +12054,10 @@
     if (z <= 1) return 1;
     const sw = (srcW / srcH) > outRatio ? srcH * outRatio : srcW;
     const sh = (srcW / srcH) > outRatio ? srcH : srcW / outRatio;
-    return Math.max(1, z * Math.max(sw, sh) / Math.max(srcW, srcH));
+    // An upright (3:4) stream covers only ~3/4 of the field of view a sideways (4:3) stream spans along its long side,
+    // so lenses would look 1.33x closer held upright; scale the zoom back so both orientations frame the same view.
+    const share = srcH > srcW ? (window.__tlabPortraitShare || 0.75) : 1;
+    return Math.max(1, z * share * Math.max(sw, sh) / Math.max(srcW, srcH));
   }
   function drawCameraFrameSource(targetCtx, source, outW, outH, zoomFactor = 1.0) {
     const srcW = source.videoWidth || source.width || outW;
@@ -22273,7 +22276,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261209-2105';
+  const APP_BUILD = '20261210-0648';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
