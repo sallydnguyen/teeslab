@@ -8143,12 +8143,14 @@
             <div class="settings-lang-note settings-note-long" id="settingsPhoneEqNote">mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.</div>
           </div>
           <div class="settings-opt-row">
-            <span class="settings-opt-label" id="settingsOrientSyncLabel">Góc nhìn dọc = ngang</span><button class="settings-info-btn" type="button" data-note="settingsOrientSyncNote" aria-label="Info">ⓘ</button>
+            <span class="settings-opt-label">Xoay khung dọc / Portrait rotation</span>
             <div class="settings-lang-switch settings-opt-switch">
-              <button class="settings-lang-btn" type="button" data-orientsync="1">On</button>
-              <button class="settings-lang-btn" type="button" data-orientsync="0">Off</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="auto">Auto</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="0">0°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="90">90°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="180">180°</button>
+              <button class="settings-lang-btn" type="button" data-vfrot="-90">-90°</button>
             </div>
-            <div class="settings-lang-note settings-note-long" id="settingsOrientSyncNote">On: cầm dọc hay ngang đều ra cùng một góc nhìn (góc rộng nhất ≈ 32mm). Off: đúng từng lens, nhưng lens 24–32mm cầm dọc sẽ gần hơn.</div>
           </div>
             <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
           </details>
@@ -11290,7 +11292,7 @@
       let edgeEnergy = 0.08;
       let skyScore = 0;
       try {
-        const src = hasLiveVideo ? camVideo : getCameraSimulatorSource(true);
+        const src = hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(true);
         if (src) {
           const srcW = src.videoWidth || src.width || 300;
           const srcH = src.videoHeight || src.height || 200;
@@ -11761,11 +11763,13 @@
   try { ['tlab_vf_v2','tlab_vf_fill'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   function vfFillActive() { return !!window.matchMedia?.('(orientation: portrait) and (max-width: 819px)')?.matches; }
   function getBodyAspect(body, lens) {
+    const upright = !isCameraViewportLandscape();
+    const turn = r => (upright && r > 1) ? 1 / r : r;
     if (body?.id === 'half-frame' && !state.hfDiptychMode) {
-      return 4 / 3;
+      return turn(4 / 3);
     }
     if (body?.id === 'pns' && state.pnsPanorama) {
-      return 36 / 13;
+      return turn(36 / 13);
     }
     let base;
     if (body?.id === 'instax') {
@@ -11774,12 +11778,9 @@
     } else {
       base = lens?.formatAspect || body?.aspect || (3 / 2);
     }
-    // Turn the frame with the phone: tall when held upright, wide when held sideways.
-    if (base === 1 || body?.id === 'half-frame') return base;
-    const long = Math.max(base, 1 / base);
-    // 35mm film frame is always 3:2 landscape, whichever way the phone is held.
-    // Every body keeps its own film format (3:2, 6x6 square, 4:3 ...) laid out landscape; it never turns with the phone.
-    return long;
+    // The frame turns with the phone: 3:2 held sideways, 2:3 held upright (same long side, so the same field of view per lens).
+    if (base === 1) return base;
+    return turn(Math.max(base, 1 / base));
   }
 
   function isMediumFormatBody(bodyOrId) {
@@ -12058,16 +12059,9 @@
   // Scale and center the sensor image to cover the target frame canvas
   // Field of view along the frame's long side must be the lens's, whatever the frame/stream orientation: a landscape frame cut from an
   // upright 3:4 stream only spans the sensor's SHORT side, so the nominal zoom is reduced (never below 1x, the widest the stream can give).
-  // Held upright, a 3:2 frame only spans the sensor's short side (3/4 of the long side), so lenses wider than ~32mm cannot be matched.
-  // "Sync" floors every lens crop at 4/3 so portrait and landscape give exactly the same field of view.
-  let TLAB_SYNC_ORIENT = true;
-  try { TLAB_SYNC_ORIENT = localStorage.getItem('tlab_sync_orient') !== '0'; } catch (_) {}
-  window.__tlabSetSyncOrient = v => { TLAB_SYNC_ORIENT = !!v; try { localStorage.setItem('tlab_sync_orient', v ? '1' : '0'); } catch (_) {} };
-  window.__tlabGetSyncOrient = () => TLAB_SYNC_ORIENT;
   function tlabNormZoom(srcW, srcH, outRatio, z0) {
     let z = Math.max(1, z0 || 1);
     if (z <= 1) return 1;
-    if (TLAB_SYNC_ORIENT && z < 4 / 3) z = 4 / 3;
     const sw = (srcW / srcH) > outRatio ? srcH * outRatio : srcW;
     const sh = (srcW / srcH) > outRatio ? srcH : srcW / outRatio;
     return Math.max(1, z * Math.max(sw, sh) / Math.max(srcW, srcH));
@@ -15643,6 +15637,32 @@
 
   const vfCanvas = document.getElementById('cameraViewfinderCanvas');
   const camVideo = document.getElementById('camVideo');
+  // If the phone is upright but the camera still delivers landscape frames (orientation not yet swapped), turn them upright in software.
+  let tlabUprightCv = null, tlabUprightCtx = null;
+  let TLAB_VF_ROT = 'auto';
+  try { TLAB_VF_ROT = localStorage.getItem('tlab_vf_rot') || 'auto'; } catch (_) {}
+  window.__tlabSetVfRot = v => { TLAB_VF_ROT = String(v); try { localStorage.setItem('tlab_vf_rot', TLAB_VF_ROT); } catch (_) {} cameraLastStaticKey = ''; };
+  window.__tlabGetVfRot = () => TLAB_VF_ROT;
+  function tlabUpright(v) {
+    try {
+      if (!v || v.tagName !== 'VIDEO') return v;
+      const w = v.videoWidth, h = v.videoHeight;
+      if (!w || !h || !(window.innerHeight > window.innerWidth)) return v;
+      let deg = null;
+      if (TLAB_VF_ROT !== 'auto') deg = parseInt(TLAB_VF_ROT, 10) || 0;
+      else if (w > h) deg = (screen.orientation && screen.orientation.angle === 180) ? 90 : -90;
+      if (!deg) return v;
+      if (!tlabUprightCv) { tlabUprightCv = document.createElement('canvas'); tlabUprightCtx = tlabUprightCv.getContext('2d'); }
+      const swap = Math.abs(deg) % 180 === 90;
+      const cw = swap ? h : w, ch = swap ? w : h;
+      if (tlabUprightCv.width !== cw || tlabUprightCv.height !== ch) { tlabUprightCv.width = cw; tlabUprightCv.height = ch; }
+      tlabUprightCtx.setTransform(1, 0, 0, 1, 0, 0);
+      tlabUprightCtx.translate(cw / 2, ch / 2);
+      tlabUprightCtx.rotate(deg * Math.PI / 180);
+      tlabUprightCtx.drawImage(v, -w / 2, -h / 2);
+      return tlabUprightCv;
+    } catch (_) { return v; }
+  }
   // Keep the delivered camera stream 4:3 in BOTH orientations so a lens has the same field of view held upright or sideways.
   function tlabUpdateStreamInfo() {
     try {
@@ -17952,7 +17972,7 @@
       }
 
       const hasLiveVideo = !!(state.camStream && camVideo.readyState >= 2);
-      const src = hasLiveVideo ? camVideo : getCameraSimulatorSource(true);
+      const src = hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(true);
       if (!src) return;
 
       const gpu = getGpuCameraRenderer();
@@ -18454,6 +18474,17 @@
     const b = e.target.closest?.('.settings-info-btn');
     if (b) document.getElementById(b.dataset.note)?.classList.toggle('show');
   });
+  function syncVfRotUI() {
+    const cur = window.__tlabGetVfRot?.();
+    document.querySelectorAll('[data-vfrot]').forEach(b => b.classList.toggle('active', b.dataset.vfrot === cur));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-vfrot]');
+    if (!b) return;
+    window.__tlabSetVfRot(b.dataset.vfrot);
+    syncVfRotUI();
+  });
+  setTimeout(syncVfRotUI, 0);
   function syncPhoneEqUI() {
     document.querySelectorAll('[data-phoneeq]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.phoneeq) === PHONE_BASE_EQ_MM));
   }
@@ -18465,18 +18496,6 @@
     try { layoutViewfinderStage(); window.dispatchEvent(new Event('resize')); } catch (_) {}
   });
   setTimeout(syncPhoneEqUI, 0);
-  function syncOrientSyncUI() {
-    const on = window.__tlabGetSyncOrient?.();
-    document.querySelectorAll('[data-orientsync]').forEach(b => b.classList.toggle('active', (b.dataset.orientsync === '1') === !!on));
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest?.('[data-orientsync]');
-    if (!b) return;
-    window.__tlabSetSyncOrient(b.dataset.orientsync === '1');
-    syncOrientSyncUI();
-    try { window.__tlabStreamInfo?.(); } catch (_) {}
-  });
-  setTimeout(syncOrientSyncUI, 0);
   (function wireVfGestures() {
     const stage = document.getElementById('vfStage');
     const box = document.getElementById('camVfBox');
@@ -18632,7 +18651,7 @@
           } catch (ignored) {}
         }
       }
-      const src = stillBitmap || (hasLiveVideo ? camVideo : getCameraSimulatorSource(false));
+      const src = stillBitmap || (hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(false));
 
       const capZoom = lens.cropZoom || 1.0;
       const shotNumber = (state.camShotCount % state.camMaxShots) + 1;
@@ -22301,7 +22320,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261209-0840';
+  const APP_BUILD = '20261209-2035';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
