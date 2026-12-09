@@ -11282,7 +11282,7 @@
       let edgeEnergy = 0.08;
       let skyScore = 0;
       try {
-        const src = hasLiveVideo ? camVideo : getCameraSimulatorSource(true);
+        const src = hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(true);
         if (src) {
           const srcW = src.videoWidth || src.width || 300;
           const srcH = src.videoHeight || src.height || 200;
@@ -15627,6 +15627,23 @@
 
   const vfCanvas = document.getElementById('cameraViewfinderCanvas');
   const camVideo = document.getElementById('camVideo');
+  // If the phone is upright but the camera still delivers landscape frames (orientation not yet swapped), turn them upright in software.
+  let tlabUprightCv = null, tlabUprightCtx = null;
+  function tlabUpright(v) {
+    try {
+      if (!v || v.tagName !== 'VIDEO') return v;
+      const w = v.videoWidth, h = v.videoHeight;
+      if (!w || !h || !(window.innerHeight > window.innerWidth) || w <= h) return v;
+      if (!tlabUprightCv) { tlabUprightCv = document.createElement('canvas'); tlabUprightCtx = tlabUprightCv.getContext('2d'); }
+      if (tlabUprightCv.width !== h || tlabUprightCv.height !== w) { tlabUprightCv.width = h; tlabUprightCv.height = w; }
+      const ang = (screen.orientation && screen.orientation.angle === 180) ? Math.PI / 2 : -Math.PI / 2;
+      tlabUprightCtx.setTransform(1, 0, 0, 1, 0, 0);
+      tlabUprightCtx.translate(h / 2, w / 2);
+      tlabUprightCtx.rotate(ang);
+      tlabUprightCtx.drawImage(v, -w / 2, -h / 2);
+      return tlabUprightCv;
+    } catch (_) { return v; }
+  }
   // Keep the delivered camera stream 4:3 in BOTH orientations so a lens has the same field of view held upright or sideways.
   function tlabUpdateStreamInfo() {
     try {
@@ -17936,7 +17953,7 @@
       }
 
       const hasLiveVideo = !!(state.camStream && camVideo.readyState >= 2);
-      const src = hasLiveVideo ? camVideo : getCameraSimulatorSource(true);
+      const src = hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(true);
       if (!src) return;
 
       const gpu = getGpuCameraRenderer();
@@ -18604,7 +18621,7 @@
           } catch (ignored) {}
         }
       }
-      const src = stillBitmap || (hasLiveVideo ? camVideo : getCameraSimulatorSource(false));
+      const src = stillBitmap || (hasLiveVideo ? tlabUpright(camVideo) : getCameraSimulatorSource(false));
 
       const capZoom = lens.cropZoom || 1.0;
       const shotNumber = (state.camShotCount % state.camMaxShots) + 1;
@@ -22273,7 +22290,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261209-0950';
+  const APP_BUILD = '20261209-1250';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
