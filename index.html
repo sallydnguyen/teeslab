@@ -93,12 +93,12 @@
     }
     .h-scroll::-webkit-scrollbar { display: none; }
 
-    /* Mobile App Shell (100dvh fixed frame) */
+    /* Mobile App Shell (calc(100 * var(--tl-vh, 1dvh)) fixed frame) */
     .app-shell {
       width: 100%;
       max-width: 440px;
-      height: 100dvh;
-      max-height: 100dvh;
+      height: calc(100 * var(--tl-vh, 1dvh));
+      max-height: calc(100 * var(--tl-vh, 1dvh));
       background: var(--bg-shell);
       display: flex;
       flex-direction: column;
@@ -106,7 +106,7 @@
       position: relative;
       border-left: 1px solid #181c24;
       border-right: 1px solid #181c24;
-      padding-top: env(safe-area-inset-top);
+      padding-top: var(--sat, env(safe-area-inset-top));
     }
     /* iOS 26+ PWA: solid fixed top strip inside safe-area prevents system progressive top blur */
     .ios-statusbar-shield {
@@ -119,7 +119,7 @@
         top: 0;
         left: 0;
         right: 0;
-        height: max(8px, env(safe-area-inset-top, 0px));
+        height: max(8px, var(--sat, env(safe-area-inset-top, 0px)));
         background-color: #090b0e;
         pointer-events: none;
         z-index: 25;
@@ -526,7 +526,7 @@
       display: inline-flex;
       max-width: 100%;
       flex: 0 1 auto;
-      max-height: clamp(185px, 34dvh, 286px);
+      max-height: clamp(185px, calc(34 * var(--tl-vh, 1dvh)), 286px);
       min-width: 0;
       min-height: 0;
       align-items: center;
@@ -550,7 +550,7 @@
     #previewCanvas, #originalOverlayCanvas {
       display: block;
       max-width: 100%;
-      max-height: clamp(185px, 34dvh, 286px);
+      max-height: clamp(185px, calc(34 * var(--tl-vh, 1dvh)), 286px);
       width: auto;
       height: auto;
       object-fit: contain;
@@ -3929,8 +3929,8 @@
     }
 
     .bottom-nav {
-      height: calc(68px + env(safe-area-inset-bottom));
-      padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+      height: calc(68px + var(--sab, env(safe-area-inset-bottom)));
+      padding: 4px 12px calc(4px + var(--sab, env(safe-area-inset-bottom)));
       flex-shrink: 0;
       display: grid;
       grid-template-columns: minmax(0, 108px) auto minmax(0, 108px);
@@ -3948,7 +3948,7 @@
       color: #e2e8f0;
     }
     .app-shell[data-active-tab="darkroom"] .bottom-nav {
-      height: calc(46px + env(safe-area-inset-bottom));
+      height: calc(46px + var(--sab, env(safe-area-inset-bottom)));
       grid-template-columns: repeat(3, minmax(0, 108px));
       justify-content: center;
       gap: 10px;
@@ -4095,7 +4095,7 @@
       background: #101217;
       border-top: 1px solid #2b303c;
       border-radius: 14px 14px 0 0;
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 10px calc(10px + var(--sab, env(safe-area-inset-bottom)));
       box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.58);
       z-index: 40;
     }
@@ -4103,7 +4103,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      height: clamp(360px, 48dvh, 430px);
+      height: clamp(360px, calc(48 * var(--tl-vh, 1dvh)), 430px);
       overflow: hidden;
     }
 
@@ -4118,11 +4118,11 @@
     .sheet-backdrop.open { display: flex; }
     .sheet-card {
       width: 100%;
-      max-height: 78vh;
+      max-height: calc(78 * var(--tl-vh, 1vh));
       background: #111318;
       border-top: 1px solid #2b303c;
       border-radius: 18px 18px 0 0;
-      padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+      padding: 12px 12px calc(16px + var(--sab, env(safe-area-inset-bottom)));
       overflow-y: auto;
       scrollbar-width: none;
     }
@@ -4916,7 +4916,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px 8px;
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding-top: max(12px, var(--sat, env(safe-area-inset-top)));
       gap: 8px;
     }
     .film-sample-lb-stage {
@@ -4940,7 +4940,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+      padding: 10px 14px calc(14px + var(--sab, env(safe-area-inset-bottom)));
       border-top: 1px solid #1f2430;
       background: rgba(12, 14, 19, 0.92);
     }
@@ -4975,7 +4975,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 14px 8px;
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding-top: max(12px, var(--sat, env(safe-area-inset-top)));
       flex-shrink: 0;
       z-index: 2;
     }
@@ -5184,7 +5184,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      padding: 10px 16px calc(14px + var(--sab, env(safe-area-inset-bottom)));
       background: rgba(0, 0, 0, 0.90);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
@@ -5239,7 +5239,7 @@
       #view-darkroom .canvas-stack,
       #view-darkroom #previewCanvas,
       #view-darkroom #originalOverlayCanvas {
-        max-height: clamp(160px, 31dvh, 224px);
+        max-height: clamp(160px, calc(31 * var(--tl-vh, 1dvh)), 224px);
       }
       .lab-panel-tabs { height: 32px; }
       .lab-panel-body { padding: 6px 8px 8px; }
@@ -5400,7 +5400,7 @@
     /* Compact Docked Combo Picker on shorter viewports */
     @media (max-height: 720px) {
       .combo-dock-panel {
-        padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+        padding: 6px 10px calc(8px + var(--sab, env(safe-area-inset-bottom)));
         gap: 4px;
       }
       .clapper-col {
@@ -5424,11 +5424,11 @@
         height: 27px;
       }
       .picker-grid-3 {
-        max-height: clamp(164px, 27dvh, 210px) !important;
+        max-height: clamp(164px, calc(27 * var(--tl-vh, 1dvh)), 210px) !important;
       }
       #pickerBodyTrack.picker-grid-3,
       #pickerLensTrack.picker-grid-3 {
-        max-height: clamp(142px, 23dvh, 176px) !important;
+        max-height: clamp(142px, calc(23 * var(--tl-vh, 1dvh)), 176px) !important;
       }
     }
     @media (max-width: 390px) {
@@ -5453,7 +5453,7 @@
         width: calc(100% - 12px);
         margin: 0 6px 4px;
         height: auto !important;
-        max-height: clamp(234px, 34dvh, 278px) !important;
+        max-height: clamp(234px, calc(34 * var(--tl-vh, 1dvh)), 278px) !important;
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) 32px;
         grid-template-rows: 34px auto minmax(0, 1fr);
@@ -5658,9 +5658,9 @@
         padding: 12px;
       }
       .app-shell {
-        max-width: min(1140px, 96vw);
-        height: min(94dvh, 840px);
-        max-height: min(94dvh, 840px);
+        max-width: min(1140px, calc(96 * var(--tl-vw, 1vw)));
+        height: min(calc(94 * var(--tl-vh, 1dvh)), 840px);
+        max-height: min(calc(94 * var(--tl-vh, 1dvh)), 840px);
         border-radius: 16px;
         border: 1px solid #232936;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
@@ -5976,15 +5976,15 @@
     /* Mobile Landscape: Viewfinder on left, all controls & bottom-nav rotated to right side */
     @media (orientation: landscape) and (max-height: 580px) {
       .app-shell {
-        max-width: 100vw;
+        max-width: calc(100 * var(--tl-vw, 1vw));
         width: 100%;
-        height: 100dvh;
-        max-height: 100dvh;
+        height: calc(100 * var(--tl-vh, 1dvh));
+        max-height: calc(100 * var(--tl-vh, 1dvh));
         border-left: none;
         border-right: none;
         padding-top: 0;
-        padding-left: env(safe-area-inset-left);
-        padding-right: env(safe-area-inset-right);
+        padding-left: var(--sal, env(safe-area-inset-left));
+        padding-right: var(--sar, env(safe-area-inset-right));
       }
       .app-shell[data-active-tab="camera"] {
         flex-direction: row;
@@ -5999,7 +5999,7 @@
       }
       .app-shell[data-active-tab="camera"]:not(.picker-open) .cam-wrap {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(124px, 17vw, 152px) clamp(82px, 11vw, 102px);
+        grid-template-columns: minmax(0, 1fr) clamp(124px, calc(17 * var(--tl-vw, 1vw)), 152px) clamp(82px, calc(11 * var(--tl-vw, 1vw)), 102px);
         grid-template-rows: 28px minmax(0, 1fr);
         align-items: stretch;
         justify-content: stretch;
@@ -6007,7 +6007,7 @@
         max-height: 100%;
         overflow: hidden;
         gap: 4px 6px;
-        padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+        padding: 4px 6px calc(4px + var(--sab, env(safe-area-inset-bottom)));
       }
       .app-shell[data-active-tab="camera"] .cam-top-plate {
         grid-column: 1;
@@ -6336,7 +6336,7 @@
         justify-items: center;
         align-items: center;
         gap: 6px;
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        padding: 6px 4px calc(6px + var(--sab, env(safe-area-inset-bottom)));
         border-top: none;
         border-left: 1px solid #1b1f27;
       }
@@ -6380,14 +6380,14 @@
       }
       .app-shell[data-active-tab="camera"].picker-open .cam-wrap {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(124px, 17vw, 152px);
+        grid-template-columns: minmax(0, 1fr) clamp(124px, calc(17 * var(--tl-vw, 1vw)), 152px);
         grid-template-rows: 28px minmax(0, 1fr);
         align-items: stretch;
         justify-content: stretch;
         height: 100%;
         max-height: 100%;
         overflow: hidden;
-        padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+        padding: 4px 6px calc(4px + var(--sab, env(safe-area-inset-bottom)));
         gap: 4px 6px;
       }
       .app-shell[data-active-tab="camera"].picker-open .cam-vf-box {
@@ -6400,9 +6400,9 @@
       }
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
         order: 1;
-        width: clamp(92px, 12.5vw, 114px);
-        flex: 0 0 clamp(92px, 12.5vw, 114px);
-        margin: 4px 6px calc(4px + env(safe-area-inset-bottom)) 0;
+        width: clamp(92px, calc(12.5 * var(--tl-vw, 1vw)), 114px);
+        flex: 0 0 clamp(92px, calc(12.5 * var(--tl-vw, 1vw)), 114px);
+        margin: 4px 6px calc(4px + var(--sab, env(safe-area-inset-bottom))) 0;
         height: auto !important;
         max-height: 100% !important;
         align-self: stretch;
@@ -6467,8 +6467,8 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) 70px;
         grid-template-rows: 34px minmax(0, 1fr);
-        padding-left: env(safe-area-inset-left);
-        padding-right: env(safe-area-inset-right);
+        padding-left: var(--sal, env(safe-area-inset-left));
+        padding-right: var(--sar, env(safe-area-inset-right));
       }
       .app-shell[data-active-tab="darkroom"] .topbar {
         grid-column: 1;
@@ -6501,8 +6501,8 @@
         max-height: 100%;
       }
       .app-shell[data-active-tab="darkroom"] #view-darkroom .lab-panel-dock {
-        width: clamp(248px, 34vw, 310px);
-        flex: 0 0 clamp(248px, 34vw, 310px);
+        width: clamp(248px, calc(34 * var(--tl-vw, 1vw)), 310px);
+        flex: 0 0 clamp(248px, calc(34 * var(--tl-vw, 1vw)), 310px);
         border-left: 1px solid #1e222b;
       }
       .app-shell[data-active-tab="darkroom"] #view-darkroom .lab-panel-tabs {
@@ -6520,7 +6520,7 @@
         grid-template-rows: auto auto auto;
         align-content: center;
         gap: 10px;
-        padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+        padding: 8px 5px calc(8px + var(--sab, env(safe-area-inset-bottom)));
         border-top: none;
         border-left: 1px solid #1b1f27;
       }
@@ -6539,10 +6539,10 @@
         font-size: 9.5px;
       }
       .sheet-card {
-        max-height: 90dvh;
-        max-width: min(92vw, 680px);
+        max-height: calc(90 * var(--tl-vh, 1dvh));
+        max-width: min(calc(92 * var(--tl-vw, 1vw)), 680px);
         margin: 0 auto;
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        padding: 10px 14px calc(10px + var(--sab, env(safe-area-inset-bottom)));
       }
       .contact-grid-2 {
         grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
@@ -6612,9 +6612,9 @@
     @media (orientation: landscape) and (max-height: 580px) {
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
         position: fixed !important; z-index: 40;
-        top: 4px; bottom: calc(4px + env(safe-area-inset-bottom));
-        right: calc(70px + 6px + env(safe-area-inset-right));
-        width: clamp(88px, 12vw, 100px) !important; flex: none !important;
+        top: 4px; bottom: calc(4px + var(--sab, env(safe-area-inset-bottom)));
+        right: calc(70px + 6px + var(--sar, env(safe-area-inset-right)));
+        width: clamp(88px, calc(12 * var(--tl-vw, 1vw)), 100px) !important; flex: none !important;
         margin: 0 !important;
         padding: 4px;
         grid-template-columns: minmax(0, 1fr);
@@ -6695,12 +6695,12 @@
       .app-shell[data-active-tab="camera"] #view-camera #camLensBarrel,
       .app-shell[data-active-tab="camera"].picker-open #view-camera #camLensBarrel {
         position: absolute !important; z-index: 7; top: 36px; bottom: 4px; height: auto !important; max-height: none !important;
-        right: calc(clamp(56px, 7.5vw, 68px) + 12px); width: clamp(124px, 17vw, 152px);
+        right: calc(clamp(56px, calc(7.5 * var(--tl-vw, 1vw)), 68px) + 12px); width: clamp(124px, calc(17 * var(--tl-vw, 1vw)), 152px);
         background: rgba(8, 10, 14, 0.55); border-radius: 10px; margin: 0 !important;
       }
       .app-shell[data-active-tab="camera"] #view-camera #camComboTrio {
         position: absolute !important; z-index: 7; top: 36px; bottom: 4px; right: 6px; height: auto !important;
-        width: clamp(56px, 7.5vw, 68px);
+        width: clamp(56px, calc(7.5 * var(--tl-vw, 1vw)), 68px);
       }
       .app-shell[data-active-tab="camera"] #view-camera .cam-top-plate,
       .app-shell[data-active-tab="camera"] #view-camera #camLensBarrel,
@@ -6739,13 +6739,13 @@
     .pwa-install-banner {
       position: fixed;
       left: 50%;
-      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(68px + var(--sab, env(safe-area-inset-bottom, 0px)));
       transform: translateX(-50%);
       z-index: 950;
       display: none;
       align-items: center;
       gap: 10px;
-      max-width: min(92vw, 420px);
+      max-width: min(calc(92 * var(--tl-vw, 1vw)), 420px);
       padding: 8px 10px 8px 12px;
       border-radius: 14px;
       background: rgba(17, 21, 30, 0.94);
@@ -6774,11 +6774,11 @@
     }
     @media (orientation: landscape) and (max-height: 580px) {
       .pwa-install-banner {
-        bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(6px + var(--sab, env(safe-area-inset-bottom, 0px)));
         padding: 5px 8px 5px 10px;
         gap: 6px;
         border-radius: 10px;
-        max-width: min(84vw, 370px);
+        max-width: min(calc(84 * var(--tl-vw, 1vw)), 370px);
       }
       .pwa-install-banner-title {
         font-size: 11px;
@@ -6916,7 +6916,7 @@
     .pwa-install-banner { width: max-content; }
     /* Settings gear: one fixed spot on every tab */
     .app-shell .cam-settings-btn, .app-shell #btnTopSettings {
-      position: fixed !important; right: 10px; top: calc(env(safe-area-inset-top, 0px) + 10px);
+      position: fixed !important; right: 10px; top: calc(var(--sat, env(safe-area-inset-top, 0px)) + 10px);
       width: 24px; height: 24px; min-width: 24px; padding: 0; margin: 0; z-index: 60; font-size: 13px;
     }
     .app-shell .cam-settings-btn { display: inline-flex; }
@@ -6940,7 +6940,7 @@
         linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgba(255,255,255,0.28) calc(33.333% - 0.5px), rgba(255,255,255,0.28) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), rgba(255,255,255,0.28) calc(66.666% - 0.5px), rgba(255,255,255,0.28) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)); }
     #camVfBox.show-grid .vf-grid { display: block; }
     .vf-timer-count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; z-index: 9;
-      font-size: clamp(64px, 22vw, 120px); font-weight: 800; color: rgba(255,255,255,0.92); text-shadow: 0 4px 24px rgba(0,0,0,0.6); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      font-size: clamp(64px, calc(22 * var(--tl-vw, 1vw)), 120px); font-weight: 800; color: rgba(255,255,255,0.92); text-shadow: 0 4px 24px rgba(0,0,0,0.6); font-family: 'JetBrains Mono', ui-monospace, monospace; }
     .vf-timer-count.on { display: flex; }
     .settings-opt-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 10px; }
     .settings-opt-label { font-size: 12px; color: #e2e8f0; }
@@ -7014,7 +7014,7 @@
       .app-shell[data-active-tab="camera"] .vf-bottom-hud { bottom: 66px !important; }
       /* combo dock */
       .app-shell[data-active-tab="camera"] #camComboTrio {
-        position: absolute !important; left: 6px; right: 6px; bottom: calc(4px + env(safe-area-inset-bottom)); top: auto !important; height: 56px; width: auto !important; max-width: none !important;
+        position: absolute !important; left: 6px; right: 6px; bottom: calc(4px + var(--sab, env(safe-area-inset-bottom))); top: auto !important; height: 56px; width: auto !important; max-width: none !important;
         margin: 0 !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; z-index: 9; flex-direction: row;
       }
       .app-shell[data-active-tab="camera"] #camComboTrio .combo-card {
@@ -7046,12 +7046,12 @@
       .app-shell[data-active-tab="camera"] #camLensBarrel { display: none !important; }
       .app-shell[data-active-tab="camera"] #camLensBarrel.is-expanded {
         display: flex !important; position: absolute !important; left: 6px; right: 6px; width: auto; max-width: calc(100% - 12px); box-sizing: border-box;
-        bottom: calc(66px + env(safe-area-inset-bottom)) !important; top: auto !important; margin: 0; z-index: 12; flex-direction: column; overflow: hidden;
+        bottom: calc(66px + var(--sab, env(safe-area-inset-bottom))) !important; top: auto !important; margin: 0; z-index: 12; flex-direction: column; overflow: hidden;
       }
       /* picker: horizontal strip of square tiles just above the dock (dock cards stay visible to switch BODY / LENS / FILM) */
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
-        top: auto !important; left: 6px !important; right: calc(76px + env(safe-area-inset-right)) !important; width: auto !important;
-        bottom: calc(64px + env(safe-area-inset-bottom)) !important; height: 104px;
+        top: auto !important; left: 6px !important; right: calc(76px + var(--sar, env(safe-area-inset-right))) !important; width: auto !important;
+        bottom: calc(64px + var(--sab, env(safe-area-inset-bottom))) !important; height: 104px;
         grid-template-rows: minmax(0, 1fr) !important; z-index: 40;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-section.active { grid-row: 1 !important; }
@@ -7067,10 +7067,203 @@
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile { width: 88px !important; height: 88px !important; aspect-ratio: auto; }
       .app-shell[data-active-tab="camera"].picker-open #filmBrandPills { display: none !important; }
     }
-</style>
+
+    /* ===== tlrot: camera screen keeps its portrait layout when the phone is held sideways; only labels turn ===== */
+    html.tl-rot-on, html.tl-rot-on body { overflow: hidden; }
+    html.tl-rot-on .app-shell {
+      position: fixed; left: 0; top: 0;
+      width: var(--tl-lw); height: var(--tl-lh); max-width: none; max-height: none;
+      transform-origin: 0 0; border: 0;
+    }
+    html.tl-rot-on.tl-ccw .app-shell { transform: translateY(var(--tl-H)) rotate(-90deg); }
+    html.tl-rot-on.tl-cw .app-shell { transform: translateX(var(--tl-W)) rotate(90deg); }
+
+    /* ===== tlrot-labels ===== */
+    html.tl-rot-on.tl-ccw { --tl-r: 90deg; --tl-o: 0 0; }
+    html.tl-rot-on.tl-cw { --tl-r: -90deg; --tl-o: 100% 0; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(
+      .cam-mini-logo, .cam-settings-btn, .cam-counter-slot, .cam-film-window,
+      .vf-badge-btn, #btnDialArrow, .bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn,
+      #btnShutter, .vf-slr-aperture, .vf-slr-shutter, .vf-rf-focal-tag, .vf-mf-format-tag,
+      .vf-rec-badge, .vf-timer-count, .vf-pns-lcd-val, .vf-pns-mode-badge, .combo-card
+    ) { rotate: var(--tl-r); }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] .vf-badge-btn { scale: .75; translate: 0 -10px; white-space: nowrap; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.cam-counter-slot, .cam-film-window) { transform-origin: var(--tl-o); white-space: nowrap; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn) { scale: .72; translate: 0 -8px; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card {
+      width: 56px !important; height: 121px !important; min-width: 0 !important; justify-self: center; align-self: center; margin: -32px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; box-sizing: border-box; overflow: hidden;
+    }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-val { font-size: 10px; line-height: 1.1; white-space: normal; text-align: center; max-width: 100%; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-nav-row { gap: 0; width: 100%; justify-content: space-between; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-art { transform: scale(.8); }
+    </style>
 <script src="./content-manager.js"></script>
 </head>
 <body>
+<script>
+/* tlrot: fixed-portrait camera UI. When the phone is held sideways the camera screen keeps its portrait layout
+   (buttons stay where the thumbs expect them) and only the labels turn. Everything else uses the normal layout. */
+(function () {
+  'use strict';
+  var de = document.documentElement;
+  var nW = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+  var nH = Object.getOwnPropertyDescriptor(window, 'innerHeight');
+  var getW = function () { return nW && nW.get ? nW.get.call(window) : window.innerWidth; };
+  var getH = function () { return nH && nH.get ? nH.get.call(window) : window.innerHeight; };
+  var origMM = window.matchMedia.bind(window);
+  var A = { active: false, ccw: true, W: 0, H: 0, lw: 0, lh: 0 };
+  window.__tlRot = A;
+  var isPhone = function () {
+    var s = Math.min(screen.width || 9999, screen.height || 9999);
+    return s <= 520 || (origMM('(pointer: coarse)').matches && s <= 900);
+  };
+  var shell = null;
+  var getShell = function () { return shell || (shell = document.querySelector('.app-shell')); };
+  // ---- media query evaluation with the virtual (portrait) viewport -------------------------------------------------
+  function evalCond(tok) {
+    tok = tok.trim().replace(/^\(|\)$/g, '');
+    var m = tok.match(/^(min-|max-)?(width|height)\s*:\s*([\d.]+)px$/);
+    if (m) {
+      var v = m[2] === 'width' ? A.lw : A.lh, n = parseFloat(m[3]);
+      return m[1] === 'min-' ? v >= n : m[1] === 'max-' ? v <= n : v === n;
+    }
+    m = tok.match(/^orientation\s*:\s*(portrait|landscape)$/);
+    if (m) return (A.lw > A.lh ? 'landscape' : 'portrait') === m[1];
+    if (/^(screen|all)$/.test(tok)) return true;
+    try { return origMM('(' + tok + ')').matches; } catch (e) { return false; }
+  }
+  function evalQuery(q) {
+    return q.split(',').some(function (part) {
+      part = part.trim();
+      var neg = false;
+      if (/^not\s+/.test(part)) { neg = true; part = part.replace(/^not\s+/, ''); }
+      part = part.replace(/^only\s+/, '');
+      var ok = part.split(/\s+and\s+/).every(evalCond);
+      return neg ? !ok : ok;
+    });
+  }
+  var mqRules = null;
+  function collectRules(list, out) {
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.media && r.media.mediaText !== undefined && r.type === 4) out.push({ r: r, orig: r.media.mediaText });
+      if (r.cssRules && r.cssRules.length) collectRules(r.cssRules, out);
+    }
+  }
+  function applyMedia(on) {
+    if (!mqRules) {
+      mqRules = [];
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        try { collectRules(document.styleSheets[i].cssRules, mqRules); } catch (e) {}
+      }
+    }
+    mqRules.forEach(function (x) {
+      try { x.r.media.mediaText = on ? (evalQuery(x.orig) ? 'all' : 'not all') : x.orig; } catch (e) {}
+    });
+  }
+  // ---- geometry shims --------------------------------------------------------------------------------------------
+  function inv(X, Y) { return A.ccw ? [A.H - Y, X] : [Y, A.W - X]; }
+  function inShell(t) { var s = getShell(); return !!(s && t && t.nodeType === 1 && s.contains(t)); }
+  Object.defineProperty(window, 'innerWidth', { configurable: true, get: function () { return A.active ? A.lw : getW(); } });
+  Object.defineProperty(window, 'innerHeight', { configurable: true, get: function () { return A.active ? A.lh : getH(); } });
+  var origRect = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function () {
+    var r = origRect.call(this);
+    if (!A.active || !inShell(this)) return r;
+    var p1 = inv(r.left, r.top), p2 = inv(r.right, r.bottom);
+    var l = Math.min(p1[0], p2[0]), t = Math.min(p1[1], p2[1]);
+    return new DOMRect(l, t, Math.abs(p2[0] - p1[0]), Math.abs(p2[1] - p1[1]));
+  };
+  function patchXY(proto) {
+    ['clientX', 'clientY'].forEach(function (k) {
+      var dx = Object.getOwnPropertyDescriptor(proto, 'clientX'), dy = Object.getOwnPropertyDescriptor(proto, 'clientY');
+      if (!dx || !dy) return;
+      Object.defineProperty(proto, k, {
+        configurable: true,
+        get: function () {
+          var x = dx.get.call(this), y = dy.get.call(this);
+          if (!A.active || !inShell(this.target)) return k === 'clientX' ? x : y;
+          var p = inv(x, y);
+          return k === 'clientX' ? p[0] : p[1];
+        }
+      });
+    });
+  }
+  patchXY(MouseEvent.prototype);
+  if (window.Touch) patchXY(Touch.prototype);
+  window.matchMedia = function (q) {
+    var real = origMM(q);
+    if (!A.active) return real;
+    return {
+      matches: evalQuery(q), media: q, onchange: null,
+      addEventListener: function () {}, removeEventListener: function () {},
+      addListener: function () {}, removeListener: function () {}, dispatchEvent: function () { return false; }
+    };
+  };
+  // ---- activation ------------------------------------------------------------------------------------------------
+  function angleCcw() {
+    var a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle
+      : (typeof window.orientation === 'number' ? window.orientation : 90);
+    a = ((a % 360) + 360) % 360;
+    return a !== 270;          // 90 -> device turned counter-clockwise; 270 -> clockwise
+  }
+  var insets = { t: 59, b: 34 };
+  try { var si = JSON.parse(localStorage.getItem('tl_insets') || 'null'); if (si && si.t >= 0) insets = si; } catch (e) {}
+  function measureInsets() {
+    if (A.active || getW() > getH()) return;
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
+    document.body.appendChild(p);
+    var cs = getComputedStyle(p), t = parseFloat(cs.paddingTop) || 0, b = parseFloat(cs.paddingBottom) || 0;
+    p.remove();
+    if (t > 0 || b > 0) { insets = { t: t, b: b }; try { localStorage.setItem('tl_insets', JSON.stringify(insets)); } catch (e) {} }
+  }
+  var OVL = '#settingsBackdrop.open,#filmInfoBackdrop.open,#pwaSheetBackdrop.open,#presetSaveBackdrop.open,#exportSheetBackdrop.open,#comboSheet.open,#sampleSheet.open,#contactSheet.open,#filmSampleLightbox.open,.app-shell.picker-open,[class*="backdrop"].open,[class*="lightbox"].open';
+  var busy = false;
+  function sync() {
+    if (busy || !document.body) return;
+    busy = true;
+    try {
+      var s = getShell();
+      var W = getW(), H = getH();
+      var want = !!s && isPhone() && W > H && s.getAttribute('data-active-tab') === 'camera' && !window.__tlForceOff && !document.querySelector(OVL);
+      var ccw = angleCcw();
+      if (!want) measureInsets();
+      if (want === A.active && (!want || (A.ccw === ccw && A.W === W && A.H === H))) return;
+      A.active = want; A.ccw = ccw;
+      if (want) { A.W = W; A.H = H; A.lw = H; A.lh = W; }
+      else { A.lw = W; A.lh = H; }
+      var st = de.style;
+      if (want) {
+        st.setProperty('--tl-lw', A.lw + 'px'); st.setProperty('--tl-lh', A.lh + 'px');
+        st.setProperty('--tl-W', W + 'px'); st.setProperty('--tl-H', H + 'px');
+        st.setProperty('--tl-vh', (A.lh / 100) + 'px'); st.setProperty('--tl-dvh', (A.lh / 100) + 'px'); st.setProperty('--tl-vw', (A.lw / 100) + 'px');
+        st.setProperty('--sat', insets.t + 'px'); st.setProperty('--sab', insets.b + 'px');
+        st.setProperty('--sal', '0px'); st.setProperty('--sar', '0px');
+        de.classList.add('tl-rot-on'); de.classList.toggle('tl-ccw', ccw); de.classList.toggle('tl-cw', !ccw);
+      } else {
+        ['--tl-lw', '--tl-lh', '--tl-W', '--tl-H', '--tl-vh', '--tl-dvh', '--tl-vw', '--sat', '--sab', '--sal', '--sar'].forEach(function (k) { st.removeProperty(k); });
+        de.classList.remove('tl-rot-on', 'tl-ccw', 'tl-cw');
+      }
+      applyMedia(want);
+      window.dispatchEvent(new Event('resize'));
+    } finally { busy = false; }
+  }
+  window.__tlRotSync = sync;
+  window.__tlPhysLandscape = function () { return getW() > getH(); };
+  ['resize', 'orientationchange'].forEach(function (e) { window.addEventListener(e, function () { setTimeout(sync, 0); }, true); });
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', function () { setTimeout(sync, 60); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var s = getShell();
+    if (s && window.MutationObserver) new MutationObserver(function () { sync(); }).observe(s, { attributes: true, attributeFilter: ['data-active-tab'] });
+    if (window.MutationObserver) { var q = 0; new MutationObserver(function () { if (!q) q = setTimeout(function () { q = 0; sync(); }, 30); }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true }); }
+    sync();
+  });
+  window.addEventListener('load', function () { setTimeout(sync, 300); });
+})();
+</script>
+
   <div class="ios-statusbar-shield" aria-hidden="true"></div>
   <div class="app-shell" data-active-tab="camera">
     <!-- 1. MINIMAL TOPBAR -->
@@ -7559,9 +7752,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.218 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.219 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.219 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.219 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -12049,6 +12242,38 @@
   // Scale and center the sensor image to cover the target frame canvas
   // Field of view along the frame's long side must be the lens's, whatever the frame/stream orientation: a landscape frame cut from an
   // upright 3:4 stream only spans the sensor's SHORT side, so the nominal zoom is reduced (never below 1x, the widest the stream can give).
+  // Held sideways the camera screen stays portrait (see tlrot); the sideways stream is turned to match the upright frame.
+  let tlRotCv = null;
+  function tlRotSrc(src, maxLong) {
+    const R = window.__tlRot;
+    if (!R || !R.active || !src) return src;
+    const sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
+    if (!sw || !sh || sw <= sh) return src;
+    const k = maxLong ? Math.min(1, maxLong / sw) : 1;
+    const cw = Math.round(sh * k), ch = Math.round(sw * k);
+    const cv = maxLong ? (tlRotCv || (tlRotCv = document.createElement('canvas'))) : document.createElement('canvas');
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    const c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.translate(cw / 2, ch / 2);
+    c.rotate(R.ccw ? Math.PI / 2 : -Math.PI / 2);
+    c.scale(k, k);
+    c.drawImage(src, -sw / 2, -sh / 2);
+    return cv;
+  }
+  function tlRotBack(cv) {
+    const R = window.__tlRot;
+    if (!R || !R.active || !cv || cv.width >= cv.height) return cv;
+    const o = document.createElement('canvas');
+    o.width = cv.height; o.height = cv.width;
+    const c = o.getContext('2d');
+    c.translate(o.width / 2, o.height / 2);
+    c.rotate(R.ccw ? -Math.PI / 2 : Math.PI / 2);
+    c.drawImage(cv, -cv.width / 2, -cv.height / 2);
+    cv.width = cv.height = 0;
+    return o;
+  }
+  function tlPhysLandscape() { return window.__tlPhysLandscape ? window.__tlPhysLandscape() : isCameraViewportLandscape(); }
   function tlabNormZoom(srcW, srcH, outRatio, z0) {
     let z = Math.max(1, z0 || 1);
     if (z <= 1) return 1;
@@ -12056,7 +12281,7 @@
     const sh = (srcW / srcH) > outRatio ? srcH : srcW / outRatio;
     // An upright (3:4) stream covers only ~3/4 of the field of view a sideways (4:3) stream spans along its long side,
     // so lenses would look 1.33x closer held upright; scale the zoom back so both orientations frame the same view.
-    const share = srcH > srcW ? (window.__tlabPortraitShare || 0.75) : 1;
+    const share = (srcH > srcW && !(window.__tlRot && window.__tlRot.active)) ? (window.__tlabPortraitShare || 0.75) : 1;
     return Math.max(1, z * share * Math.max(sw, sh) / Math.max(srcW, srcH));
   }
   function drawCameraFrameSource(targetCtx, source, outW, outH, zoomFactor = 1.0) {
@@ -15657,7 +15882,7 @@
       try {
         const track = state.camStream?.getVideoTracks?.()[0];
         if (!track || track.readyState !== 'live') return;
-        const land = window.innerWidth > window.innerHeight;
+        const land = tlPhysLandscape();
         const w = camVideo.videoWidth, h = camVideo.videoHeight;
         if (w && h && Math.abs(Math.max(w, h) / Math.min(w, h) - 4 / 3) > 0.04 || (w && h && (w > h) !== land)) {
           await track.applyConstraints(getRealCameraVideoConstraints(false));
@@ -16740,7 +16965,7 @@
   }
 
   function getRealCameraVideoConstraints(hiRes = false) {
-    const land = isCameraViewportLandscape();
+    const land = tlPhysLandscape();
     // iPhone/iPad: switching resolution at shutter time changes the lens crop, so the photo no longer matches the live view.
     // Keep one steady 4:3 stream (what you see = what you get) and never "boost" for the shot.
     if (isAppleTouchDevice()) {
@@ -17939,7 +18164,7 @@
       }
 
       const hasLiveVideo = !!(state.camStream && camVideo.readyState >= 2);
-      const src = hasLiveVideo ? camVideo : getCameraSimulatorSource(true);
+      const src = hasLiveVideo ? tlRotSrc(camVideo, 1280) : getCameraSimulatorSource(true);
       if (!src) return;
 
       const gpu = getGpuCameraRenderer();
@@ -18124,7 +18349,7 @@
       if (!state.camStream || !state.camLiveEnabled) return;
       const track = cameraTrack();
       if (!track || track.readyState !== 'live') return;
-      const wantLandscape = isCameraViewportLandscape();
+      const wantLandscape = tlPhysLandscape();
       if (camVideo.videoWidth > 0 && camVideo.videoHeight > 0 && (camVideo.videoWidth >= camVideo.videoHeight) === wantLandscape) {
         return;
       }
@@ -18607,7 +18832,7 @@
           } catch (ignored) {}
         }
       }
-      const src = stillBitmap || (hasLiveVideo ? camVideo : getCameraSimulatorSource(false));
+      const src = tlRotSrc(stillBitmap || (hasLiveVideo ? camVideo : getCameraSimulatorSource(false)));
 
       const capZoom = lens.cropZoom || 1.0;
       const shotNumber = (state.camShotCount % state.camMaxShots) + 1;
@@ -18691,7 +18916,7 @@
         return;
       }
 
-      await saveCameraExposure(null, shotNumber, { sourceCanvas: capC, isDiptych: false });
+      await saveCameraExposure(null, shotNumber, { sourceCanvas: tlRotBack(capC), isDiptych: false });
     } catch (error) {
       showToast('Could not process this shot');
     } finally {
@@ -22276,7 +22501,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-0648';
+  const APP_BUILD = '20261210-1203';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
