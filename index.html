@@ -7088,13 +7088,15 @@
     html.tl-rot-on.tl-cw { --tl-r: -90deg; --tl-o: 100% 0; --tl-dn: 62px; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] :is(
       .cam-mini-logo, .cam-settings-btn, .cam-counter-slot, .cam-film-window,
-      .vf-badge-btn, .bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn,
+      .vf-badge-btn,
       #btnShutter, .vf-rf-focal-tag, .vf-mf-format-tag,
       .vf-rec-badge, .vf-timer-count, .vf-pns-lcd-val, .vf-pns-mode-badge, .combo-card
     ) { rotate: var(--tl-r); }
     html.tl-rot-on .app-shell[data-active-tab="camera"] .vf-badge-btn { scale: .75; translate: 0 -10px; white-space: nowrap; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.cam-counter-slot, .cam-film-window) { transform-origin: var(--tl-o); white-space: nowrap; }
-    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn) { scale: .72; translate: 0 -8px; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn) { flex-direction: row-reverse; gap: 5px; padding: 0 2px; scale: none; }
+    html.tl-rot-on.tl-cw .app-shell[data-active-tab="camera"] :is(.bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn) { flex-direction: row; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.bnav-cam-ico-wrap, .bnav-cam-lbl, .bnav-roll-btn > svg, .bnav-roll-lbl, .bnav-btn[data-tab="darkroom"] > span) { rotate: var(--tl-r); }
     html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card {
       width: 56px !important; height: 121px !important; min-width: 0 !important; justify-self: center; align-self: center; margin: -32px 0;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px; box-sizing: border-box; overflow: hidden;
@@ -7774,9 +7776,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -22540,7 +22542,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1751';
+  const APP_BUILD = '20261210-1943';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
