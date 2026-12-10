@@ -7052,9 +7052,14 @@
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
         top: 4px !important; bottom: calc(4px + var(--sab, env(safe-area-inset-bottom))) !important; left: auto !important;
         right: calc(76px + var(--sar, env(safe-area-inset-right))) !important; width: 208px !important; height: auto !important;
-        grid-template-rows: minmax(0, 1fr) !important; z-index: 40;
+        grid-template-columns: minmax(0, 1fr) 28px !important; grid-template-rows: 28px minmax(0, 1fr) !important; z-index: 40;
       }
-      .app-shell[data-active-tab="camera"].picker-open .picker-section.active { grid-row: 1 !important; }
+      /* the BODY / LENS / FILM tabs live in the panel itself, so the cards at the bottom are hidden while it is open */
+      .app-shell[data-active-tab="camera"].picker-open #camComboTrio { display: none !important; }
+      .app-shell[data-active-tab="camera"].picker-open .clapper-box { display: flex !important; grid-column: 1 !important; grid-row: 1 !important; height: 28px; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-topbar { display: flex !important; grid-column: 2 !important; grid-row: 1 !important; height: 28px; }
+      .app-shell[data-active-tab="camera"].picker-open #btnCloseComboSheet { width: 26px; height: 26px; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-section.active { grid-column: 1 / -1 !important; grid-row: 2 !important; }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3,
@@ -7769,9 +7774,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.225 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.225 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.225 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -22535,7 +22540,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1721';
+  const APP_BUILD = '20261210-1725';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
