@@ -7020,9 +7020,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.220 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.220 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.220 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -15903,9 +15903,26 @@
         photoW = photoH * targetRatio;
         w = Math.min(steadyMaxW, photoW + bezelW);
       }
-      const roundW = Math.round(w);
-      const roundH = Math.round(h);
-      const shiftY = Math.round((topReserve - botReserve) * 0.5);
+      let roundW = Math.round(w);
+      let roundH = Math.round(h);
+      let shiftY = Math.round((topReserve - botReserve) * 0.5);
+      // The frame is the same size held upright or sideways: remember the upright layout and reuse it when the screen is turned.
+      try {
+        const vk = `${Math.round(Math.min(screen.width, screen.height))}|${body.id === 'half-frame' ? 'hf' : ''}|${targetRatio.toFixed(3)}|${bh}`;
+        const R = window.__tlRot;
+        const saved = JSON.parse(localStorage.getItem('tl_vfp') || '{}');
+        if (R && R.active) {
+          const k2 = `${Math.round(Math.min(screen.width, screen.height))}|${targetRatio.toFixed(3)}`;
+          const v = saved[k2];
+          if (v && v.w > 0) { roundW = v.w; roundH = v.h; shiftY = v.s; }
+        } else if (window.innerWidth <= window.innerHeight && !document.querySelector('.app-shell.picker-open')) {
+          const k2 = `${Math.round(Math.min(screen.width, screen.height))}|${targetRatio.toFixed(3)}`;
+          if (!saved[k2] || saved[k2].w !== roundW || saved[k2].h !== roundH || saved[k2].s !== shiftY) {
+            saved[k2] = { w: roundW, h: roundH, s: shiftY };
+            localStorage.setItem('tl_vfp', JSON.stringify(saved));
+          }
+        }
+      } catch (_) {}
       const layoutKey = `${roundW}x${roundH}|${shiftY}`;
       if (stage.dataset.layoutKey !== layoutKey) {
         stage.dataset.layoutKey = layoutKey;
@@ -21769,7 +21786,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1301';
+  const APP_BUILD = '20261210-1516';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
