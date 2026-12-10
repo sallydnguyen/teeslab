@@ -7235,7 +7235,7 @@
       hint = document.createElement('div');
       hint.id = 'tlRotHint';
       hint.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(8,10,14,.96);color:#e8ecf4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 16px/1.4 system-ui,sans-serif;text-align:center;padding:24px;touch-action:none';
-      var vi = true; try { vi = (localStorage.getItem('tlab_lang_v1') || 'vi') === 'vi'; } catch (e) {}
+      var vi = true; try { vi = (localStorage.getItem('tlab_lang_v1') || 'en') === 'vi'; } catch (e) {}
       hint.innerHTML = '<div style="font-size:42px">\u{1F4F1}</div><div>' + (vi ? 'Xoay d\u1ecdc \u0111i\u1ec7n tho\u1ea1i \u0111\u1ec3 d\u00f9ng m\u00e0n h\u00ecnh n\u00e0y' : 'Rotate your phone upright to use this screen') + '</div><div style="font-weight:400;font-size:13px;opacity:.7">' + (vi ? 'Ch\u1ec9 m\u00e0n h\u00ecnh camera d\u00f9ng \u0111\u01b0\u1ee3c khi xoay ngang' : 'Only the camera screen works sideways') + '</div>';
       document.body.appendChild(hint);
     }
@@ -7774,9 +7774,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.226 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.227 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -22540,7 +22540,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1725';
+  const APP_BUILD = '20261210-1751';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22735,7 +22735,7 @@
 
   function getAppLang() {
     try { const v = localStorage.getItem(LANG_STORAGE_KEY); if (v === 'en' || v === 'vi') return v; } catch (_) {}
-    return 'vi';
+    return 'en';
   }
   function applyAppLang(lang) {
     const code = lang === 'en' ? 'en' : 'vi';
