@@ -7051,8 +7051,8 @@
       /* picker: vertical panel on the right-hand side (two columns of square tiles, swipe up/down), dock cards stay visible to switch BODY / LENS / FILM */
       .app-shell[data-active-tab="camera"].picker-open .combo-dock-panel.open {
         top: 4px !important; bottom: calc(4px + var(--sab, env(safe-area-inset-bottom))) !important; left: auto !important;
-        right: calc(76px + var(--sar, env(safe-area-inset-right))) !important; width: 208px !important; height: auto !important;
-        grid-template-columns: minmax(0, 1fr) 28px !important; grid-template-rows: 28px minmax(0, 1fr) !important; z-index: 40;
+        right: calc(76px + var(--sar, env(safe-area-inset-right))) !important; width: 112px !important; height: auto !important;
+        grid-template-columns: minmax(0, 1fr) 24px !important; grid-template-rows: 28px minmax(0, 1fr) !important; z-index: 40;
       }
       /* the BODY / LENS / FILM tabs live in the panel itself, so the cards at the bottom are hidden while it is open */
       .app-shell[data-active-tab="camera"].picker-open #camComboTrio { display: none !important; }
@@ -7064,13 +7064,14 @@
       .app-shell[data-active-tab="camera"].picker-open #pickerBodyTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerLensTrack.picker-grid-3,
       .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack.picker-grid-3 {
-        grid-auto-flow: row !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important;
-        grid-auto-columns: auto !important; grid-auto-rows: 88px !important; gap: 6px !important;
+        grid-auto-flow: row !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important;
+        grid-auto-columns: auto !important; grid-auto-rows: 78px !important; gap: 5px !important;
         overflow-x: hidden !important; overflow-y: auto !important; padding: 2px !important;
       }
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile,
-      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile { width: auto !important; height: 88px !important; aspect-ratio: auto; }
+      .app-shell[data-active-tab="camera"].picker-open #pickerFilmTrack .picker-tile { width: auto !important; height: 78px !important; aspect-ratio: auto; }
       .app-shell[data-active-tab="camera"].picker-open #filmBrandPills { display: none !important; }
+      .app-shell[data-active-tab="camera"].picker-open #btnFilmSearch { display: none !important; }
     }
 
     /* ===== tlrot: camera screen keeps its portrait layout when the phone is held sideways; only labels turn ===== */
@@ -7776,9 +7777,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.228 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.229 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.229 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.229 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -22542,7 +22543,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1943';
+  const APP_BUILD = '20261210-1953';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
