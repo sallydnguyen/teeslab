@@ -6334,11 +6334,11 @@
     html.tl-rot-on.tl-cw .app-shell { transform: translateX(var(--tl-W)) rotate(90deg); }
 
     /* ===== tlrot-labels ===== */
-    html.tl-rot-on.tl-ccw { --tl-r: 90deg; --tl-o: 0 0; }
-    html.tl-rot-on.tl-cw { --tl-r: -90deg; --tl-o: 100% 0; }
+    html.tl-rot-on.tl-ccw { --tl-r: 90deg; --tl-o: 0 0; --tl-dn: -62px; }
+    html.tl-rot-on.tl-cw { --tl-r: -90deg; --tl-o: 100% 0; --tl-dn: 62px; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] :is(
       .cam-mini-logo, .cam-settings-btn, .cam-counter-slot, .cam-film-window,
-      .vf-badge-btn, #btnDialArrow, .bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn,
+      .vf-badge-btn, .bnav-roll-btn, .bnav-group-lab .bnav-btn, .bnav-group-cam .bnav-btn,
       #btnShutter, .vf-slr-aperture, .vf-slr-shutter, .vf-rf-focal-tag, .vf-mf-format-tag,
       .vf-rec-badge, .vf-timer-count, .vf-pns-lcd-val, .vf-pns-mode-badge, .combo-card
     ) { rotate: var(--tl-r); }
@@ -6352,6 +6352,8 @@
     html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-val { font-size: 10px; line-height: 1.1; white-space: normal; text-align: center; max-width: 100%; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-nav-row { gap: 0; width: 100%; justify-content: space-between; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] .combo-card-art { transform: scale(.8); }
+        html.tl-rot-on .app-shell[data-active-tab="camera"] #vfSlrReadout { translate: var(--tl-dn) 0; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.vf-dp1-ap-wrap, .vf-dp1-spd-wrap) { overflow: visible; mask-image: none; -webkit-mask-image: none; }
     </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -7020,9 +7022,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.221 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.222 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.222 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.222 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -21786,7 +21788,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-1516';
+  const APP_BUILD = '20261210-1537';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
