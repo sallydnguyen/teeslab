@@ -8370,6 +8370,27 @@
             </div>
           </div>
           <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsSndLabel">Âm thanh màn trập</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-tlpref="snd" data-val="1" id="settingsSndOn">On</button>
+              <button class="settings-lang-btn" type="button" data-tlpref="snd" data-val="0" id="settingsSndOff">Off</button>
+            </div>
+          </div>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsHapLabel">Rung phản hồi</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-tlpref="hap" data-val="1" id="settingsHapOn">On</button>
+              <button class="settings-lang-btn" type="button" data-tlpref="hap" data-val="0" id="settingsHapOff">Off</button>
+            </div>
+          </div>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsWakeLabel">Giữ màn hình sáng</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-tlpref="wake" data-val="1" id="settingsWakeOn">On</button>
+              <button class="settings-lang-btn" type="button" data-tlpref="wake" data-val="0" id="settingsWakeOff">Off</button>
+            </div>
+          </div>
+          <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsGridLabel">Lưới ngắm (1/3)</span>
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-grid="off" id="btnGridOff">Off</button>
@@ -8409,6 +8430,10 @@
               <span id="settingsPwaLabel">📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)</span>
               <span>›</span>
             </button>
+            <button class="settings-link-row" id="btnSettingsBackup" type="button"><span id="settingsBackupLabel">💾 Sao lưu cài đặt</span><span>›</span></button>
+            <button class="settings-link-row" id="btnSettingsRestore" type="button"><span id="settingsRestoreLabel">📂 Khôi phục cài đặt</span><span>›</span></button>
+            <button class="settings-link-row" id="btnSettingsReset" type="button"><span id="settingsResetLabel">♻️ Đặt lại mặc định</span><span>›</span></button>
+            <input type="file" id="settingsRestoreFile" accept="application/json,.json" hidden>
             <button class="settings-link-row" id="btnSettingsCheckUpdate" type="button">
               <span id="settingsUpdateLabel">🔄 Kiểm tra cập nhật / tải bản mới</span>
               <span>›</span>
@@ -16034,6 +16059,7 @@
   };
 
   function playShutterSound(durationSec = null) {
+    if (window.__tlPrefs && !window.__tlPrefs.snd) return;
     if (!state.camSound) return;
     const dur = Number.isFinite(durationSec) ? durationSec : getEffectiveShutterInfo().durationSec;
     withCamAudio((ctx, out) => {
@@ -16089,6 +16115,7 @@
   }
 
   function playShutterDialClickSound(targetSpeed = null) {
+    if (window.__tlPrefs && !window.__tlPrefs.snd) return;
     if (!state.camSound) return;
     withCamAudio((ctx, out) => {
       const now = ctx.currentTime + 0.001;
@@ -22637,7 +22664,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261212-0557';
+  const APP_BUILD = '20261212-0559';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
@@ -22659,6 +22686,61 @@
       location.reload();
     } catch (_) { showToast(t.updUpToDate || 'Up to date'); }
   });
+  /* ---- Sound / haptics / wake lock / backup / reset ---- */
+  (function wirePrefs() {
+    const PK = 'tlab_prefs_v1';
+    const prefs = { snd: 1, hap: 1, wake: 1 };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem(PK) || '{}')); } catch (_) {}
+    window.__tlPrefs = prefs;
+    const realVibrate = navigator.vibrate ? navigator.vibrate.bind(navigator) : null;
+    try { navigator.vibrate = (n) => (prefs.hap && realVibrate) ? realVibrate(n) : false; } catch (_) {}
+    let lock = null;
+    async function syncWake() {
+      try {
+        if (prefs.wake && document.visibilityState === 'visible' && 'wakeLock' in navigator) {
+          if (!lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+        } else if (lock) { await lock.release(); lock = null; }
+      } catch (_) { lock = null; }
+    }
+    document.addEventListener('visibilitychange', syncWake);
+    document.addEventListener('pointerdown', syncWake, { once: true, passive: true });
+    function paint() { document.querySelectorAll('[data-tlpref]').forEach(b => b.classList.toggle('active', (prefs[b.dataset.tlpref] ? '1' : '0') === b.dataset.val)); }
+    document.addEventListener('click', e => {
+      const b = e.target.closest?.('[data-tlpref]'); if (!b) return;
+      prefs[b.dataset.tlpref] = b.dataset.val === '1' ? 1 : 0;
+      try { localStorage.setItem(PK, JSON.stringify(prefs)); } catch (_) {}
+      paint(); syncWake();
+    });
+    paint(); syncWake();
+    const SKIP = /license|device_id|unlocked|camera-roll|^tl_(vfp|insets)$/i;
+    const MINE = /^(tlab_|tl_|tees|rollies|teeslab)/i;
+    const mine = () => Object.keys(localStorage).filter(k => MINE.test(k) && !SKIP.test(k));
+    const T = () => window.__tlUpdI18n || {};
+    document.getElementById('btnSettingsBackup')?.addEventListener('click', () => {
+      const data = {}; mine().forEach(k => { data[k] = localStorage.getItem(k); });
+      const blob = new Blob([JSON.stringify({ app: 'tlab', v: 1, data }, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tlab-settings-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    const file = document.getElementById('settingsRestoreFile');
+    document.getElementById('btnSettingsRestore')?.addEventListener('click', () => file?.click());
+    file?.addEventListener('change', async () => {
+      try {
+        const j = JSON.parse(await file.files[0].text());
+        if (j?.app !== 'tlab' || !j.data) throw 0;
+        Object.entries(j.data).forEach(([k, v]) => { if (MINE.test(k) && !SKIP.test(k) && typeof v === 'string') localStorage.setItem(k, v); });
+        showToast(T().restoredMsg || 'Restored'); setTimeout(() => location.reload(), 900);
+      } catch (_) { showToast(T().badFile || 'Invalid file'); }
+      file.value = '';
+    });
+    document.getElementById('btnSettingsReset')?.addEventListener('click', () => {
+      if (!confirm(T().resetConfirm || 'Reset all settings?')) return;
+      mine().forEach(k => localStorage.removeItem(k)); location.reload();
+    });
+    const sc = document.getElementById('btnSettingsContact');
+    sc?.addEventListener('click', () => { try { navigator.clipboard?.writeText(`T-Lab ${document.getElementById('settingsVersionLine')?.textContent || ''}\n${navigator.userAgent}`); showToast(T().fbCopied || 'Copied'); } catch (_) {} });
+  })();
+
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22808,6 +22890,18 @@
       advTitle: 'Nâng cao',
       phoneEqNote: 'mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.',
       timerLabel: 'Hẹn giờ chụp',
+      sndLabel: 'Âm thanh màn trập',
+      hapLabel: 'Rung phản hồi',
+      wakeLabel: 'Giữ màn hình sáng',
+      onTxt: 'Bật',
+      offTxt: 'Tắt',
+      backupLabel: '💾 Sao lưu cài đặt',
+      restoreLabel: '📂 Khôi phục cài đặt',
+      resetLabel: '♻️ Đặt lại mặc định',
+      resetConfirm: 'Đặt lại mọi cài đặt về mặc định? (Giữ nguyên giấy phép Pro)',
+      restoredMsg: '✅ Đã khôi phục, đang tải lại…',
+      badFile: 'File không hợp lệ',
+      fbCopied: 'Đã chép thông tin máy để dán vào tin nhắn',
       updateLabel: '🔄 Kiểm tra cập nhật / tải bản mới',
       updUpToDate: '✅ Đã là bản mới nhất',
       updUpdating: '⬇️ Đang tải bản mới…',
@@ -22837,6 +22931,18 @@
       advTitle: 'Advanced',
       phoneEqNote: '35mm-equivalent of the main camera. See Photos → photo info (e.g. "Main Camera 24 mm"). Set it right so a 50mm lens gives a true 50mm field of view.',
       timerLabel: 'Self-timer',
+      sndLabel: 'Shutter sound',
+      hapLabel: 'Haptic feedback',
+      wakeLabel: 'Keep screen awake',
+      onTxt: 'On',
+      offTxt: 'Off',
+      backupLabel: '💾 Back up settings',
+      restoreLabel: '📂 Restore settings',
+      resetLabel: '♻️ Reset to defaults',
+      resetConfirm: 'Reset all settings to default? (Your Pro license is kept)',
+      restoredMsg: '✅ Restored, reloading…',
+      badFile: 'Invalid file',
+      fbCopied: 'Device info copied — paste it in your message',
       updateLabel: '🔄 Check for updates / reload latest',
       updUpToDate: '✅ You are on the latest version',
       updUpdating: '⬇️ Downloading the new version…',
@@ -22880,6 +22986,8 @@
     setText('settingsAdvTitle', t.advTitle);
     setText('settingsPhoneEqNote', t.phoneEqNote);
     setText('settingsTimerLabel', t.timerLabel);
+    [['settingsSnd','sndLabel'],['settingsHap','hapLabel'],['settingsWake','wakeLabel']].forEach(([id,k]) => { setText(id+'Label', t[k]); setText(id+'On', t.onTxt); setText(id+'Off', t.offTxt); });
+    setText('settingsBackupLabel', t.backupLabel); setText('settingsRestoreLabel', t.restoreLabel); setText('settingsResetLabel', t.resetLabel);
     setText('settingsUpdateLabel', t.updateLabel);
     window.__tlUpdI18n = t;
     try { window.__tlShowVersion && window.__tlShowVersion(); } catch (_) {}
