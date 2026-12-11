@@ -18085,7 +18085,7 @@
         const isEcoVideo = ecoLive && isVideo;
         const runLiveDof = isEcoVideo
           ? (mfDefocus > 0.04)
-          : (ecoLive ? (rawDofStr > 0.12 || mfDefocus > 0.04) : (rawDofStr > 0.04 || mfDefocus > 0.015));
+          : (ecoLive ? (rawDofStr > (window.__tlSlow ? 0.35 : 0.12) || mfDefocus > 0.04) : (rawDofStr > 0.04 || mfDefocus > 0.015));
         const dofStr = runLiveDof ? rawDofStr : 0;
         const effMfDefocus = runLiveDof ? mfDefocus : 0;
         const focusCX = Number.isFinite(lens.focusCenterX) ? lens.focusCenterX : 0.5;
@@ -18105,7 +18105,7 @@
           gl.uniform1f(pBokeh.u.uDofRad, lens.dofRadius ?? 0.42);
           gl.uniform1f(pBokeh.u.uMfDefocus, effMfDefocus);
           gl.uniform1f(pBokeh.u.uCatScale, lens.bokehCatScale ?? 1.0);
-          gl.uniform1i(pBokeh.u.uTapStep, isEcoVideo ? 2 : 1);
+          gl.uniform1i(pBokeh.u.uTapStep, (isEcoVideo || window.__tlSlow) ? 2 : 1);
           drawQuad(pBokeh, fboDof.fbo, curHw, curHh);
 
           gl.bindTexture(gl.TEXTURE_2D, fboBase.tex);
@@ -18258,7 +18258,7 @@
         const isCapturing = !!document.getElementById('btnShutter')?.disabled;
         const isPickerOpen = !!appShellEl?.classList.contains('picker-open');
         const slowThrottle = !!state.camNeedsRewind;
-        const interval = videoRec?.active ? 28 : isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? (isPickerOpen ? 66 : (isMoving ? 30 : 82)) : 180));
+        const interval = videoRec?.active ? 28 : isCapturing ? 200 : (slowThrottle ? 650 : (gpuReady ? (isPickerOpen ? 40 : (isMoving ? 30 : 60)) : 180));
         const elapsed = nowTs - last;
         state.camLoopToken = (state.camLoopToken || 0) + 1;
         window.clearTimeout(state.camLoopTimer);
@@ -18349,7 +18349,14 @@
       };
 
       if (gpuReady) {
+        const __t0 = performance.now();
         const rendered = gpu.render(src, hasLiveVideo, hasLiveVideo ? -1 : camSceneVersion, targetW, targetH, vfRatio, vfZoom, vfConfig);
+        if (hasLiveVideo && rendered) {
+          // Adaptive quality: if frames take too long (older phones), fall back to the cheaper blur so the viewfinder never feels frozen.
+          const dt = performance.now() - __t0;
+          window.__tlRenderMs = (window.__tlRenderMs || dt) * 0.85 + dt * 0.15;
+          if (window.__tlRenderMs > 38) window.__tlSlow = true;
+        }
         if (rendered) {
           if (videoRec?.active) recordVideoFrame(rendered);
           if (rendered.style.display !== 'block') rendered.style.display = 'block';
@@ -22614,7 +22621,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1911';
+  const APP_BUILD = '20261211-1914';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
