@@ -8377,6 +8377,13 @@
             </div>
           </div>
           <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsModeLabel">Chế độ mặc định</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-defmode="auto" id="btnDefModeAuto">Auto</button>
+              <button class="settings-lang-btn" type="button" data-defmode="manual" id="btnDefModeManual">Manual</button>
+            </div>
+          </div>
+          <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsTimerLabel">Hẹn giờ chụp</span>
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-timer="0" id="btnTimer0">Off</button>
@@ -8408,6 +8415,11 @@
               <span id="settingsPwaLabel">📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)</span>
               <span>›</span>
             </button>
+            <button class="settings-link-row" id="btnSettingsCheckUpdate" type="button">
+              <span id="settingsUpdateLabel">🔄 Kiểm tra cập nhật / tải bản mới</span>
+              <span>›</span>
+            </button>
+            <div class="settings-lang-note" id="settingsVersionLine" style="opacity:.75;font-family:var(--mono);padding:2px 4px;"></div>
           </div>
         </div>
         <div class="settings-meta-note" id="settingsMetaNote">T-Lab Film · 35mm &amp; 120 Analog Camera · Xử lý ảnh 100% offline trên thiết bị</div>
@@ -18827,6 +18839,8 @@
       btn.classList.toggle('is-manual', !on);
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-label', on ? 'Auto mode' : 'Manual mode');
+      document.getElementById('btnDefModeAuto')?.classList.toggle('active', on);
+      document.getElementById('btnDefModeManual')?.classList.toggle('active', !on);
       if (on) {
         try { state.camShutterSpeed = 'auto'; } catch (_) {}
         try { activateAutoFocus(false); } catch (_) {}
@@ -18836,12 +18850,15 @@
       }
       if (announce) showToast(on ? 'Auto: just point and shoot' : 'Manual: tap the arrow to open the dials');
     }
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      on = !on;
+    function set(v) {
+      if (on === v) return;
+      on = v;
       try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (_) {}
       apply(true);
-    });
+    }
+    window.__tlSetAutoMode = v => set(!!v);
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!on); });
+    document.querySelectorAll('[data-defmode]').forEach(b => b.addEventListener('click', () => set(b.dataset.defmode === 'auto')));
     apply(false);
   })();
 
@@ -22630,7 +22647,28 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1930';
+  const APP_BUILD = '20261211-1932';
+  window.__tlShowVersion = async function () {
+    const el = document.getElementById('settingsVersionLine');
+    if (!el) return;
+    const t = window.__tlUpdI18n || {};
+    let ver = '';
+    try { const m = await (await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' })).json(); ver = m.version || ''; } catch (_) {}
+    el.textContent = `${t.verPrefix || 'Version'} ${ver || '—'} · build ${APP_BUILD}`;
+  };
+  document.getElementById('btnSettingsCheckUpdate')?.addEventListener('click', async () => {
+    const t = window.__tlUpdI18n || {};
+    try {
+      const meta = await (await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' })).json();
+      if (meta?.build && meta.build === APP_BUILD) { showToast(t.updUpToDate || 'Up to date'); return; }
+      showToast(t.updUpdating || 'Updating…');
+      if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.filter(k => /-shell-/.test(k)).map(k => caches.delete(k))); }
+      const reg = await navigator.serviceWorker?.getRegistration?.();
+      await reg?.update?.().catch(() => {});
+      await fetch('./index.html', { cache: 'reload' }).catch(() => {});
+      location.reload();
+    } catch (_) { showToast(t.updUpToDate || 'Up to date'); }
+  });
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -22780,6 +22818,11 @@
       advTitle: 'Nâng cao',
       phoneEqNote: 'mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.',
       timerLabel: 'Hẹn giờ chụp',
+      modeLabel: 'Chế độ mặc định',
+      updateLabel: '🔄 Kiểm tra cập nhật / tải bản mới',
+      updUpToDate: '✅ Đã là bản mới nhất',
+      updUpdating: '⬇️ Đang tải bản mới…',
+      verPrefix: 'Phiên bản',
       infoTitle: 'Ứng dụng',
       pwaLabel: '📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)',
       langNote: 'Áp dụng cho phần Cài đặt và hướng dẫn cài app.',
@@ -22805,6 +22848,11 @@
       advTitle: 'Advanced',
       phoneEqNote: '35mm-equivalent of the main camera. See Photos → photo info (e.g. "Main Camera 24 mm"). Set it right so a 50mm lens gives a true 50mm field of view.',
       timerLabel: 'Self-timer',
+      modeLabel: 'Default mode',
+      updateLabel: '🔄 Check for updates / reload latest',
+      updUpToDate: '✅ You are on the latest version',
+      updUpdating: '⬇️ Downloading the new version…',
+      verPrefix: 'Version',
       infoTitle: 'App',
       pwaLabel: '📲 How to install the App on your Home Screen (PWA)',
       langNote: 'Applies to Settings and the install guide.',
@@ -22844,6 +22892,10 @@
     setText('settingsAdvTitle', t.advTitle);
     setText('settingsPhoneEqNote', t.phoneEqNote);
     setText('settingsTimerLabel', t.timerLabel);
+    setText('settingsModeLabel', t.modeLabel);
+    setText('settingsUpdateLabel', t.updateLabel);
+    window.__tlUpdI18n = t;
+    try { window.__tlShowVersion && window.__tlShowVersion(); } catch (_) {}
     setText('settingsInfoTitle', t.infoTitle);
     setText('settingsPwaLabel', t.pwaLabel);
     setText('settingsMetaNote', t.metaNote);
