@@ -17656,7 +17656,7 @@
         float dx = (nPos.x - fx) * ax;
         float dy = dyRaw * ayBase * (dyRaw < 0.0 ? 1.08 : 0.72);
         float d = sqrt(dx * dx + dy * dy);
-        float innerR = uDofRad * 0.78;
+        float innerR = uDofRad * 0.62;
         float radial = 0.0;
         if (uDofStr > 0.04 && d > innerR) {
           float falloff = max(0.85, 1.15 - uDofStr * 0.16);
@@ -17682,7 +17682,7 @@
           return;
         }
         float effort = max(uDofStr, uMfDefocus * 1.2);
-        float maxRadPx = max(4.0, uBaseSize.x * (0.015 + effort * 0.026));
+        float maxRadPx = max(4.0, uBaseSize.x * (0.02 + effort * 0.05));
         float radPx = coc * maxRadPx;
         float lod = clamp(log2(max(1.0, radPx * 0.28)), 0.0, 2.5);
         vec2 radUv = vec2(radPx) / uBaseSize;
@@ -17762,7 +17762,7 @@
           float dx = (nx - fx) * ax;
           float dy = dyRaw * ayBase * (dyRaw < 0.0 ? 1.08 : 0.72);
           float d = sqrt(dx * dx + dy * dy);
-          float innerR = uDofRad * 0.78;
+          float innerR = uDofRad * 0.62;
           float radial = 0.0;
           if (uDofStr > 0.04 && d > innerR) {
             float falloff = max(0.85, 1.15 - uDofStr * 0.16);
@@ -17772,7 +17772,7 @@
           float mf = uMfDefocus > 0.015 ? min(1.0, uMfDefocus * 1.35) : 0.0;
           float coc = max(radial, mf);
           float effort = max(uDofStr, uMfDefocus * 1.2);
-          float radPx = coc * max(4.0, uSize.x * (0.015 + effort * 0.026));
+          float radPx = coc * max(4.0, uSize.x * (0.02 + effort * 0.05));
           float ft = clamp((radPx - 0.1) / 5.4, 0.0, 1.0);
           float mixV = ft * (2.0 - ft) * 0.4 + ft * ft * (3.0 - 2.0 * ft) * 0.6;
           if (mixV > 0.002) {
@@ -22603,7 +22603,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1601';
+  const APP_BUILD = '20261211-1643';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
