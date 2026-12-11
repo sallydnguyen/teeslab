@@ -17177,9 +17177,10 @@
       const onCam = document.querySelector('.app-shell')?.getAttribute('data-active-tab') === 'camera';
       const toVideo = !onCam || camMode !== 'video';
       const ico = document.getElementById('bnavModeIco'), lbl = document.getElementById('bnavModeLbl');
-      if (ico) ico.textContent = toVideo ? '🎬' : '📷';
-      if (lbl) lbl.textContent = toVideo ? 'Video' : 'Camera';
-      nb.title = toVideo ? 'Switch to Video mode' : 'Switch to Camera mode';
+      const showCam = !onCam || !toVideo;
+      if (ico) ico.textContent = showCam ? '📷' : '🎬';
+      if (lbl) lbl.textContent = showCam ? 'Camera' : 'Video';
+      nb.title = !onCam ? 'Open Camera' : (toVideo ? 'Switch to Video mode' : 'Switch to Camera mode');
       nb.disabled = rec;
     }
     const flip = document.getElementById('btnVfFlip');
@@ -22602,7 +22603,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1405';
+  const APP_BUILD = '20261211-1525';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
