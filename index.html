@@ -7137,7 +7137,8 @@
     html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-tag { font-size: 6px; letter-spacing: 0; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-val { font-size: 6.5px; letter-spacing: -0.3px; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel :is(.lens-ring-tag, .lens-ring-val) { position: relative; z-index: 4; justify-content: center; text-align: center; }
-    #btnVfModeAuto, #btnVfModeManual { padding: 0 4px !important; font-size: 8px !important; letter-spacing: 0 !important; min-width: 0 !important; margin: 0 -2px !important; }
+    #btnVfModeToggle { min-width: 26px; padding: 0 6px !important; font-weight: 800; text-align: center; }
+    #btnVfModeToggle.is-manual { color: #fb923c !important; border-color: rgba(251,146,60,.55) !important; background: rgba(251,146,60,.12) !important; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -7947,7 +7948,7 @@
                 <button class="vf-badge-btn active" id="btnVfFlashToggle" type="button" title="Toggle Flash" style="display:none;">⚡ FLASH</button>
               </div>
               <div class="vf-hud-center-actions">
-                <button class="vf-badge-btn active" id="btnVfModeAuto" type="button" title="Auto: point and shoot, no dial needed">AUTO</button><button class="vf-badge-btn" id="btnVfModeManual" type="button" title="Manual: use the dials">MANUAL</button>
+                <button class="vf-badge-btn active" id="btnVfModeToggle" type="button" title="Tap to switch Auto / Manual">A</button>
                 <button class="vf-badge-btn" id="btnVfDiptychToggle" type="button" title="Switch between 1-frame and paired 2-frame diptych" style="display:none;">1F</button>
                 <button class="vf-badge-btn" id="btnVfDoubleExpToggle" type="button" title="Double Exposure — expose twice on one frame" aria-label="Double Exposure"><svg class="mx-layers-ico" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="9.5" height="9" rx="1.5"/><rect x="2" y="5" width="9.5" height="9" rx="1.5" fill="currentColor" fill-opacity="0.16"/></svg><span class="mx-btn-lbl"></span></button>
                 <button class="vf-badge-btn" id="btnVfIso" type="button" title="Adjust ISO (Push / Pull film)">ISO 400</button>
@@ -18800,15 +18801,16 @@
   /* ---- Auto mode: raise the phone and shoot, no DIAL needed ---- */
   (function wireAutoMode() {
     const KEY = 'tlab_auto_mode';
-    const bA = document.getElementById('btnVfModeAuto');
-    const bM = document.getElementById('btnVfModeManual');
-    if (!bA || !bM) return;
+    const btn = document.getElementById('btnVfModeToggle');
+    if (!btn) return;
     let on = true;
     try { on = localStorage.getItem(KEY) !== '0'; } catch (_) {}
     function apply(announce) {
       document.querySelector('.app-shell')?.classList.toggle('tl-auto', on);
-      bA.classList.toggle('active', on);
-      bM.classList.toggle('active', !on);
+      btn.textContent = on ? 'A' : 'M';
+      btn.classList.toggle('is-manual', !on);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-label', on ? 'Auto mode' : 'Manual mode');
       if (on) {
         try { state.camShutterSpeed = 'auto'; } catch (_) {}
         try { activateAutoFocus(false); } catch (_) {}
@@ -18818,14 +18820,12 @@
       }
       if (announce) showToast(on ? 'Auto: just point and shoot' : 'Manual: tap the arrow to open the dials');
     }
-    function set(v) {
-      if (on === v) return;
-      on = v;
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      on = !on;
       try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (_) {}
       apply(true);
-    }
-    bA.addEventListener('click', e => { e.stopPropagation(); set(true); });
-    bM.addEventListener('click', e => { e.stopPropagation(); set(false); });
+    });
     apply(false);
   })();
 
@@ -22614,7 +22614,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1907';
+  const APP_BUILD = '20261211-1911';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
