@@ -18076,7 +18076,7 @@
         const isEcoVideo = ecoLive && isVideo;
         const runLiveDof = isEcoVideo
           ? (mfDefocus > 0.04)
-          : (ecoLive ? (rawDofStr > 0.35 || mfDefocus > 0.04) : (rawDofStr > 0.04 || mfDefocus > 0.015));
+          : (ecoLive ? (rawDofStr > 0.12 || mfDefocus > 0.04) : (rawDofStr > 0.04 || mfDefocus > 0.015));
         const dofStr = runLiveDof ? rawDofStr : 0;
         const effMfDefocus = runLiveDof ? mfDefocus : 0;
         const focusCX = Number.isFinite(lens.focusCenterX) ? lens.focusCenterX : 0.5;
@@ -22603,7 +22603,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1555';
+  const APP_BUILD = '20261211-1601';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
