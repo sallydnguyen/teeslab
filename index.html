@@ -7130,6 +7130,13 @@
       .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art :is(svg, img) { height: 38px; }
     }
         .app-shell.tl-auto .vf-dial-arrow { display: none !important; }
+    /* dial: keep numbers and names upright when the phone is held sideways */
+    html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel .lens-mark { transform: translate(-50%, -50%) rotate(var(--tl-r)); }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel :is(.lens-ring-tag, .lens-ring-val) { writing-mode: vertical-rl; white-space: nowrap; overflow: visible; text-overflow: clip; }
+    html.tl-rot-on.tl-cw .app-shell[data-active-tab="camera"] #camLensBarrel :is(.lens-ring-tag, .lens-ring-val) { rotate: 180deg; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-tag { font-size: 6px; letter-spacing: 0; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel .lens-ring-val { font-size: 6.5px; letter-spacing: -0.3px; }
+    html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel :is(.lens-ring-tag, .lens-ring-val) { position: relative; z-index: 4; justify-content: center; text-align: center; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -22603,7 +22610,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1643';
+  const APP_BUILD = '20261211-1902';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
