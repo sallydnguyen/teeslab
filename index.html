@@ -7109,6 +7109,26 @@
     html.tl-rot-on .app-shell[data-active-tab="camera"] #vfSlrReadout { position: absolute; left: 14px; top: 50%; margin: 81px 0 0 -92px; rotate: var(--tl-r); }
     html.tl-rot-on.tl-cw .app-shell[data-active-tab="camera"] #vfSlrReadout { left: calc(100% - 14px); margin-top: -103px; }
     html.tl-rot-on .app-shell[data-active-tab="camera"] :is(.vf-dp1-ap-wrap, .vf-dp1-spd-wrap) { overflow: visible; mask-image: none; -webkit-mask-image: none; }
+    
+    /* picker (upright): one row of small square tiles */
+    @media (orientation: portrait) {
+      .app-shell[data-active-tab="camera"].picker-open :is(#pickerFilmTrack, #pickerBodyTrack, #pickerLensTrack).picker-grid-3 {
+        grid-auto-flow: column !important; grid-template-columns: none !important; grid-template-rows: 58px !important;
+        grid-auto-columns: 58px !important; grid-auto-rows: 58px !important; gap: 6px !important;
+        overflow-x: auto !important; overflow-y: hidden !important; justify-content: start; max-height: none !important; padding: 2px 1px 4px;
+      }
+      .app-shell[data-active-tab="camera"].picker-open :is(#pickerFilmTrack, #pickerBodyTrack, #pickerLensTrack).picker-grid-3 .picker-tile {
+        width: 58px !important; height: 58px !important; min-width: 0; padding: 3px 2px; flex-direction: column; gap: 2px; box-sizing: border-box; overflow: hidden;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art { height: 30px; flex: none; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art :is(svg, img) { height: 28px; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .picker-tile-name {
+        display: none !important;
+      }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile :is(.picker-fav-btn, .picker-star, .picker-tile-fav) { width: 16px; height: 16px; font-size: 10px; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art { height: 40px; }
+      .app-shell[data-active-tab="camera"].picker-open .picker-grid-3 .picker-tile .combo-card-art :is(svg, img) { height: 38px; }
+    }
     </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -7777,9 +7797,9 @@
 
                   <svg class="vf-pns-frame-svg" id="vfPnsFrameSvg" viewBox="0 0 360 240" preserveAspectRatio="none">
                     <!-- 1. Main 35mm optical bright-line frame (3:2 format) with optical chromatic fringing -->
-                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.231 H 324 V 172" />
-                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.231 H 324 V 172" />
-                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.231 H 324 V 172" />
+                    <path class="pns-etch-back" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.232 H 324 V 172" />
+                    <path class="pns-etch-fringe" transform="translate(0.9, 0.7)" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.232 H 324 V 172" />
+                    <path class="pns-etch-ink" d="M 36 68 V 24 H 116 M 244 24 H 324 V 68 M 36 172 V 216 H 116 M 2.4.232 H 324 V 172" />
 
                     <!-- 2. Authentic Nikon 35Ti Close-Up Parallax Compensation Marks 0.4m–0.8m (┌ and ┐ at top corners) -->
                     <path class="pns-etch-back" d="M 58 72 V 48 H 90 M 302 72 V 48 H 270" />
@@ -22543,7 +22563,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261210-2246';
+  const APP_BUILD = '20261211-0723';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
