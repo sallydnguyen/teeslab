@@ -8362,13 +8362,6 @@
         <div class="settings-section">
           <div class="settings-section-title" id="settingsCamTitle">Máy ảnh</div>
           <div class="settings-opt-row">
-            <span class="settings-opt-label" id="settingsModeLabel">Chế độ mặc định</span>
-            <div class="settings-lang-switch settings-opt-switch">
-              <button class="settings-lang-btn" type="button" data-defmode="auto" id="btnDefModeAuto">Auto</button>
-              <button class="settings-lang-btn" type="button" data-defmode="manual" id="btnDefModeManual">Manual</button>
-            </div>
-          </div>
-          <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsTimerLabel">Hẹn giờ chụp</span>
             <div class="settings-lang-switch settings-opt-switch">
               <button class="settings-lang-btn" type="button" data-timer="0" id="btnTimer0">Off</button>
@@ -18840,8 +18833,6 @@
       btn.classList.toggle('is-manual', !on);
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-label', on ? 'Auto mode' : 'Manual mode');
-      document.getElementById('btnDefModeAuto')?.classList.toggle('active', on);
-      document.getElementById('btnDefModeManual')?.classList.toggle('active', !on);
       if (on) {
         try { state.camShutterSpeed = 'auto'; } catch (_) {}
         try { activateAutoFocus(false); } catch (_) {}
@@ -18857,9 +18848,7 @@
       try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (_) {}
       apply(true);
     }
-    window.__tlSetAutoMode = v => set(!!v);
     btn.addEventListener('click', e => { e.stopPropagation(); set(!on); });
-    document.querySelectorAll('[data-defmode]').forEach(b => b.addEventListener('click', () => set(b.dataset.defmode === 'auto')));
     apply(false);
   })();
 
@@ -22648,7 +22637,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261212-0025';
+  const APP_BUILD = '20261212-0557';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
@@ -22819,7 +22808,6 @@
       advTitle: 'Nâng cao',
       phoneEqNote: 'mm tương đương 35mm của camera chính. Xem trong Ảnh → thông tin ảnh (ví dụ "Camera chính 24 mm"). Chọn đúng để lens 50mm cho góc nhìn 50mm thật.',
       timerLabel: 'Hẹn giờ chụp',
-      modeLabel: 'Chế độ mặc định',
       updateLabel: '🔄 Kiểm tra cập nhật / tải bản mới',
       updUpToDate: '✅ Đã là bản mới nhất',
       updUpdating: '⬇️ Đang tải bản mới…',
@@ -22849,7 +22837,6 @@
       advTitle: 'Advanced',
       phoneEqNote: '35mm-equivalent of the main camera. See Photos → photo info (e.g. "Main Camera 24 mm"). Set it right so a 50mm lens gives a true 50mm field of view.',
       timerLabel: 'Self-timer',
-      modeLabel: 'Default mode',
       updateLabel: '🔄 Check for updates / reload latest',
       updUpToDate: '✅ You are on the latest version',
       updUpdating: '⬇️ Downloading the new version…',
@@ -22893,7 +22880,6 @@
     setText('settingsAdvTitle', t.advTitle);
     setText('settingsPhoneEqNote', t.phoneEqNote);
     setText('settingsTimerLabel', t.timerLabel);
-    setText('settingsModeLabel', t.modeLabel);
     setText('settingsUpdateLabel', t.updateLabel);
     window.__tlUpdI18n = t;
     try { window.__tlShowVersion && window.__tlShowVersion(); } catch (_) {}
