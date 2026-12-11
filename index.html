@@ -8360,22 +8360,7 @@
           <button class="btn-pill btn-ghost" id="btnCloseSettingsSheet" type="button" style="height:26px;">✕</button>
         </div>
         <div class="settings-section">
-          <div class="settings-section-title" id="settingsLangTitle">Ngôn ngữ / Language</div>
-          <div class="settings-lang-switch">
-            <button class="settings-lang-btn" id="btnLangVi" type="button" data-lang="vi">🇻🇳 Tiếng Việt</button>
-            <button class="settings-lang-btn" id="btnLangEn" type="button" data-lang="en">🇬🇧 English</button>
-          </div>
-          <div class="settings-lang-note" id="settingsLangNote">Áp dụng cho phần Cài đặt và hướng dẫn cài app.</div>
-        </div>
-        <div class="settings-section">
           <div class="settings-section-title" id="settingsCamTitle">Máy ảnh</div>
-          <div class="settings-opt-row">
-            <span class="settings-opt-label" id="settingsGridLabel">Lưới ngắm (1/3)</span>
-            <div class="settings-lang-switch settings-opt-switch">
-              <button class="settings-lang-btn" type="button" data-grid="off" id="btnGridOff">Off</button>
-              <button class="settings-lang-btn" type="button" data-grid="thirds" id="btnGridOn">3×3</button>
-            </div>
-          </div>
           <div class="settings-opt-row">
             <span class="settings-opt-label" id="settingsModeLabel">Chế độ mặc định</span>
             <div class="settings-lang-switch settings-opt-switch">
@@ -8391,6 +8376,23 @@
               <button class="settings-lang-btn" type="button" data-timer="10" id="btnTimer10">10s</button>
             </div>
           </div>
+          <div class="settings-opt-row">
+            <span class="settings-opt-label" id="settingsGridLabel">Lưới ngắm (1/3)</span>
+            <div class="settings-lang-switch settings-opt-switch">
+              <button class="settings-lang-btn" type="button" data-grid="off" id="btnGridOff">Off</button>
+              <button class="settings-lang-btn" type="button" data-grid="thirds" id="btnGridOn">3×3</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title" id="settingsLangTitle">Ngôn ngữ / Language</div>
+          <div class="settings-lang-switch">
+            <button class="settings-lang-btn" id="btnLangVi" type="button" data-lang="vi">🇻🇳 Tiếng Việt</button>
+            <button class="settings-lang-btn" id="btnLangEn" type="button" data-lang="en">🇬🇧 English</button>
+          </div>
+          <div class="settings-lang-note" id="settingsLangNote">Áp dụng cho phần Cài đặt và hướng dẫn cài app.</div>
+        </div>
+        <div class="settings-section">
           <details class="settings-adv" id="settingsAdv">
             <summary id="settingsAdvTitle">Nâng cao</summary>
           <div class="settings-opt-row">
@@ -8407,7 +8409,6 @@
             <div class="settings-lang-note" id="tlabStreamInfo" style="opacity:.75;font-family:var(--mono)"></div>
           </details>
         </div>
-
         <div class="settings-section" style="margin-bottom:4px;">
           <div class="settings-section-title" id="settingsInfoTitle">Ứng dụng</div>
           <div class="settings-link-list">
@@ -22647,7 +22648,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1932';
+  const APP_BUILD = '20261212-0025';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
