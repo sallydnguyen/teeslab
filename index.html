@@ -7139,6 +7139,13 @@
     html.tl-rot-on .app-shell[data-active-tab="camera"] #camLensBarrel :is(.lens-ring-tag, .lens-ring-val) { position: relative; z-index: 4; justify-content: center; text-align: center; }
     #btnVfModeToggle { min-width: 26px; padding: 0 6px !important; font-weight: 800; text-align: center; }
     #btnVfModeToggle.is-manual { color: #fb923c !important; border-color: rgba(251,146,60,.55) !important; background: rgba(251,146,60,.12) !important; }
+    /* fixed-lens bodies (PNS, Instax): no lens tab or card anywhere */
+    .app-shell .clapper-cols.hide-lens-card .clapper-col[data-picker-tab="lens"],
+    .app-shell .combo-trio-grid.hide-lens-card .combo-card[data-open-combo="lens"] { display: none !important; }
+    .app-shell .clapper-cols.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .app-shell .combo-trio-grid.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    html body .app-shell #camComboTrio.hide-lens-card .combo-card[data-open-combo="lens"] { display: none !important; }
+    html body .app-shell #camComboTrio.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -15944,6 +15951,7 @@
     clearTimeout(tlabRotFixTimer);
     tlabRotFixTimer = setTimeout(async () => {
       try {
+        if (window.__tlRot) { tlabUpdateStreamInfo(); return; }
         const track = state.camStream?.getVideoTracks?.()[0];
         if (!track || track.readyState !== 'live') return;
         const land = tlPhysLandscape();
@@ -18433,6 +18441,7 @@
   let camOrientSyncTimer = 0;
   function syncRealCameraOrientation() {
     window.clearTimeout(camOrientSyncTimer);
+    return; // the stream is rotated in software (tlRotSrc); re-negotiating or restarting the camera on every turn made the viewfinder freeze
     if (!state.camStream || !state.camLiveEnabled || !document.getElementById('view-camera')?.classList.contains('active')) return;
     camOrientSyncTimer = window.setTimeout(async () => {
       if (!state.camStream || !state.camLiveEnabled) return;
@@ -22621,7 +22630,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261211-1914';
+  const APP_BUILD = '20261211-1930';
   async function checkLiveBuildUpdate() {
     try {
       const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
