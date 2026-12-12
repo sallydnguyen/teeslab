@@ -12350,7 +12350,22 @@
     const R = window.__tlRot;
     if (!R || !R.active || !src) return src;
     const sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
-    if (!sw || !sh || sw <= sh) return src;
+    if (!sw || !sh) return src;
+    if (sw <= sh) {
+      // Portrait-sized stream while the phone is held sideways: turn it a quarter so the picture stands upright (cover-fit).
+      const kp = maxLong ? Math.min(1, maxLong / sh) : 1;
+      const pw = Math.round(sw * kp), ph = Math.round(sh * kp);
+      const cvp = maxLong ? (tlRotCv || (tlRotCv = document.createElement('canvas'))) : document.createElement('canvas');
+      if (cvp.width !== pw || cvp.height !== ph) { cvp.width = pw; cvp.height = ph; }
+      const cp = cvp.getContext('2d');
+      cp.setTransform(1, 0, 0, 1, 0, 0);
+      cp.translate(pw / 2, ph / 2);
+      cp.rotate(R.ccw ? Math.PI / 2 : -Math.PI / 2);
+      const cover = Math.max(pw / sh, ph / sw);
+      cp.scale(cover, cover);
+      cp.drawImage(src, -sw / 2, -sh / 2);
+      return cvp;
+    }
     const k = maxLong ? Math.min(1, maxLong / sw) : 1;
     const cw = Math.round(sh * k), ch = Math.round(sw * k);
     const cv = maxLong ? (tlRotCv || (tlRotCv = document.createElement('canvas'))) : document.createElement('canvas');
@@ -22664,7 +22679,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261212-0615';
+  const 2.4.1;
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
