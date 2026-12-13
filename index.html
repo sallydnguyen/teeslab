@@ -16706,7 +16706,9 @@
     }
     if (apEl) {
       const numF = Number(lens?.activeF || lens?.minF || 3.5);
-      const fVal = formatApertureLabel(numF).replace(/^f\//i, '');
+      const _std = [1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
+      let _b = _std[0]; for (const x of _std) if (Math.abs(Math.log(x/numF)) < Math.abs(Math.log(_b/numF))) _b = x;
+      const fVal = String(_b);
       if (apEl.textContent !== fVal) apEl.textContent = fVal;
     }
     if (biasEl) {
@@ -22691,7 +22693,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-1910';
+  const APP_BUILD = '20261213-1914';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
