@@ -7713,22 +7713,28 @@
                   <div class="vf-dp1-readout" id="vfSlrReadout" data-mode="A" aria-hidden="true">
                     <span class="vf-dp1-ap-wrap"><span class="vf-slr-aperture" id="vfSlrApertureVal">3.5</span></span>
                     <svg class="vf-dp1-meter-svg" id="vfSlrMeter" data-state="ok" data-step="0" viewBox="0 0 92 24" aria-hidden="true">
-                      <!-- Left + (Overexposed) mark above stepped outer left wing -->
+                      <!-- Classic scale: + (over) left, 0 centre, − (under) right -->
                       <g class="vf-dp1-sign" id="vfSlrMeterPlus">
-                        <line x1="17.5" y1="3.4" x2="17.5" y2="9.2"/>
-                        <line x1="14.6" y1="6.3" x2="20.4" y2="6.3"/>
+                        <line x1="11" y1="12" x2="17" y2="12"/>
+                        <line x1="14" y1="9" x2="14" y2="15"/>
                       </g>
-                      <!-- Left bright stepped window ("d" profile) -->
-                      <path class="vf-dp1-wing" d="M 16.5 11.5 H 30.5 V 5.5 Q 30.5 4.2 31.8 4.2 H 41.2 Q 42.5 4.2 42.5 5.5 V 20.2 Q 42.5 21.5 41.2 21.5 H 16.5 C 11.4 21.5 11.4 11.5 16.5 11.5 Z"/>
-                      <!-- Right bright stepped window ("b" profile) -->
-                      <path class="vf-dp1-wing" d="M 49.5 5.5 Q 49.5 4.2 50.8 4.2 H 60.2 Q 61.5 4.2 61.5 5.5 V 11.5 H 75.5 C 80.6 11.5 80.6 21.5 75.5 21.5 H 50.8 Q 49.5 21.5 49.5 20.2 Z"/>
-                      <!-- Right − (Underexposed) mark above stepped outer right wing -->
                       <g class="vf-dp1-sign" id="vfSlrMeterMinus">
-                        <line x1="71.2" y1="6.3" x2="77.2" y2="6.3"/>
+                        <line x1="75" y1="12" x2="81" y2="12"/>
                       </g>
+                      <g class="vf-dp1-scale" stroke="rgba(241,245,249,0.8)" stroke-width="1" stroke-linecap="round">
+                        <line x1="22" y1="12" x2="70" y2="12" stroke-opacity="0.45"/>
+                        <line x1="22" y1="9.5" x2="22" y2="14.5"/>
+                        <line x1="30" y1="10.5" x2="30" y2="13.5"/>
+                        <line x1="38" y1="9.5" x2="38" y2="14.5"/>
+                        <line x1="46" y1="9" x2="46" y2="17"/>
+                        <line x1="54" y1="9.5" x2="54" y2="14.5"/>
+                        <line x1="62" y1="10.5" x2="62" y2="13.5"/>
+                        <line x1="70" y1="9.5" x2="70" y2="14.5"/>
+                      </g>
+                      <text x="46" y="6.2" text-anchor="middle" font-size="6.5" font-weight="700" fill="rgba(241,245,249,0.9)" font-family="ui-monospace,Menlo,monospace">0</text>
                       <!-- Moving vertical red DP-1 galvanometer needle inside center notch (left=+, 0=matched, right=−) -->
                       <g class="vf-dp1-needle" id="vfSlrDp1Needle" style="transform: translateX(0px);">
-                        <rect x="44.7" y="1.8" width="2.6" height="21.0" rx="0.9" fill="#ef2b2b" stroke="rgba(255,255,255,0.55)" stroke-width="0.35"/>
+                        <rect x="44.9" y="4" width="2.2" height="16" rx="0.9" fill="#ef2b2b" stroke="rgba(255,255,255,0.55)" stroke-width="0.35"/>
                       </g>
                     </svg>
                     <span class="vf-dp1-spd-wrap"><span class="vf-slr-shutter" id="vfSlrShutterVal">250</span></span>
@@ -22693,7 +22699,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-1914';
+  const APP_BUILD = '20261213-1921';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
