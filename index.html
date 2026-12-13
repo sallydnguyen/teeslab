@@ -7149,7 +7149,7 @@
     #vfSlrBiasVal, .vf-slr-bias { display: none !important; }
     /* meter bar rides above the DIAL while it is open */
     .vf-slr-bottom-bezel .vf-dp1-readout { transition: translate .22s ease; }
-    .app-shell:has(#camLensBarrel.is-expanded) .vf-slr-bottom-bezel .vf-dp1-readout { translate: 0 -96px; }
+    .app-shell:has(#camLensBarrel.is-expanded) .vf-slr-bottom-bezel .vf-dp1-readout { translate: 0 -54px; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -22683,7 +22683,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-1246';
+  const APP_BUILD = '20261213-1300';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
