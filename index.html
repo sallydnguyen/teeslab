@@ -7146,6 +7146,7 @@
     .app-shell .combo-trio-grid.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     html body .app-shell #camComboTrio.hide-lens-card .combo-card[data-open-combo="lens"] { display: none !important; }
     html body .app-shell #camComboTrio.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #vfSlrBiasVal, .vf-slr-bias { display: none !important; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -22679,7 +22680,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261212-1827';
+  const APP_BUILD = '20261213-1047';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
