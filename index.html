@@ -7147,6 +7147,9 @@
     html body .app-shell #camComboTrio.hide-lens-card .combo-card[data-open-combo="lens"] { display: none !important; }
     html body .app-shell #camComboTrio.hide-lens-card { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     #vfSlrBiasVal, .vf-slr-bias { display: none !important; }
+    /* meter bar rides above the DIAL while it is open */
+    .vf-slr-bottom-bezel .vf-dp1-readout { transition: translate .22s ease; }
+    .app-shell:has(#camLensBarrel.is-expanded) .vf-slr-bottom-bezel .vf-dp1-readout { translate: 0 -96px; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -22680,7 +22683,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-1047';
+  const APP_BUILD = '20261213-1246';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
