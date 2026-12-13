@@ -7152,6 +7152,12 @@
     .app-shell:has(#camLensBarrel.is-expanded) .vf-slr-bottom-bezel .vf-dp1-readout { translate: 0 -54px; }
     .tl-ic { display: block; margin: auto; flex: none; }
     .stage-tool-pill .tl-ic { display: inline-block; vertical-align: -2px; margin: 0; }
+    /* icon-only buttons: no border / background */
+    #btnExport, #btnViewerDelete, #btnViewerOpenLab, #btnViewerSave, .btn-save-shot, .shot-del-btn, .thumb-del-btn {
+      border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    #btnViewerDelete, .shot-del-btn, .thumb-del-btn { color: #f08a8a !important; }
+    #btnViewerSave, .btn-save-shot { color: #5fd8a4 !important; }
+    #btnViewerOpenLab, #btnExport { color: #e6edf5 !important; }
 </style>
 <script src="./content-manager.js"></script>
 </head>
@@ -22685,7 +22691,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-1730';
+  const APP_BUILD = '20261213-1910';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
