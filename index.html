@@ -16700,13 +16700,18 @@
     plusEl?.classList.toggle('active', meterState === 'over');
 
     if (shutterEl) {
-      const sp = info.effectiveSpeed || '250';
+      let sp = info.effectiveSpeed || '250';
+      if (/^\d+$/.test(sp)) { // Nikon F2 ladder: 1…2000
+        const _l = [1,2,4,8,15,30,60,125,250,500,1000,2000], _v = Number(sp);
+        let _b = _l[0]; for (const x of _l) if (Math.abs(Math.log(x/_v)) < Math.abs(Math.log(_b/_v))) _b = x;
+        sp = String(_b);
+      }
       if (shutterEl.textContent !== sp) shutterEl.textContent = sp;
       shutterEl.classList.toggle('is-slow', info.shakeRisk >= 0.45);
     }
     if (apEl) {
       const numF = Number(lens?.activeF || lens?.minF || 3.5);
-      const _std = [1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
+      const _std = [1.2,1.4,1.8,2,2.8,3.5,4,4.5,5.6,8,11,16,22];
       let _b = _std[0]; for (const x of _std) if (Math.abs(Math.log(x/numF)) < Math.abs(Math.log(_b/numF))) _b = x;
       const fVal = String(_b);
       if (apEl.textContent !== fVal) apEl.textContent = fVal;
@@ -22693,7 +22698,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261213-2001';
+  const APP_BUILD = '20261214-0444';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
