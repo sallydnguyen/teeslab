@@ -20904,6 +20904,20 @@
         lastPickerTapAt = now;
       }
     });
+    // Robust double-tap on a film/lens/camera tile closes the picker (works even if tiles re-render between taps)
+    {
+      let dtId = null, dtAt = 0;
+      document.addEventListener('click', e => {
+        if (!appShell.classList.contains('picker-open')) return;
+        if (e.target.closest('.picker-fav-btn, .picker-info-btn')) return;
+        const tile = e.target.closest('.picker-tile');
+        if (!tile) return;
+        const id = (tile.dataset.id || '') + '|' + (tile.dataset.pickerTab || '');
+        const now = performance.now();
+        if (dtId === id && now - dtAt <= 450) { dtId = null; dtAt = 0; setTimeout(closeComboPicker, 0); }
+        else { dtId = id; dtAt = now; }
+      }, true);
+    }
     comboSheet.addEventListener('dblclick', e => {
       if (e.target.closest('.picker-tile, .clapper-col, .recipe-chip .btn-use')) {
         closeComboPicker();
@@ -22700,7 +22714,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261214-0956';
+  const APP_BUILD = '20261214-1211';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
