@@ -18991,7 +18991,9 @@
 
       const hasLiveVideo = !!(state.camStream && camVideo.readyState >= 2);
       track = hasLiveVideo ? cameraTrack() : null;
-      const stillPromise = (track && typeof ImageCapture === 'function')
+      // iPhone/iPad: takePhoto() returns a still with a different field of view than the live stream (and sometimes times out to the
+      // stream frame), so the same lens framed near one shot and far the next. Always shoot from the live frame there.
+      const stillPromise = (track && typeof ImageCapture === 'function' && !isAppleTouchDevice())
         ? Promise.race([
             (async () => {
               const ic = new ImageCapture(track);
@@ -22709,7 +22711,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261215-0349';
+  const APP_BUILD = '20261215-0648';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
