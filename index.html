@@ -17423,50 +17423,61 @@
     sec.textContent = '';
     if (!clips.length) { sec.style.display = 'none'; return; }
     sec.style.display = '';
-    const head = document.createElement('div');
-    head.className = 'clip-head';
-    head.textContent = `🎬 Clips · ${clips.length}`;
-    sec.append(head);
+    const groupEl = document.createElement('div');
+    groupEl.className = 'roll-sample-group';
+    const headerBtn = document.createElement('button');
+    headerBtn.type = 'button';
+    headerBtn.className = 'roll-group-toggle';
+    headerBtn.setAttribute('aria-expanded', 'true');
+    headerBtn.innerHTML = `<span>🎬 Clips</span><span class="roll-group-meta">${clips.length} ${clips.length === 1 ? 'clip' : 'clips'} <span class="roll-group-chevron">▾</span></span>`;
+    const subGrid = document.createElement('div');
+    subGrid.className = 'contact-grid-2';
+    headerBtn.addEventListener('click', () => {
+      const nextOpen = subGrid.style.display === 'none';
+      headerBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      subGrid.style.display = nextOpen ? '' : 'none';
+    });
     clips.forEach(clip => {
       const card = document.createElement('div');
-      card.className = 'clip-card';
-      const video = document.createElement('video');
-      const url = URL.createObjectURL(clip.videoBlob);
-      clipObjectUrls.push(url);
-      video.src = url;
-      video.controls = true;
-      video.setAttribute('playsinline', '');
-      video.preload = 'metadata';
-      if (clip.posterBlob) {
-        const pu = URL.createObjectURL(clip.posterBlob);
-        clipObjectUrls.push(pu);
-        video.poster = pu;
-      }
-      const meta = document.createElement('div');
-      meta.className = 'clip-meta';
+      card.className = 'shot-card';
       const mb = (clip.size || 0) / 1048576;
-      meta.textContent = `${clip.filmName || 'Film'} · ${fmtClipTime(clip.durationMs || 0)} · ${mb >= 0.1 ? mb.toFixed(1) : '<0.1'} MB`;
-      const actions = document.createElement('div');
-      actions.className = 'clip-actions';
-      const saveBtn = document.createElement('button');
-      saveBtn.type = 'button';
-      saveBtn.className = 'btn-pill btn-brass';
-      saveBtn.style.cssText = 'height:26px;font-size:11px;';
-      saveBtn.textContent = '💾 Save';
-      saveBtn.addEventListener('click', () => saveClipToDevice(clip));
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'btn-pill btn-ghost';
-      delBtn.style.cssText = 'height:26px;font-size:11px;';
-      delBtn.textContent = '🗑 Delete';
-      delBtn.addEventListener('click', async () => {
+      const clipLabel = `${fmtClipTime(clip.durationMs || 0)} · ${clip.filmName || 'Film'}`;
+      let posterUrl = '';
+      if (clip.posterBlob) { posterUrl = URL.createObjectURL(clip.posterBlob); clipObjectUrls.push(posterUrl); }
+      card.innerHTML = `
+        <div class="clip-thumb" style="position:relative;cursor:pointer;background:#000;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          ${posterUrl ? `<img src="${posterUrl}" alt="Clip" style="max-width:100%;max-height:100%;object-fit:contain;" />` : ''}
+          <span style="position:absolute;inset:auto;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;">▶</span>
+        </div>
+        <button class="shot-del-btn" type="button" title="Delete ${clipLabel}" aria-label="Delete ${clipLabel}"><svg class="tl-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M10 7V5h4v2"/><path d="M7 7l.8 11.2a1 1 0 0 0 1 .8h6.4a1 1 0 0 0 1-.8L17 7"/><path d="M10.5 11v5M13.5 11v5"/></svg></button>
+        <div class="shot-foot">
+            <span>${clipLabel}</span>
+            <button class="btn-pill btn-save-icon btn-save-shot" type="button" title="Save ${clipLabel}" aria-label="Save ${clipLabel}" style="min-width:38px;min-height:30px;padding:0 8px;font-size:14px;"><svg class="tl-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 18.5h14"/></svg></button>
+          </div>
+      `;
+      const thumb = card.querySelector('.clip-thumb');
+      thumb.addEventListener('click', () => {
+        const video = document.createElement('video');
+        const url = URL.createObjectURL(clip.videoBlob);
+        clipObjectUrls.push(url);
+        video.src = url; video.controls = true; video.autoplay = true;
+        video.setAttribute('playsinline', '');
+        video.style.cssText = 'width:100%;height:100%;object-fit:contain;background:#000;';
+        thumb.textContent = '';
+        thumb.style.cursor = 'default';
+        thumb.append(video);
+        video.play?.().catch(() => {});
+      }, { once: true });
+      card.querySelector('.shot-del-btn').addEventListener('click', async e => {
+        e.stopPropagation();
         try { await clipsTx('readwrite', store => store.delete(clip.id)); showToast('Clip deleted'); } catch (_) { showToast('Could not delete this clip'); }
         renderClips();
       });
-      actions.append(saveBtn, delBtn);
-      card.append(video, meta, actions);
-      sec.append(card);
+      card.querySelector('.btn-save-shot').addEventListener('click', () => saveClipToDevice(clip));
+      subGrid.appendChild(card);
     });
+    groupEl.append(headerBtn, subGrid);
+    sec.append(groupEl);
   }
 
   function toggleVideoRecording() {
@@ -22711,7 +22722,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20261215-0648';
+  const APP_BUILD = '20261215-1358';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
