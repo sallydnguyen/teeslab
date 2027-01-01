@@ -22724,7 +22724,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20270101-1110';
+  const APP_BUILD = '20261218-020';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
@@ -22795,14 +22795,7 @@
     });
     document.getElementById('btnSettingsReset')?.addEventListener('click', () => {
       if (!confirm(T().resetConfirm || 'Reset all settings?')) return;
-      (async () => {
-        // Reset also wipes captured photos, video clips and the unfinished half-frame pair.
-        try { await clearCameraRollStorage(); } catch (_) {}
-        try { await clipsTx('readwrite', store => store.clear()); } catch (_) {}
-        try { clearPendingHalfFrame(); } catch (_) {}
-        mine().forEach(k => localStorage.removeItem(k));
-        location.reload();
-      })();
+      mine().forEach(k => localStorage.removeItem(k)); location.reload();
     });
     const sc = document.getElementById('btnSettingsContact');
     sc?.addEventListener('click', () => { try { navigator.clipboard?.writeText(`T-Lab ${document.getElementById('settingsVersionLine')?.textContent || ''}\n${navigator.userAgent}`); showToast(T().fbCopied || 'Copied'); } catch (_) {} });
@@ -22965,7 +22958,7 @@
       backupLabel: '💾 Sao lưu cài đặt',
       restoreLabel: '📂 Khôi phục cài đặt',
       resetLabel: '♻️ Đặt lại mặc định',
-      resetConfirm: 'Đặt lại mặc định và XOÁ toàn bộ ảnh/clip đã chụp trong roll? Không thể hoàn tác. (Giữ nguyên giấy phép Pro)',
+      resetConfirm: 'Đặt lại mọi cài đặt về mặc định? (Giữ nguyên giấy phép Pro)',
       restoredMsg: '✅ Đã khôi phục, đang tải lại…',
       badFile: 'File không hợp lệ',
       fbCopied: 'Đã chép thông tin máy để dán vào tin nhắn',
@@ -23006,7 +22999,7 @@
       backupLabel: '💾 Back up settings',
       restoreLabel: '📂 Restore settings',
       resetLabel: '♻️ Reset to defaults',
-      resetConfirm: 'Reset to default and DELETE all photos/clips in your roll? This cannot be undone. (Your Pro license is kept)',
+      resetConfirm: 'Reset all settings to default? (Your Pro license is kept)',
       restoredMsg: '✅ Restored, reloading…',
       badFile: 'Invalid file',
       fbCopied: 'Device info copied — paste it in your message',
