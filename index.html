@@ -8446,6 +8446,7 @@
               <span id="settingsPwaLabel">📲 Hướng dẫn cài App lên màn hình chính (PWA 0đ)</span>
               <span>›</span>
             </button>
+            <button class="settings-link-row" id="btnSettingsSavePhotos" type="button"><span id="settingsSavePhotosLabel">🖼️ Lưu tất cả ảnh đã chụp</span><span>›</span></button>
             <button class="settings-link-row" id="btnSettingsBackup" type="button"><span id="settingsBackupLabel">💾 Sao lưu cài đặt</span><span>›</span></button>
             <button class="settings-link-row" id="btnSettingsRestore" type="button"><span id="settingsRestoreLabel">📂 Khôi phục cài đặt</span><span>›</span></button>
             <button class="settings-link-row" id="btnSettingsReset" type="button"><span id="settingsResetLabel">♻️ Đặt lại mặc định</span><span>›</span></button>
@@ -19724,6 +19725,49 @@
     }
   }
 
+  // Backup: every photo currently stored in the camera roll (all rolls, finished or not).
+  let saveEveryBusy = false;
+  async function saveEveryRollPhoto() {
+    if (saveEveryBusy) return;
+    const shots = (state.camRollShots || []).slice().sort((a, b) => (a.rollNumber || 1) - (b.rollNumber || 1) || (a.num || 0) - (b.num || 0));
+    if (!shots.length) { showToast('No photos to save'); return; }
+    saveEveryBusy = true;
+    showToast(`⏳ Preparing ${shots.length} photos…`);
+    try {
+      const files = [];
+      for (const s of shots) {
+        let blob = s.photoBlob || s._cachedPhotoBlob;
+        if (!blob) {
+          const f = await loadCameraRollFiles(s.id);
+          blob = f?.photoBlob;
+          if (blob) s._cachedPhotoBlob = blob;
+        }
+        if (!blob) continue;
+        const name = `tees-lab-roll-${s.rollNumber || 1}-shot-${String(s.num).padStart(2, '0')}.jpg`;
+        files.push(new File([blob], name, { type: 'image/jpeg' }));
+      }
+      if (!files.length) { showToast('Photos are unavailable'); return; }
+      const nativeAlbum = getNativeAlbumPlugin();
+      if (nativeAlbum) {
+        for (const f of files) await saveBlobToNativeAlbum(f, f.name);
+        showToast(`📸 Saved ${files.length} photos`);
+        return;
+      }
+      if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files }); return; }
+        catch (err) { if (err?.name === 'AbortError') { showToast('Save cancelled'); return; } }
+      }
+      for (const f of files) {
+        const url = URL.createObjectURL(f);
+        const a = document.createElement('a'); a.href = url; a.download = f.name; a.click();
+        await new Promise(r => setTimeout(r, 250));
+        URL.revokeObjectURL(url);
+      }
+      showToast(`✅ ${files.length} photos downloaded`);
+    } catch (_) { showToast('Could not save photos'); }
+    finally { saveEveryBusy = false; }
+  }
+
   async function saveAllRollShots() {
     if (saveAllBusy) return;
     const shots = getCompletedRollShots();
@@ -22724,7 +22768,7 @@
   } catch (ignored) {}
 
   // Bootstrap
-  const APP_BUILD = '20270101-1111';
+  const APP_BUILD = '20270101-1113';
   window.__tlShowVersion = async function () {
     const el = document.getElementById('settingsVersionLine');
     if (!el) return;
@@ -22793,6 +22837,7 @@
       } catch (_) { showToast(T().badFile || 'Invalid file'); }
       file.value = '';
     });
+    document.getElementById('btnSettingsSavePhotos')?.addEventListener('click', () => { saveEveryRollPhoto(); });
     document.getElementById('btnSettingsReset')?.addEventListener('click', () => {
       if (!confirm(T().resetConfirm || 'Reset all settings?')) return;
       mine().forEach(k => localStorage.removeItem(k)); location.reload();
@@ -22958,6 +23003,7 @@
       backupLabel: '💾 Sao lưu cài đặt',
       restoreLabel: '📂 Khôi phục cài đặt',
       resetLabel: '♻️ Đặt lại mặc định',
+      savePhotosLabel: '🖼️ Lưu tất cả ảnh đã chụp',
       resetConfirm: 'Đặt lại mọi cài đặt về mặc định? (Giữ nguyên giấy phép Pro)',
       restoredMsg: '✅ Đã khôi phục, đang tải lại…',
       badFile: 'File không hợp lệ',
@@ -22999,6 +23045,7 @@
       backupLabel: '💾 Back up settings',
       restoreLabel: '📂 Restore settings',
       resetLabel: '♻️ Reset to defaults',
+      savePhotosLabel: '🖼️ Save all captured photos',
       resetConfirm: 'Reset all settings to default? (Your Pro license is kept)',
       restoredMsg: '✅ Restored, reloading…',
       badFile: 'Invalid file',
@@ -23048,6 +23095,7 @@
     setText('settingsTimerLabel', t.timerLabel);
     [['settingsSnd','sndLabel'],['settingsHap','hapLabel'],['settingsWake','wakeLabel']].forEach(([id,k]) => { setText(id+'Label', t[k]); setText(id+'On', t.onTxt); setText(id+'Off', t.offTxt); });
     setText('settingsBackupLabel', t.backupLabel); setText('settingsRestoreLabel', t.restoreLabel); setText('settingsResetLabel', t.resetLabel);
+      setText('settingsSavePhotosLabel', t.savePhotosLabel);
     setText('settingsUpdateLabel', t.updateLabel);
     window.__tlUpdI18n = t;
     try { window.__tlShowVersion && window.__tlShowVersion(); } catch (_) {}
